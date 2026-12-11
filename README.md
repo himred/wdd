@@ -17,6 +17,7 @@ wdd unrestricts links, magnets and torrents through your debrid accounts and str
 - **Ordered fallback**: each link is tried on your active debrid accounts, in the order you choose, until one unrestricts it. Subscription expiry and quotas are tracked.
 - **Torrents and magnets**, handled by the debrid service.
 - **Resume** after interruptions.
+- **Archive extraction** by the wdd client: zip, rar and 7z, multi-volume included, without a password.
 - **Browser extension** (Chrome): right-click a link → send it to wdd.
 - **Optional AI renaming** with any OpenAI-compatible API, following your own instructions.
 - **Encrypted credentials**, API token, statistics, file browser, cleanup rules, themes.
