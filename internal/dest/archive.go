@@ -29,6 +29,33 @@ type ArchiveStatus struct {
 	Waiting  int           `json:"waiting"`
 	Done     int           `json:"done"`
 	Failed   []ArchiveFail `json:"failed"`
+	// Unpack: the extraction of the archives received, absent from an
+	// older client
+	Unpack *UnpackStatus `json:"unpack,omitempty"`
+}
+
+// UnpackStatus is the extraction of the archives a client receives.
+type UnpackStatus struct {
+	Enabled bool         `json:"enabled"`
+	Current *UnpackNow   `json:"current,omitempty"`
+	Waiting int          `json:"waiting"`
+	Done    int          `json:"done"`
+	Failed  []UnpackFail `json:"failed"`
+}
+
+// UnpackNow is the archive being extracted: Size its files unpacked, Done
+// what is written.
+type UnpackNow struct {
+	File string `json:"file"`
+	Size int64  `json:"size"`
+	Done int64  `json:"done"`
+}
+
+// UnpackFail is an archive that could not be extracted.
+type UnpackFail struct {
+	File  string    `json:"file"`
+	Error string    `json:"error"`
+	At    time.Time `json:"at"`
 }
 
 // ArchiveNow is the file being copied.
@@ -109,7 +136,17 @@ func (a *Agent) ArchiveStatus(ctx context.Context) (*ArchiveStatus, error) {
 	if st.Failed == nil {
 		st.Failed = []ArchiveFail{}
 	}
+	if st.Unpack != nil && st.Unpack.Failed == nil {
+		st.Unpack.Failed = []UnpackFail{}
+	}
 	return &st, nil
+}
+
+// SetUnpack tells the client whether to extract the archives it receives;
+// ErrNoArchive from a client too old for it.
+func (a *Agent) SetUnpack(ctx context.Context, on bool) error {
+	var out UnpackStatus
+	return a.request(ctx, "unpack@wdd", map[string]bool{"enabled": on}, &out)
 }
 
 func (a *Agent) Archive(ctx context.Context, files []string, to string) (int, []string, error) {

@@ -539,6 +539,11 @@ a.provider-pill[hidden] { display: none; }
 .job[data-state="paused"] .job-badge { color: var(--state-warn); background: color-mix(in srgb, var(--state-warn) 12%, transparent); }
 .job[data-state="paused"] .job-icon { color: var(--state-warn); background: color-mix(in srgb, var(--state-warn) 14%, transparent); }
 .job.is-retrying .job-badge { color: var(--state-warn); background: color-mix(in srgb, var(--state-warn) 12%, transparent); }
+/* the extraction of the archive by the client, after "done" */
+.job .job-unpack[data-unpack="waiting"] { color: var(--state-warn); background: color-mix(in srgb, var(--state-warn) 12%, transparent); }
+.job .job-unpack[data-unpack="running"] { color: var(--progress-down); background: color-mix(in srgb, var(--progress-down) 12%, transparent); }
+.job .job-unpack[data-unpack="done"] { color: var(--state-ok); background: color-mix(in srgb, var(--state-ok) 12%, transparent); }
+.job .job-unpack[data-unpack="failed"] { color: var(--state-bad); background: color-mix(in srgb, var(--state-bad) 12%, transparent); }
 
 /* the details shrink, the link at the end stays whole */
 .job-meta {

@@ -314,6 +314,14 @@ const STATE_LABEL = {
   canceled: t("state.canceled"),
 };
 
+// the extraction of the archive of a done job by a wdd-client
+const UNPACK_LABEL = {
+  waiting: t("jobs.unpack.waiting"),
+  running: t("jobs.unpack.running"),
+  done: t("jobs.unpack.done"),
+  failed: t("jobs.unpack.failed"),
+};
+
 const STATE_ICON = {
   queued: "i-clock",
   paused: "i-pause",

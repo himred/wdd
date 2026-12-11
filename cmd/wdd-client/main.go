@@ -12,6 +12,9 @@
 // A folder at the top of WDD_DIR mounted from elsewhere (another disk, e.g.
 // -v /mnt/archive/alice:/downloads/alice) is an archive: wdd can ask the
 // client to move files there, which it does in the background.
+//
+// When wdd turns it on for the destination, the archives received (zip,
+// rar, 7z) are extracted once complete, then removed.
 package main
 
 import (
@@ -43,7 +46,7 @@ import (
 	"golang.org/x/crypto/ssh"
 )
 
-const version = "0.3.6"
+const version = "1.0.1"
 
 type config struct {
 	url   string
@@ -97,6 +100,15 @@ func main() {
 	arcDone := make(chan struct{})
 	go func() { arc.run(ctx.Done()); close(arcDone) }()
 	defer func() { <-arcDone }()
+
+	unp := newUnpacker(fs, cfg.state)
+	unp.load()
+	fs.written = unp.written
+	arc.unpack = unp
+	unpDone := make(chan struct{})
+	go func() { unp.run(ctx.Done()); close(unpDone) }()
+	go unp.send(ctx.Done())
+	defer func() { <-unpDone }()
 
 	wait := time.Second
 	for ctx.Err() == nil {
@@ -264,6 +276,10 @@ func serveTunnel(nc net.Conn, hostKey ssh.Signer, serverKey ssh.PublicKey, fs *f
 	}
 	nc.SetDeadline(time.Time{})
 	log.Print("connected")
+	if arc != nil && arc.unpack != nil {
+		arc.unpack.connected(sc)
+		defer arc.unpack.connected(nil)
+	}
 	go serveRequests(reqs, arc)
 	done := make(chan struct{})
 	defer close(done)
@@ -274,14 +290,17 @@ func serveTunnel(nc net.Conn, hostKey ssh.Signer, serverKey ssh.PublicKey, fs *f
 	return sc.Wait()
 }
 
-// serveRequests answers the global requests of the server: archiving, the
-// others are refused.
+// serveRequests answers the global requests of the server: archiving and
+// unpacking, the others are refused.
 func serveRequests(reqs <-chan *ssh.Request, arc *archiver) {
 	for req := range reqs {
 		var reply []byte
 		ok := false
 		if arc != nil {
 			reply, ok = arc.archiveRequest(req.Type, req.Payload)
+			if !ok && arc.unpack != nil {
+				reply, ok = arc.unpack.unpackRequest(req.Type, req.Payload)
+			}
 		}
 		if req.WantReply {
 			req.Reply(ok, reply)

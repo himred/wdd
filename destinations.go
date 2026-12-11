@@ -242,20 +242,28 @@ func (l destLimits) check() string {
 	return ""
 }
 
-// handleDestinationLimits changes the limits of a destination; its running
-// transfers take the new rate at once.
+// handleDestinationLimits changes the limits of a destination, and for a
+// wdd-client whether it extracts the archives ("unpack", optional); its
+// running transfers take the new rate at once.
 func (a *app) handleDestinationLimits(w http.ResponseWriter, r *http.Request) {
 	d := a.destination(w, r)
 	if d == nil {
 		return
 	}
-	var in destLimits
+	var in struct {
+		destLimits
+		Unpack *bool `json:"unpack"`
+	}
 	if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 4<<10)).Decode(&in); err != nil {
-		writeJSON(w, http.StatusBadRequest, apiError{`body must be {"max_jobs", "rate_limit"}`})
+		writeJSON(w, http.StatusBadRequest, apiError{`body must be {"max_jobs", "rate_limit", "unpack"}`})
 		return
 	}
 	if msg := in.check(); msg != "" {
 		writeJSON(w, http.StatusBadRequest, apiError{msg})
+		return
+	}
+	if in.Unpack != nil && *in.Unpack && d.Kind != "agent" {
+		writeJSON(w, http.StatusBadRequest, apiError{"unpack: wdd-client destinations only"})
 		return
 	}
 	if err := a.db.SetDestinationLimits(r.Context(), a.admin.ID, d.ID, in.MaxJobs, in.RateLimit); err != nil {
@@ -263,12 +271,46 @@ func (a *app) handleDestinationLimits(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	d.MaxJobs, d.RateLimit = in.MaxJobs, in.RateLimit
+	if in.Unpack != nil && *in.Unpack != d.Unpack {
+		if err := a.db.SetDestinationUnpack(r.Context(), a.admin.ID, d.ID, *in.Unpack); err != nil {
+			serverError(w, err)
+			return
+		}
+		d.Unpack = *in.Unpack
+		log.Printf("destination %q: unpack %v", d.Name, d.Unpack)
+		go a.pushUnpack(d)
+	}
 	a.engine.SetDestinationRate(d.ID, d.RateLimit)
 	// a higher limit lets queued jobs start
 	a.engine.Wake()
 	log.Printf("destination %q: max_jobs %d, rate_limit %d", d.Name, d.MaxJobs, d.RateLimit)
 	a.events.publish("destinations", map[string]int64{"id": d.ID})
 	writeJSON(w, http.StatusOK, publicDest(d))
+}
+
+// pushUnpack tells the client of a destination whether to extract the
+// archives it receives; it keeps it. An offline client is told when it
+// connects.
+func (a *app) pushUnpack(d *store.Destination) {
+	dst, err := dest.New(d.Kind, d.Config)
+	if err != nil {
+		return
+	}
+	ag, ok := dst.(*dest.Agent)
+	if !ok {
+		return
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+	defer cancel()
+	switch err := ag.SetUnpack(ctx, d.Unpack); {
+	case err == nil, errors.Is(err, dest.ErrOffline):
+	case errors.Is(err, dest.ErrNoArchive):
+		if d.Unpack {
+			log.Printf("destination %q: its client is too old to extract archives", d.Name)
+		}
+	default:
+		log.Printf("destination %q: unpack setting: %v", d.Name, err)
+	}
 }
 
 // handleDeleteDestination removes a destination; the tunnel of its client,

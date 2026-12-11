@@ -234,8 +234,11 @@ let destEditing = null;
 
 function openDestForm(d) {
   destEditing = d;
-  $("#dest-form-title").textContent = t("dests.limits.title", { name: d.name });
+  const agent = d.kind === "agent";
+  $("#dest-form-title").textContent = agent ? t("dests.settings.title", { name: d.name }) : t("dests.limits.title", { name: d.name });
   fillLimits("dest", d);
+  $("#dest-unpack-box").hidden = !agent;
+  $("#dest-unpack").checked = !!d.unpack;
   $("#dest-error").hidden = true;
   destFormDlg.showModal();
 }
@@ -245,7 +248,9 @@ async function submitDest() {
   btn.disabled = true;
   $("#dest-error").hidden = true;
   try {
-    const res = await api("PATCH", `api/destinations/${destEditing.id}`, readLimits("dest"));
+    const body = readLimits("dest");
+    if (destEditing.kind === "agent") body.unpack = $("#dest-unpack").checked;
+    const res = await api("PATCH", `api/destinations/${destEditing.id}`, body);
     destFormDlg.close();
     toast(t("dests.saved", { name: res.name }), "ok");
     loadDests(true);

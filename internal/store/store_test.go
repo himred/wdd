@@ -32,7 +32,7 @@ func testStore(t *testing.T) (*Store, string) {
 func TestMigrateIdempotent(t *testing.T) {
 	s, path := testStore(t)
 	v, err := s.SchemaVersion()
-	if err != nil || v != 27 {
+	if err != nil || v != 29 {
 		t.Fatalf("version %d %v", v, err)
 	}
 	s.Close()

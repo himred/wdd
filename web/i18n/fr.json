@@ -108,6 +108,10 @@
   "state.done": "Terminé",
   "state.failed": "Échec",
   "state.canceled": "Annulé",
+  "jobs.unpack.waiting": "Décompression en attente",
+  "jobs.unpack.running": "Décompression en cours",
+  "jobs.unpack.done": "Décompressé",
+  "jobs.unpack.failed": "Non décompressé",
   "torrent.metadata": "Lecture du torrent",
   "torrent.select": "Choix des fichiers",
   "torrent.queued": "En file chez le débrideur",
@@ -456,6 +460,7 @@
   "ui.alerts.del": "Retirer l'alerte",
   "ui.dests.speed_test": "Tester le débit",
   "ui.dests.limits": "Limites",
+  "ui.dests.settings": "Réglages",
   "ui.local.title": "Ajouter un disque local",
   "ui.local.intro": "Les fichiers sont écrits par le serveur wdd lui-même, dans le dossier <code>/downloads</code> de son conteneur. Montez-y un dossier de la machine, par exemple <code>-v /chemin/des/telechargements:/downloads</code>. Aucun client à installer.",
   "ui.local.name_ph": "disque",
@@ -464,6 +469,8 @@
   "ui.dests.max_jobs": "Téléchargements simultanés",
   "ui.dests.max_rate": "Débit maximum",
   "ui.dests.limits_help": "Partagés par tous les utilisateurs de cette destination : au-delà, leurs liens attendent leur tour. Vide ou 0 : sans limite.",
+  "ui.dests.unpack": "Décompresser les archives reçues (zip, rar, 7z)",
+  "ui.dests.unpack_help": "Une archive sans mot de passe est extraite dès que tous ses volumes sont arrivés, puis supprimée : un seul fichier se met à côté d'elle, plusieurs vont dans un dossier à son nom. Demande un wdd-client à jour.",
   "ui.sftp.title": "Ajouter un serveur SFTP",
   "ui.sftp.intro": "wdd se connecte au serveur en SSH et y écrit les fichiers. Rien à installer, mais le serveur doit être joignable depuis wdd.",
   "ui.sftp.name_ph": "serveur",
@@ -739,6 +746,14 @@
     "other": "{n} fichiers en attente"
   },
   "files.arc.progress": "Déplacement en cours {what}",
+  "files.unpack.failed": "Décompression impossible : {msg}",
+  "files.unpack.password": "mot de passe",
+  "files.unpack.current": "{name}, {pct} % ({done} sur {size})",
+  "files.unpack.waiting": {
+    "one": "{n} archive en attente",
+    "other": "{n} archives en attente"
+  },
+  "files.unpack.progress": "Décompression en cours {what}",
   "files.arc.title": {
     "one": "Déplacer {n} fichier ({size}) depuis {from}",
     "other": "Déplacer {n} fichiers ({size}) depuis {from}"
@@ -833,6 +848,7 @@
   "dests.pairing.meta": "code donné {when}, pas encore utilisé",
   "dests.pairing.cancel": "Annuler l'appairage",
   "dests.limits.title": "Limites de {name}",
+  "dests.settings.title": "Réglages de {name}",
   "dests.saved": "{name} enregistré",
   "dests.delete.title": "Supprimer cette destination ?",
   "dests.delete.text_agent": "{name}\nLes fichiers déjà reçus restent en place. Le client devra être appairé à nouveau.",

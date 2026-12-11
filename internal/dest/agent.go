@@ -48,6 +48,9 @@ type AgentHub struct {
 	conns map[string]*agentConn
 	// OnChange is called when a client connects or disconnects.
 	OnChange func(fingerprint string, online bool)
+	// OnRequest answers the requests a client sends (kind ends in "@wdd");
+	// the others are refused.
+	OnRequest func(fingerprint, kind string, payload []byte) bool
 }
 
 type agentConn struct {
@@ -103,7 +106,7 @@ func (h *AgentHub) Serve(nc net.Conn, signer ssh.Signer, want ssh.PublicKey, rem
 	}
 	nc.SetDeadline(time.Time{})
 	now := time.Now()
-	c := &agentConn{ssh: ssh.NewClient(cc, chans, reqs), since: now, remote: remote, beat: now,
+	c := &agentConn{ssh: ssh.NewClient(cc, chans, h.requests(fp, reqs)), since: now, remote: remote, beat: now,
 		version: strings.TrimPrefix(string(cc.ServerVersion()), "SSH-2.0-wdd-client_")}
 
 	h.mu.Lock()
@@ -136,6 +139,26 @@ func (h *AgentHub) Serve(nc net.Conn, signer ssh.Signer, want ssh.PublicKey, rem
 		h.OnChange(fp, false)
 	}
 	return err
+}
+
+// requests answers the requests of the client that are for wdd, and passes
+// the others on to the SSH client, which refuses them.
+func (h *AgentHub) requests(fp string, in <-chan *ssh.Request) <-chan *ssh.Request {
+	out := make(chan *ssh.Request)
+	go func() {
+		defer close(out)
+		for r := range in {
+			if !strings.HasSuffix(r.Type, "@wdd") {
+				out <- r
+				continue
+			}
+			ok := h.OnRequest != nil && h.OnRequest(fp, r.Type, r.Payload)
+			if r.WantReply {
+				r.Reply(ok, nil)
+			}
+		}
+	}()
+	return out
 }
 
 // keepalive closes a tunnel that stops answering; alive gets the round trip

@@ -500,9 +500,17 @@ async function loadArchive() {
       if (!arc.seen.has(key) && was) toast(t("files.arc.failed", { msg: f.from.split("/").pop() + " (" + f.error + ")" }), "bad");
       arc.seen.add(key);
     }
+    for (const f of st.unpack ? st.unpack.failed : []) {
+      const key = "u" + f.at + f.file;
+      const why = f.error === "password protected" ? t("files.unpack.password") : f.error;
+      if (!arc.seen.has(key) && was) toast(t("files.unpack.failed", { msg: f.file.split("/").pop() + " (" + why + ")" }), "bad");
+      arc.seen.add(key);
+    }
   }
-  const busy = (s) => !!s && (!!s.current || s.waiting > 0);
-  if (busy(was) && st && (!busy(st) || st.done !== was.done)) {
+  const unpacking = (s) => !!s && !!s.unpack && (!!s.unpack.current || s.unpack.waiting > 0);
+  const busy = (s) => !!s && (!!s.current || s.waiting > 0 || unpacking(s));
+  const doneOf = (s) => s.done + (s.unpack ? s.unpack.done : 0);
+  if (busy(was) && st && (!busy(st) || doneOf(st) !== doneOf(was))) {
     // files have left the folder
     loadFiles();
     loadDestsSoon(1000);
@@ -517,20 +525,36 @@ async function loadArchive() {
 function renderArchive() {
   const box = $("#files-archive");
   const st = arc.status;
-  if (!st || !st.available || (!st.current && !st.waiting)) {
+  const un = st && st.unpack && (st.unpack.current || st.unpack.waiting) ? st.unpack : null;
+  if (!st || !st.available || (!st.current && !st.waiting && !un)) {
     box.hidden = true;
     return;
   }
-  const parts = [];
-  if (st.current) {
-    const c = st.current;
-    const pct = c.size ? Math.floor((c.copied / c.size) * 100) : 0;
-    parts.push(t("files.arc.current", { to: "/" + (c.to === "." ? "" : c.to), name: c.from.split("/").pop(), pct, copied: fmtBytes(c.copied), size: fmtBytes(c.size) }));
+  const lines = [];
+  if (st.current || st.waiting) {
+    const parts = [];
+    if (st.current) {
+      const c = st.current;
+      const pct = c.size ? Math.floor((c.copied / c.size) * 100) : 0;
+      parts.push(t("files.arc.current", { to: "/" + (c.to === "." ? "" : c.to), name: c.from.split("/").pop(), pct, copied: fmtBytes(c.copied), size: fmtBytes(c.size) }));
+    }
+    if (st.waiting) parts.push(t("files.arc.waiting", { n: st.waiting }));
+    lines.push(t("files.arc.progress", { what: parts.join(SEP) }));
   }
-  if (st.waiting) parts.push(t("files.arc.waiting", { n: st.waiting }));
-  $("#files-archive-text").textContent = t("files.arc.progress", { what: parts.join(SEP) });
+  if (un) {
+    const parts = [];
+    if (un.current) {
+      const c = un.current;
+      const pct = c.size ? Math.min(100, Math.floor((c.done / c.size) * 100)) : 0;
+      parts.push(t("files.unpack.current", { name: c.file.split("/").pop(), pct, done: fmtBytes(c.done), size: fmtBytes(c.size) }));
+    }
+    if (un.waiting) parts.push(t("files.unpack.waiting", { n: un.waiting }));
+    lines.push(t("files.unpack.progress", { what: parts.join(SEP) }));
+  }
+  $("#files-archive-text").textContent = lines.join(SEP);
   const bar = $("#files-archive-bar");
-  bar.value = st.current && st.current.size ? st.current.copied / st.current.size : 0;
+  const c = st.current || (un && un.current);
+  bar.value = st.current ? (c.size ? c.copied / c.size : 0) : c && c.size ? Math.min(1, c.done / c.size) : 0;
   box.hidden = false;
 }
 

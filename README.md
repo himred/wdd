@@ -57,6 +57,8 @@ Builds for Linux `amd64` and `arm64` are available on [gasmi.net/wdd](https://ga
 
 The client runs on a PC or NAS at home and opens an outbound HTTPS tunnel to the wdd server, so files can be delivered home without opening a port on your router. It is available as the `himred/wdd-client` image or as a single binary (Linux `amd64` / `arm64`).
 
+The admin can have a client extract the archives it receives (zip, rar, 7z, multi-volume rar and 7z included). An archive is extracted once all its volumes are there, then removed: a single file goes next to it, several go in a folder named after it. Archives with a password are left as they are.
+
 ---
 
 ## Configuration
@@ -121,7 +123,7 @@ Neither requires recompiling wdd. Contributions are welcome: open a pull request
 
 ## wdd vs JDownloader
 
-wdd is not a JDownloader replacement for everyone. Pick wdd if you want a server-side, multi-user tool that delivers to several destinations. Stick with JDownloader if you need free hosters with captchas or automatic archive extraction: wdd requires a debrid or premium account and does not extract archives.
+wdd is not a JDownloader replacement for everyone. Pick wdd if you want a server-side, multi-user tool that delivers to several destinations. Stick with JDownloader if you need free hosters with captchas or password-protected archives: wdd requires a debrid or premium account, and only a wdd client extracts archives, those without a password.
 
 JDownloader is a product of AppWork GmbH, which is not affiliated with wdd.
 

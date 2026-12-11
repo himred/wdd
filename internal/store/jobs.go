@@ -58,11 +58,15 @@ type Job struct {
 	// OnlyAccounts: the job waits for these debrid accounts, at their limit
 	// of downloads at once, and asks no other one meanwhile.
 	OnlyAccounts []int64 `json:"only_accounts,omitempty"`
+	// Unpack: the extraction of the archive of a done job by a wdd-client:
+	// "waiting", "running", "done" or "failed" (UnpackError says why).
+	Unpack      string `json:"unpack,omitempty"`
+	UnpackError string `json:"unpack_error,omitempty"`
 }
 
 const jobCols = `id, user_id, url, state, plugin, account_id, destination_id, name, size, direct_url,
 	dest_path, bytes_done, attempts, error_kind, error_msg, created_at, updated_at, started_at, finished_at, retry_at, hidden,
-	remote_id, pinned, avg_speed, only_accounts`
+	remote_id, pinned, avg_speed, only_accounts, unpack, unpack_error`
 
 func scanJob(row interface{ Scan(...any) error }) (*Job, error) {
 	j := &Job{}
@@ -72,7 +76,7 @@ func scanJob(row interface{ Scan(...any) error }) (*Job, error) {
 	var only string
 	err := row.Scan(&j.ID, &j.UserID, &j.URL, &j.State, &plugin, &acct, &destID, &name, &size, &direct,
 		&dest, &j.BytesDone, &j.Attempts, &ekind, &emsg, &created, &updated, &started, &finished, &retry, &j.Hidden,
-		&remote, &j.Pinned, &j.AvgSpeed, &only)
+		&remote, &j.Pinned, &j.AvgSpeed, &only, &j.Unpack, &j.UnpackError)
 	if errors.Is(err, sql.ErrNoRows) {
 		return nil, ErrNotFound
 	}
@@ -90,6 +94,45 @@ func scanJob(row interface{ Scan(...any) error }) (*Job, error) {
 		}
 	}
 	return j, nil
+}
+
+// UnpackStates are the states of an extraction a client tells.
+var UnpackStates = []string{"", "waiting", "running", "done", "failed"}
+
+// SetUnpack records the extraction of an archive by the client of a
+// destination on the jobs that wrote its files (paths under the
+// destination, the last job of each path). It returns the jobs changed.
+func (s *Store) SetUnpack(ctx context.Context, destID int64, files []string, state, msg string) ([]int64, error) {
+	if len(files) == 0 {
+		return nil, nil
+	}
+	// the path of a job is the one given to the destination, then the one
+	// it answers once done ("/name" for a client)
+	var paths []any
+	for _, f := range files {
+		f = strings.TrimPrefix(f, "/")
+		paths = append(paths, f, "/"+f)
+	}
+	ph := strings.TrimSuffix(strings.Repeat("?, ", len(paths)), ", ")
+	args := append([]any{state, msg, now(), destID}, paths...)
+	rows, err := s.db.QueryContext(ctx,
+		`UPDATE jobs SET unpack = ?, unpack_error = ?, updated_at = ?
+		 WHERE id IN (SELECT MAX(id) FROM jobs WHERE destination_id = ? AND dest_path IN (`+ph+`)
+		              GROUP BY ltrim(dest_path, '/'))
+		 RETURNING id`, args...)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var ids []int64
+	for rows.Next() {
+		var id int64
+		if err := rows.Scan(&id); err != nil {
+			return nil, err
+		}
+		ids = append(ids, id)
+	}
+	return ids, rows.Err()
 }
 
 // SetOnlyAccounts sets the accounts a job waits for (nil: any account).

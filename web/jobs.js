@@ -113,6 +113,13 @@ function renderJob(job) {
     badge = names.length ? t("jobs.badge.wait_services", { names: names.join(", ") }) : t("jobs.badge.wait_debrid");
   }
   $(".job-badge", el).textContent = badge;
+  // what the client does with the archive: an extra tag
+  const unpack = $(".job-unpack", el);
+  const un = job.state === "done" && !job.trash ? job.unpack || "" : "";
+  unpack.hidden = !un;
+  unpack.dataset.unpack = un;
+  unpack.textContent = un ? UNPACK_LABEL[un] || un : "";
+  unpack.title = un === "failed" ? (job.unpack_error === "password protected" ? t("files.unpack.password") : job.unpack_error || "") : "";
 
   // the original link, before unrestriction, last of the line: its address
   // in the tooltip. A magnet link shows its hash only, its trackers are long.

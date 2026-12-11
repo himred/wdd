@@ -260,6 +260,8 @@ type Destination struct {
 	// at once, bytes per second (0: none).
 	MaxJobs   int   `json:"max_jobs"`
 	RateLimit int64 `json:"rate_limit"`
+	// Unpack: a wdd-client extracts the archives it receives
+	Unpack bool `json:"unpack"`
 }
 
 // AddDestination stores a destination. It becomes the destination of its
@@ -341,7 +343,7 @@ func (s *Store) openConfig(cfg string) (json.RawMessage, error) {
 func (s *Store) scanDest(row interface{ Scan(...any) error }) (*Destination, error) {
 	d := &Destination{}
 	var cfg string
-	err := row.Scan(&d.ID, &d.UserID, &d.Name, &d.Kind, &cfg, &d.MaxJobs, &d.RateLimit)
+	err := row.Scan(&d.ID, &d.UserID, &d.Name, &d.Kind, &cfg, &d.MaxJobs, &d.RateLimit, &d.Unpack)
 	if errors.Is(err, sql.ErrNoRows) {
 		return nil, ErrNotFound
 	}
@@ -354,7 +356,7 @@ func (s *Store) scanDest(row interface{ Scan(...any) error }) (*Destination, err
 	return d, nil
 }
 
-const destCols = `id, user_id, name, kind, config, max_jobs, rate_limit`
+const destCols = `id, user_id, name, kind, config, max_jobs, rate_limit, unpack`
 
 // Destination returns one destination.
 func (s *Store) Destination(ctx context.Context, id int64) (*Destination, error) {

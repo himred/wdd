@@ -13,6 +13,7 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"slices"
 	"strconv"
 	"strings"
 	"sync"
@@ -265,6 +266,52 @@ func (a *app) handleAgent(w http.ResponseWriter, r *http.Request) {
 	log.Printf("agent %q disconnected: %v", d.Name, err)
 }
 
+// agentRequest answers the requests of a client: "unpack-events@wdd", what
+// becomes of the archives it extracts, shown on the jobs that wrote them.
+func (a *app) agentRequest(fp, kind string, payload []byte) bool {
+	if kind != "unpack-events@wdd" {
+		return false
+	}
+	var in struct {
+		Events []struct {
+			Files []string `json:"files"`
+			State string   `json:"state"`
+			Error string   `json:"error"`
+		} `json:"events"`
+	}
+	if json.Unmarshal(payload, &in) != nil || len(in.Events) > 100 {
+		return false
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+	d, _ := a.agentByFingerprint(ctx, fp)
+	if d == nil {
+		return false
+	}
+	changed := map[int64]bool{}
+	for _, ev := range in.Events {
+		if !slices.Contains(store.UnpackStates, ev.State) || len(ev.Files) > 1000 {
+			continue
+		}
+		msg := ev.Error
+		if len(msg) > 300 {
+			msg = msg[:300]
+		}
+		ids, err := a.db.SetUnpack(ctx, d.ID, ev.Files, ev.State, msg)
+		if err != nil {
+			log.Printf("agent %q: unpack: %v", d.Name, err)
+			return false
+		}
+		for _, id := range ids {
+			changed[id] = true
+		}
+	}
+	for id := range changed {
+		a.notify(id)
+	}
+	return true
+}
+
 // agentChanged follows the connections of the clients: jobs waiting for a
 // client start when it connects.
 func (a *app) agentChanged(fp string, online bool) {
@@ -278,6 +325,7 @@ func (a *app) agentChanged(fp string, online bool) {
 	if !online {
 		return
 	}
+	go a.pushUnpack(d)
 	ids, err := a.db.WakePostponed(ctx, "offline")
 	if err != nil {
 		log.Printf("wake jobs: %v", err)

@@ -16,6 +16,9 @@ type fsys struct {
 	root   *os.Root
 	dir    string
 	hidden string // state directory of the client, relative, never served
+	// written is told of each file the server has finished writing: renamed
+	// from its temporary name
+	written func(rel string)
 }
 
 func (f *fsys) handlers() sftp.Handlers {
@@ -85,19 +88,29 @@ func (f *fsys) Filecmd(r *sftp.Request) error {
 		if _, err := f.root.Lstat(target); err == nil {
 			return os.ErrExist
 		}
-		return f.root.Rename(rel, target)
+		return f.rename(rel, target)
 	case "PosixRename":
 		target, err := f.rel(r.Target)
 		if err != nil {
 			return err
 		}
-		return f.root.Rename(rel, target)
+		return f.rename(rel, target)
 	case "Remove", "Rmdir":
 		return f.root.Remove(rel)
 	case "Mkdir":
 		return f.root.Mkdir(rel, 0o755)
 	}
 	return sftp.ErrSSHFxOpUnsupported
+}
+
+func (f *fsys) rename(from, to string) error {
+	if err := f.root.Rename(from, to); err != nil {
+		return err
+	}
+	if f.written != nil && strings.HasPrefix(path.Base(from), tempPrefix) {
+		f.written(to)
+	}
+	return nil
 }
 
 func (f *fsys) setstat(rel string, r *sftp.Request) error {
@@ -162,6 +175,10 @@ func (f *fsys) Filelist(r *sftp.Request) (sftp.ListerAt, error) {
 		out := make(listerAt, 0, len(ents))
 		for _, e := range ents {
 			if f.hidden != "" && path.Join(rel, e.Name()) == f.hidden {
+				continue
+			}
+			// an extraction in progress shows once complete
+			if strings.HasPrefix(e.Name(), unpackPrefix) {
 				continue
 			}
 			if fi, err := e.Info(); err == nil {

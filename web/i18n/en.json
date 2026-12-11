@@ -108,6 +108,10 @@
   "state.done": "Done",
   "state.failed": "Failed",
   "state.canceled": "Canceled",
+  "jobs.unpack.waiting": "Extraction waiting",
+  "jobs.unpack.running": "Extracting",
+  "jobs.unpack.done": "Extracted",
+  "jobs.unpack.failed": "Not extracted",
   "torrent.metadata": "Reading the torrent",
   "torrent.select": "Choosing the files",
   "torrent.queued": "Queued at the debrid service",
@@ -456,6 +460,7 @@
   "ui.alerts.del": "Remove the alert",
   "ui.dests.speed_test": "Test the speed",
   "ui.dests.limits": "Limits",
+  "ui.dests.settings": "Settings",
   "ui.local.title": "Add a local disk",
   "ui.local.intro": "The files are written by the wdd server itself, in the <code>/downloads</code> folder of its container. Mount a folder of the machine there, for example <code>-v /path/to/downloads:/downloads</code>. No client to install.",
   "ui.local.name_ph": "disk",
@@ -464,6 +469,8 @@
   "ui.dests.max_jobs": "Simultaneous downloads",
   "ui.dests.max_rate": "Maximum speed",
   "ui.dests.limits_help": "Shared by all the users of this destination: beyond that, their links wait their turn. Empty or 0: no limit.",
+  "ui.dests.unpack": "Extract the archives received (zip, rar, 7z)",
+  "ui.dests.unpack_help": "An archive without a password is extracted once all its volumes are there, then removed: a single file goes next to it, several go in a folder named after it. Needs an up to date wdd-client.",
   "ui.sftp.title": "Add an SFTP server",
   "ui.sftp.intro": "wdd connects to the server over SSH and writes the files there. Nothing to install, but the server must be reachable from wdd.",
   "ui.sftp.name_ph": "server",
@@ -739,6 +746,14 @@
     "other": "{n} files waiting"
   },
   "files.arc.progress": "Moving {what}",
+  "files.unpack.failed": "Cannot extract: {msg}",
+  "files.unpack.password": "password",
+  "files.unpack.current": "{name}, {pct}% ({done} of {size})",
+  "files.unpack.waiting": {
+    "one": "{n} archive waiting",
+    "other": "{n} archives waiting"
+  },
+  "files.unpack.progress": "Extracting {what}",
   "files.arc.title": {
     "one": "Move {n} file ({size}) from {from}",
     "other": "Move {n} files ({size}) from {from}"
@@ -833,6 +848,7 @@
   "dests.pairing.meta": "code given {when}, not used yet",
   "dests.pairing.cancel": "Cancel pairing",
   "dests.limits.title": "Limits of {name}",
+  "dests.settings.title": "Settings of {name}",
   "dests.saved": "{name} saved",
   "dests.delete.title": "Delete this destination?",
   "dests.delete.text_agent": "{name}\nFiles already received stay where they are. The client will have to be paired again.",

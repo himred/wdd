@@ -127,6 +127,19 @@ func (s *Store) SetDestinationLimits(ctx context.Context, userID, id int64, maxJ
 	return nil
 }
 
+// SetDestinationUnpack turns on or off the extraction of the archives by
+// the client of a destination of a user.
+func (s *Store) SetDestinationUnpack(ctx context.Context, userID, id int64, on bool) error {
+	res, err := s.db.ExecContext(ctx, `UPDATE destinations SET unpack = ? WHERE user_id = ? AND id = ?`, on, userID, id)
+	if err != nil {
+		return err
+	}
+	if n, _ := res.RowsAffected(); n == 0 {
+		return ErrNotFound
+	}
+	return nil
+}
+
 // DeleteDestination removes a destination of a user. Its jobs keep their
 // history; the users it served are left without a destination.
 func (s *Store) DeleteDestination(ctx context.Context, userID, id int64) error {

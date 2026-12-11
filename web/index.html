@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <title>wdd</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563eb'/%3E%3Cpath d='M12 6v9m-4-4 4 4 4-4M7 18h10' stroke='white' stroke-width='2.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="app.css?v=163">
+<link rel="stylesheet" href="app.css?v=164">
 <script src="theme.js?v=8"></script>
 <script data-i18n-dict></script>
 </head>
@@ -314,6 +314,7 @@
       <div class="job-line">
         <span class="job-name"></span>
         <span class="job-badge"></span>
+        <span class="job-badge job-unpack" hidden></span>
       </div>
       <div class="job-meta"><span class="job-info"></span><span class="job-sep"></span><a class="job-link" target="_blank" rel="noopener noreferrer" data-i18n="ui.job.link"></a></div>
       <div class="job-progress">
@@ -817,7 +818,7 @@
     </div>
     <div class="dest-actions">
       <button type="button" class="btn-icon dest-speed" data-i18n-attr="title:ui.dests.speed_test;aria-label:ui.dests.speed_test"><svg><use href="#i-gauge"/></svg></button>
-      <button type="button" class="btn-icon dest-edit" data-i18n-attr="title:ui.dests.limits;aria-label:ui.dests.limits"><svg><use href="#i-edit"/></svg></button>
+      <button type="button" class="btn-icon dest-edit" data-i18n-attr="title:ui.dests.settings;aria-label:ui.dests.settings"><svg><use href="#i-edit"/></svg></button>
       <button type="button" class="btn-icon dest-delete" data-i18n-attr="title:common.delete;aria-label:common.delete"><svg><use href="#i-trash"/></svg></button>
     </div>
   </div>
@@ -1011,6 +1012,10 @@
         <label class="field"><span data-i18n="ui.dests.max_rate"></span><span class="unit-input"><input type="text" inputmode="decimal" id="dest-rate" data-i18n-attr="placeholder:common.unlimited"><span id="dest-rate-unit" data-i18n="ui.unit.mb_s"></span></span></label>
       </div>
       <p class="field-help" data-i18n="ui.dests.limits_help"></p>
+      <div id="dest-unpack-box" hidden>
+        <label class="check"><input type="checkbox" id="dest-unpack"> <span data-i18n="ui.dests.unpack"></span></label>
+        <p class="field-help" data-i18n="ui.dests.unpack_help"></p>
+      </div>
       <p class="form-error" id="dest-error" hidden></p>
     </div>
     <footer class="modal-foot">
@@ -1165,10 +1170,10 @@
 <div class="toasts" id="toasts" aria-live="assertive"></div>
 
 <script src="text.js?v=1"></script>
-<script src="common.js?v=65"></script>
-<script src="jobs.js?v=11"></script>
-<script src="files.js?v=16"></script>
-<script src="dests.js?v=19"></script>
+<script src="common.js?v=66"></script>
+<script src="jobs.js?v=12"></script>
+<script src="files.js?v=17"></script>
+<script src="dests.js?v=20"></script>
 <script src="accounts.js?v=7"></script>
 <script src="tidy.js?v=7"></script>
 <script src="settings.js?v=14"></script>

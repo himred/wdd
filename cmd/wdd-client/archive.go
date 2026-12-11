@@ -54,6 +54,7 @@ type archiveStatus struct {
 	Waiting  int           `json:"waiting"` // all the pending files, those listed or not
 	Done     int           `json:"done"`    // archived since the client started
 	Failed   []archiveFail `json:"failed"`  // the last failures
+	Unpack   *unpackStatus `json:"unpack,omitempty"`
 }
 
 // archiveNow is the file being copied.
@@ -87,6 +88,8 @@ type archiver struct {
 	isArchive func(name string) bool
 	// noRename makes every move a copy, for the tests
 	noRename bool
+	// unpack: the extraction of the archives received, told in the status
+	unpack *unpacker
 }
 
 func newArchiver(f *fsys, stateDir string) *archiver {
@@ -270,6 +273,9 @@ func (a *archiver) status() archiveStatus {
 		c := *a.current
 		c.Copied = a.copied.Load()
 		st.Current = &c
+	}
+	if a.unpack != nil {
+		st.Unpack = a.unpack.status()
 	}
 	return st
 }

@@ -31,7 +31,7 @@ import (
 )
 
 const (
-	version    = "1.0.27"
+	version    = "1.0.28"
 	apiVersion = 1
 )
 
@@ -126,6 +126,7 @@ func main() {
 		go a.pollAccounts(ctx, pollEvery)
 	}
 	dest.Agents.OnChange = a.agentChanged
+	dest.Agents.OnRequest = a.agentRequest
 	// each user runs his max_jobs; WDD_PARALLEL may bound them all together
 	parallel, _ := strconv.Atoi(envOr("WDD_PARALLEL", "0"))
 	a.engine = engine.New(db, a.unrestrict, parallel)

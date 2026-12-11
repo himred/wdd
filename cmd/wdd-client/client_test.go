@@ -10,6 +10,8 @@ import (
 	"net"
 	"os"
 	"path/filepath"
+	"strings"
+	"sync"
 	"testing"
 	"time"
 
@@ -41,8 +43,13 @@ func tunnel(t *testing.T, dir string, serverKey ssh.Signer, clientKey ssh.Signer
 	arc := newArchiver(fs, filepath.Join(dir, ".wdd"))
 	arc.isArchive = func(n string) bool { return n == "arc" }
 	arc.noRename = true
+	arc.unpack = newUnpacker(fs, filepath.Join(dir, ".wdd"))
+	arc.unpack.quiet = 0
+	fs.written = arc.unpack.written
 	stop := make(chan struct{})
 	go arc.run(stop)
+	go arc.unpack.run(stop)
+	go arc.unpack.send(stop)
 	t.Cleanup(func() { close(stop) })
 	ln, _ := net.Listen("tcp", "127.0.0.1:0")
 	t.Cleanup(func() { ln.Close() })
@@ -276,6 +283,71 @@ func TestAgentArchive(t *testing.T) {
 	}
 	if b, err := os.ReadFile(filepath.Join(dir, "arc", "f.mkv")); err != nil || string(b) != "film" {
 		t.Fatalf("archived file: %q %v", b, err)
+	}
+}
+
+// The server turns unpacking on; an archive it writes is then extracted.
+func TestAgentUnpack(t *testing.T) {
+	// what the client tells the server
+	var mu sync.Mutex
+	var told []string
+	dest.Agents.OnRequest = func(_, kind string, payload []byte) bool {
+		var in struct{ Events []unpackEvent }
+		json.Unmarshal(payload, &in)
+		mu.Lock()
+		for _, e := range in.Events {
+			told = append(told, kind+" "+strings.Join(e.Files, ",")+" "+e.State)
+		}
+		mu.Unlock()
+		return true
+	}
+	defer func() { dest.Agents.OnRequest = nil }()
+	dir := t.TempDir()
+	d := tunnel(t, dir, signer(t), signer(t))
+	ag := d.(*dest.Agent)
+	ctx := context.Background()
+	if err := ag.SetUnpack(ctx, true); err != nil {
+		t.Fatal(err)
+	}
+	zp := filepath.Join(t.TempDir(), "s.zip")
+	makeZip(t, zp, map[string]string{"e1.mkv": "1", "e2.mkv": "2"})
+	data, err := os.ReadFile(zp)
+	if err != nil {
+		t.Fatal(err)
+	}
+	up, err := d.Begin(ctx, "Show.zip", ".down-123")
+	if err != nil {
+		t.Fatal(err)
+	}
+	write(t, up, data)
+	if _, err := up.Finish(ctx, false); err != nil {
+		t.Fatal(err)
+	}
+	deadline := time.Now().Add(5 * time.Second)
+	for {
+		st, err := ag.ArchiveStatus(ctx)
+		if err == nil && st.Unpack != nil && st.Unpack.Enabled && st.Unpack.Done == 1 {
+			break
+		}
+		if time.Now().After(deadline) {
+			t.Fatalf("not extracted: %+v %v", st, err)
+		}
+		time.Sleep(20 * time.Millisecond)
+	}
+	if got := tree(t, dir); got != "Show/ Show/e1.mkv Show/e2.mkv" {
+		t.Errorf("tree %s", got)
+	}
+	want := "unpack-events@wdd Show.zip waiting|unpack-events@wdd Show.zip running|unpack-events@wdd Show.zip done"
+	for deadline := time.Now().Add(5 * time.Second); ; time.Sleep(20 * time.Millisecond) {
+		mu.Lock()
+		got := strings.Join(told, "|")
+		mu.Unlock()
+		if got == want {
+			break
+		}
+		if time.Now().After(deadline) {
+			t.Fatalf("told:\n got %s\nwant %s", got, want)
+		}
 	}
 }
 
