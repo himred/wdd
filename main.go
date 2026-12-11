@@ -31,7 +31,7 @@ import (
 )
 
 const (
-	version    = "1.0.26"
+	version    = "1.0.27"
 	apiVersion = 1
 )
 
