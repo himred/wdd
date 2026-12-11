@@ -1,0 +1,45 @@
+#!/bin/sh
+# Start of the wdd image. With VPN_GW, everything goes out through the VPN
+# (its address on the Docker network); the private networks stay on the
+# Docker gateway. If a route cannot be set, the container stops rather than
+# going out in clear. Needs cap_add NET_ADMIN.
+# VPN_BYPASS: host names reached outside the VPN (services that refuse its
+# addresses), resolved again every minute.
+set -u
+if [ -n "${VPN_GW:-}" ]; then
+    # Docker gateway: the one of the private networks if already set
+    # (restart), else the original default route
+    lan_gw=$(ip route show 192.168.0.0/16 | awk '/via/ {print $3; exit}')
+    [ -z "$lan_gw" ] && lan_gw=$(ip route show default | awk '{print $3; exit}')
+    case "$lan_gw" in
+        ""|"$VPN_GW") echo "wdd-start: Docker gateway not found" >&2; exit 1 ;;
+    esac
+    for net in 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16; do
+        ip route replace "$net" via "$lan_gw" || exit 1
+    done
+    ip route replace default via "$VPN_GW" || exit 1
+    echo "wdd-start: out through the VPN $VPN_GW"
+
+    if [ -n "${VPN_BYPASS:-}" ]; then
+        (
+            old=""
+            while :; do
+                new=""
+                for h in $(echo "$VPN_BYPASS" | tr ',' ' '); do
+                    new="$new $(getent ahostsv4 "$h" | awk '{print $1}' | sort -u)"
+                done
+                new=$(echo $new)
+                for ip in $new; do
+                    ip route replace "$ip/32" via "$lan_gw"
+                done
+                for ip in $old; do
+                    case " $new " in *" $ip "*) ;; *) ip route del "$ip/32" 2>/dev/null ;; esac
+                done
+                [ "$old" != "$new" ] && echo "wdd-start: outside the VPN: $VPN_BYPASS -> $new"
+                old="$new"
+                sleep 60
+            done
+        ) &
+    fi
+fi
+exec /usr/local/bin/wdd "$@"

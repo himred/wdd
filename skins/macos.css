@@ -1,0 +1,119 @@
+/* wdd skin
+name: macOS
+scheme: light
+preview-bar: linear-gradient(180deg, #f6f6f6, #e3e3e3)
+preview-page: #ececec
+preview-card: #ffffff
+preview-accent: #007aff
+
+Every rule starts with :root[data-skin], set while a skin is active: it then
+wins over the base rules. The tokens are those of app.css (public skin API,
+version 1); scheme light or dark also gives the base rules of that scheme.
+*/
+
+/* macOS: a grey window, a light toolbar, white panels, blue accent and the
+   blue glow around the focused field */
+:root[data-skin] {
+  color-scheme: light;
+  --surface: #ececec;
+  --surface-2: #ffffff;
+  --surface-3: #e5e5e7;
+  --border: #d4d4d6;
+  --text: #1d1d1f;
+  --text-muted: #6e6e73;
+  --accent: #007aff;
+  --accent-text: #ffffff;
+  --state-ok: #28a745;
+  --state-warn: #e08600;
+  --state-bad: #ff3b30;
+  --state-idle: #aeaeb2;
+  --progress-down: #007aff;
+  --progress-track: #dcdce0;
+  --shadow: 0 0 0 0.5px rgb(0 0 0 / 0.08), 0 1px 3px rgb(0 0 0 / 0.08);
+  --shadow-lg: 0 0 0 0.5px rgb(0 0 0 / 0.12), 0 22px 70px rgb(0 0 0 / 0.3);
+  --radius: 10px;
+  --radius-small: 6px;
+  --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Inter", system-ui, sans-serif;
+  --font-num: "SF Mono", Menlo, ui-monospace, monospace;
+}
+
+:root[data-skin] input,
+:root[data-skin] select,
+:root[data-skin] button { font-family: inherit; }
+
+/* the toolbar of a window: light grey gradient, hairline under it */
+:root[data-skin] .topbar {
+  --surface-2: rgb(255 255 255 / 0.75);
+  --surface-3: rgb(0 0 0 / 0.06);
+  --border: rgb(0 0 0 / 0.12);
+  background: linear-gradient(180deg, rgb(246 246 246 / 0.92), rgb(227 227 227 / 0.92));
+  backdrop-filter: blur(20px) saturate(1.8);
+  border-bottom-color: #c8c8c8;
+}
+
+:root[data-skin] .brand-mark { border-radius: 7px; background: linear-gradient(180deg, #3d9bff, #007aff); }
+:root[data-skin] .provider-pill,
+:root[data-skin] .quota-chip { border-radius: var(--radius-small); box-shadow: 0 0.5px 1px rgb(0 0 0 / 0.12); }
+:root[data-skin] .topbar [data-view].is-current {
+  --current: rgb(0 0 0 / 0.18);
+  background: rgb(0 0 0 / 0.09);
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.1);
+}
+
+/* push buttons: white, a hairline and a soft shadow; the default one blue */
+:root[data-skin] .btn {
+  height: 30px;
+  border-color: rgb(0 0 0 / 0.12);
+  background: #fff;
+  box-shadow: 0 0.5px 1.5px rgb(0 0 0 / 0.12);
+  font-weight: 500;
+}
+:root[data-skin] .btn:not(:disabled):hover { filter: brightness(0.97); }
+:root[data-skin] .btn-primary {
+  border-color: #0a6ee0;
+  background: linear-gradient(180deg, #3d9bff, #007aff);
+  color: var(--accent-text);
+  box-shadow: 0 0.5px 1.5px rgb(0 80 200 / 0.3), inset 0 0.5px 0 rgb(255 255 255 / 0.3);
+}
+:root[data-skin] .btn-danger {
+  border-color: #e0332a;
+  background: linear-gradient(180deg, #ff6259, #ff3b30);
+  color: #fff;
+}
+:root[data-skin] .btn-ghost { background: #fff; }
+:root[data-skin] .btn-soft { background: rgb(0 122 255 / 0.1); border-color: rgb(0 122 255 / 0.3); color: #0062cc; }
+
+/* fields: white with the blue glow when focused */
+:root[data-skin] input[type="text"],
+:root[data-skin] input[type="password"],
+:root[data-skin] input[type="search"],
+:root[data-skin] input[type="date"],
+:root[data-skin] select {
+  border-color: rgb(0 0 0 / 0.16);
+  background-color: #fff;
+  box-shadow: inset 0 0.5px 1px rgb(0 0 0 / 0.06);
+}
+:root[data-skin] input[type="text"]:focus,
+:root[data-skin] input[type="password"]:focus,
+:root[data-skin] input[type="search"]:focus,
+:root[data-skin] input[type="date"]:focus,
+:root[data-skin] select:focus {
+  outline: none;
+  border-color: #6aacf5;
+  box-shadow: 0 0 0 3.5px rgb(0 122 255 / 0.3);
+}
+
+/* the filter tabs: a segmented control */
+:root[data-skin] .tabs .tab { border-radius: var(--radius-small); }
+:root[data-skin] .tab.is-active { background: #fff; box-shadow: 0 0.5px 2px rgb(0 0 0 / 0.18); }
+
+:root[data-skin] .modal { border-color: rgb(0 0 0 / 0.15); border-radius: 12px; }
+:root[data-skin] .modal::backdrop { background: rgb(0 0 0 / 0.18); backdrop-filter: none; }
+
+:root[data-skin] .files-head { background: #f5f5f7; }
+:root[data-skin] .files-list .files-row:nth-child(even) { background: #f7f7f9; }
+:root[data-skin] .files-list .files-row:hover { background: #ececf0; }
+:root[data-skin] .files-list .files-row.is-on,
+:root[data-skin] .files-list .files-row.is-on:hover { background: #dce9fb; }
+
+:root[data-skin] .fav-pill { border-radius: var(--radius-small); }

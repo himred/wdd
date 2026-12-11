@@ -1,0 +1,70 @@
+/* wdd skin
+name: Solarized
+scheme: dark
+preview-bar: #073642
+preview-page: #002b36
+preview-card: #073642
+preview-accent: #268bd2
+
+Every rule starts with :root[data-skin], set while a skin is active: it then
+wins over the base rules. The tokens are those of app.css (public skin API,
+version 1); scheme light or dark also gives the base rules of that scheme.
+*/
+
+/* Solarized (dark): the sixteen colors of the palette, base03 for the page,
+   base02 for the cards, the accents for the states and the kinds of file.
+   Palette:
+   base03 #002b36  base02 #073642  base01 #586e75  base00 #657b83
+   base0  #839496  base1  #93a1a1  base2  #eee8d5  base3  #fdf6e3
+   yellow #b58900  orange #cb4b16  red    #dc322f  magenta #d33682
+   violet #6c71c4  blue   #268bd2  cyan   #2aa198  green  #859900 */
+:root[data-skin] {
+  color-scheme: dark;
+  --surface: #002b36;
+  --surface-2: #073642;
+  --surface-3: #0b4351;
+  --border: #12495a;
+  --text: #93a1a1;
+  --text-muted: #7b8d8f;
+  --accent: #268bd2;
+  --accent-text: #fdf6e3;
+  --state-ok: #859900;
+  --state-warn: #b58900;
+  --state-bad: #dc322f;
+  --state-idle: #586e75;
+  --progress-down: #2aa198;
+  --progress-track: #0b4351;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.35);
+  --shadow-lg: 0 20px 50px rgb(0 0 0 / 0.5);
+}
+
+:root[data-skin] .topbar {
+  --surface-2: #0b4351;
+  --surface-3: #12495a;
+  background: #073642;
+  border-bottom-color: #12495a;
+}
+
+/* the mark and the titles in the warm accents */
+:root[data-skin] .brand-mark { background: #cb4b16; color: #fdf6e3; }
+:root[data-skin] .brand-name { color: #eee8d5; }
+:root[data-skin] #files-title,
+:root[data-skin] .modal-head h2 { color: #eee8d5; }
+
+:root[data-skin] .btn-primary:not(:disabled):hover { filter: brightness(1.12); }
+:root[data-skin] .btn-soft { background: rgb(38 139 210 / 0.15); border-color: rgb(38 139 210 / 0.5); color: #6cb4e6; }
+
+:root[data-skin] .modal { border-color: #12495a; }
+:root[data-skin] .modal::backdrop { background: rgb(0 20 26 / 0.6); }
+:root[data-skin] .fav-pill { background: #073642; }
+
+/* the kinds of file in the accents of the palette */
+:root[data-skin] .files-row.is-dir > svg { color: #268bd2; }
+:root[data-skin] .files-row > svg.is-video { color: #6c71c4; }
+:root[data-skin] .files-row > svg.is-audio { color: #2aa198; }
+:root[data-skin] .files-row > svg.is-pdf { color: #dc322f; }
+:root[data-skin] .files-row > svg.is-image { color: #d33682; }
+:root[data-skin] .files-row > svg.is-archive { color: #b58900; }
+:root[data-skin] .files-row > svg.is-text { color: #839496; }
+:root[data-skin] .files-list .files-row.is-on,
+:root[data-skin] .files-list .files-row.is-on:hover { background: rgb(38 139 210 / 0.18); }

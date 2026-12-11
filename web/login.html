@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title data-i18n="login.page_title"></title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563eb'/%3E%3Cpath d='M12 6v9m-4-4 4 4 4-4M7 18h10' stroke='white' stroke-width='2.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="app.css?v=163">
+<script src="theme.js?v=8"></script>
+<script data-i18n-dict></script>
+<script src="text.js?v=1" defer></script>
+<script src="login.js?v=6" defer></script>
+</head>
+<body class="login-page">
+
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-logo" viewBox="0 0 24 24"><path d="M12 5v10m-4.5-4.5L12 15l4.5-4.5M6 19h12"/></symbol>
+</svg>
+
+<main class="login">
+  <div class="brand login-brand">
+    <svg class="brand-mark"><use href="#i-logo"/></svg>
+    <span class="brand-name">wdd</span>
+  </div>
+  <form class="login-box" id="login-form" autocomplete="on">
+    <h1 id="login-title" data-i18n="login.title"></h1>
+    <label class="field"><span data-i18n="login.name"></span><input type="text" id="login-name" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus></label>
+    <label class="field"><span data-i18n="login.password"></span><input type="password" id="login-password" name="password" autocomplete="current-password" required></label>
+    <p class="form-error" id="login-error" role="alert" hidden></p>
+    <button type="submit" class="btn btn-primary login-submit" id="login-submit" data-i18n="login.submit"></button>
+    <a class="login-back" id="login-back" href="./" hidden data-i18n="login.back"></a>
+  </form>
+</main>
+
+</body>
+</html>

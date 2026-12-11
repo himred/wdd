@@ -1,0 +1,61 @@
+/* wdd skin
+name: Bleu
+scheme: light
+preview-bar: #30426a
+preview-page: #bcc8e1
+preview-card: #f7f9fd
+preview-accent: #5b66a0
+
+Every rule starts with :root[data-skin], set while a skin is active: it then
+wins over the base rules. The tokens are those of app.css (public skin API,
+version 1); scheme light or dark also gives the base rules of that scheme.
+*/
+
+/* Bleu: slate page, off-white cards, navy bar */
+:root[data-skin] {
+  color-scheme: light;
+  --surface: #bcc8e1;
+  --surface-2: #f7f9fd;
+  --surface-3: #dbe2f0;
+  --border: #c3cde2;
+  --text: #141a24;
+  --text-muted: #566074;
+  --accent: #30426a;
+  --accent-text: #ffffff;
+  --state-ok: #4f9e5f;
+  --state-warn: #c27e1c;
+  --state-bad: #d64f4f;
+  --state-idle: #a3abbc;
+  --progress-down: #5b66a0;
+  --progress-track: #d9dce3;
+  --shadow: 0 1px 2px rgb(20 30 60 / 0.08), 0 6px 18px rgb(20 30 60 / 0.08);
+  --shadow-lg: 0 1px 2px rgb(20 30 60 / 0.08), 0 12px 34px rgb(20 30 60 / 0.22);
+}
+
+:root[data-skin] { --page-bg: linear-gradient(180deg, #bcc8e1, #aeb8cc) fixed; }
+:root[data-skin] body { background: var(--page-bg); }
+
+:root[data-skin] .topbar {
+  --text: #dde4f2;
+  --text-muted: #aab6d0;
+  --surface-2: rgb(255 255 255 / 0.08);
+  --surface-3: rgb(255 255 255 / 0.16);
+  --border: rgb(255 255 255 / 0.16);
+  --accent: #f7f9fd;
+  --accent-text: #30426a;
+  --progress-down: #aab4de;
+  --progress-track: rgb(255 255 255 / 0.16);
+  background: linear-gradient(180deg, #3a4d79, #30426a);
+  border-bottom-color: #22314f;
+  color: var(--text);
+}
+
+/* favorites: navy outlined pills on the page, as the first downloader */
+:root[data-skin] .fav-pill {
+  border: 2px solid #30426a;
+  background: rgb(48 66 106 / 0.1);
+  font-size: 17px;
+}
+:root[data-skin] .fav-pill a { color: #30426a; }
+:root[data-skin] .fav-pill a:hover { color: #141a24; }
+:root[data-skin] .fav-sep { color: #5b66a0; }

@@ -1,0 +1,130 @@
+/* wdd skin
+name: Windows
+scheme: light
+preview-bar: #eef2f8
+preview-page: linear-gradient(160deg, #eef2f8, #f3f0f6)
+preview-card: #fbfbfb
+preview-accent: #0067c0
+
+Every rule starts with :root[data-skin], set while a skin is active: it then
+wins over the base rules. The tokens are those of app.css (public skin API,
+version 1); scheme light or dark also gives the base rules of that scheme.
+*/
+
+/* Windows: a light desktop, translucent bars, square-ish corners, blue accent
+   and an accent line under the focused field */
+:root[data-skin] {
+  color-scheme: light;
+  --surface: #f3f3f3;
+  --surface-2: #fbfbfb;
+  --surface-3: #f0f0f0;
+  --border: #e3e3e3;
+  --text: #1b1b1b;
+  --text-muted: #5f5f5f;
+  --accent: #0067c0;
+  --accent-text: #ffffff;
+  --state-ok: #0f7b0f;
+  --state-warn: #b45f06;
+  --state-bad: #c42b1c;
+  --state-idle: #a0a0a0;
+  --progress-down: #0067c0;
+  --progress-track: #dcdcdc;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 2px 6px rgb(0 0 0 / 0.04);
+  --shadow-lg: 0 8px 16px rgb(0 0 0 / 0.14), 0 32px 64px rgb(0 0 0 / 0.19);
+  --radius: 8px;
+  --radius-small: 4px;
+  --font-ui: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --font-num: "Cascadia Mono", Consolas, ui-monospace, monospace;
+  --page-bg: linear-gradient(160deg, #eef2f8 0%, #f3f3f3 45%, #f3f0f6 100%) fixed;
+}
+
+:root[data-skin] body { background: var(--page-bg); }
+
+:root[data-skin] input,
+:root[data-skin] select,
+:root[data-skin] button { font-family: inherit; }
+
+/* the bar: light and translucent over the page */
+:root[data-skin] .topbar {
+  --surface-2: rgb(255 255 255 / 0.7);
+  --surface-3: rgb(0 0 0 / 0.05);
+  --border: rgb(0 0 0 / 0.08);
+  background: rgb(243 243 243 / 0.78);
+  backdrop-filter: blur(24px) saturate(1.4);
+  border-bottom-color: rgb(0 0 0 / 0.08);
+}
+
+:root[data-skin] .provider-pill,
+:root[data-skin] .quota-chip { border-radius: var(--radius-small); }
+:root[data-skin] .topbar [data-view].is-current {
+  --current: var(--accent);
+  background: rgb(255 255 255 / 0.9);
+  box-shadow: inset 0 -2px 0 var(--accent);
+  border-color: rgb(0 0 0 / 0.08);
+}
+:root[data-skin] .brand-mark { border-radius: 6px; }
+
+/* buttons: flat, a darker bottom edge */
+:root[data-skin] .btn {
+  border-color: rgb(0 0 0 / 0.07);
+  border-bottom-color: rgb(0 0 0 / 0.16);
+  background: #fdfdfd;
+  font-weight: 500;
+}
+:root[data-skin] .btn:not(:disabled):hover { background: #f6f6f6; filter: none; }
+:root[data-skin] .btn-primary {
+  border-color: #0a64b4;
+  border-bottom-color: #003e73;
+  background: var(--accent);
+  color: var(--accent-text);
+}
+:root[data-skin] .btn-primary:not(:disabled):hover { background: #1975c5; }
+:root[data-skin] .btn-danger {
+  border-color: #b02a1b;
+  border-bottom-color: #7d1a10;
+  background: var(--state-bad);
+  color: #fff;
+}
+:root[data-skin] .btn-danger:not(:disabled):hover { background: #cf3b2c; }
+:root[data-skin] .btn-ghost { background: transparent; }
+:root[data-skin] .btn-soft { background: rgb(0 103 192 / 0.08); border-color: rgb(0 103 192 / 0.3); color: var(--accent); }
+
+/* fields: white, a line under them, the accent line when focused */
+:root[data-skin] input[type="text"],
+:root[data-skin] input[type="password"],
+:root[data-skin] input[type="search"],
+:root[data-skin] input[type="date"],
+:root[data-skin] select {
+  border-color: rgb(0 0 0 / 0.07);
+  border-bottom-color: rgb(0 0 0 / 0.36);
+  border-radius: var(--radius-small);
+  background-color: #fdfdfd;
+}
+:root[data-skin] input[type="text"]:focus,
+:root[data-skin] input[type="password"]:focus,
+:root[data-skin] input[type="search"]:focus,
+:root[data-skin] input[type="date"]:focus,
+:root[data-skin] select:focus {
+  outline: none;
+  border-bottom-color: var(--accent);
+  box-shadow: inset 0 -1px 0 var(--accent);
+  background-color: #fff;
+}
+:root[data-skin] .files-search input[type="search"] { border-radius: var(--radius-small); }
+
+:root[data-skin] .tab { border-radius: var(--radius-small); }
+:root[data-skin] .tab.is-active { box-shadow: var(--shadow), inset 0 -2px 0 var(--accent); }
+
+:root[data-skin] .modal { border-color: rgb(0 0 0 / 0.1); border-radius: 8px; }
+:root[data-skin] .modal::backdrop { background: rgb(0 0 0 / 0.3); backdrop-filter: none; }
+:root[data-skin] .modal-foot { background: #f3f3f3; border-top: 1px solid var(--border); border-radius: 0 0 8px 8px; }
+
+:root[data-skin] .fav-pill { border-radius: var(--radius-small); }
+
+/* folders: yellow, filled, as in the file explorer */
+:root[data-skin] .files-row.is-dir > svg,
+:root[data-skin] .arc-row:not([data-f=""]) .arc-icon svg {
+  color: #d39a12;
+  fill: #ffca4a;
+  stroke-width: 1.6;
+}

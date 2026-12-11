@@ -1,0 +1,92 @@
+/* wdd skin
+name: Nuit
+scheme: dark
+preview-bar: #17233a
+preview-page: radial-gradient(ellipse at 50% 0, #0d1a3d, #03050f)
+preview-card: #111a33
+preview-accent: #4fc3f7
+
+Every rule starts with :root[data-skin], set while a skin is active: it then
+wins over the base rules. The tokens are those of app.css (public skin API,
+version 1); scheme light or dark also gives the base rules of that scheme.
+*/
+
+/* Nuit: blue-black night, cyan accent, glowing buttons, smoked glass */
+:root[data-skin] {
+  color-scheme: dark;
+  --surface: #03050f;
+  --surface-2: #111a33;
+  --surface-3: #192444;
+  --border: #24304f;
+  --text: #b8c2d6;
+  --text-muted: #909cb5;
+  --accent: #1976d2;
+  --accent-text: #e3eaf7;
+  --state-ok: #66bb6a;
+  --state-warn: #ffb74d;
+  --state-bad: #ef5350;
+  --state-idle: #6f7a93;
+  --progress-down: #4fc3f7;
+  --progress-track: #1c2848;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.5);
+  --shadow-lg: 0 24px 70px rgb(0 0 0 / 0.65);
+}
+
+:root[data-skin] { --page-bg: radial-gradient(ellipse 90% 60% at 50% -10%, #0d1a3d 0%, #050816 55%, #03050f 100%) fixed; }
+:root[data-skin] body {
+  background: var(--page-bg);
+}
+
+:root[data-skin] .topbar {
+  background: #17233a;
+  border-bottom-color: rgb(79 195 247 / 0.35);
+  box-shadow: 0 0 22px rgb(79 195 247 / 0.14);
+}
+
+:root[data-skin] .fav-pill { background: #17233a; }
+
+:root[data-skin] .job,
+:root[data-skin] .dest { border-color: rgb(255 255 255 / 0.09); }
+:root[data-skin] .dest { background: rgb(255 255 255 / 0.03); }
+
+:root[data-skin] .btn-primary,
+:root[data-skin] .brand-mark {
+  background: linear-gradient(180deg, #1976d2, #0d47a1);
+  box-shadow: 0 4px 16px rgb(21 101 192 / 0.35), inset 0 1px 0 rgb(255 255 255 / 0.12);
+}
+
+:root[data-skin] .btn-primary:not(:disabled):hover {
+  filter: brightness(1.15);
+  box-shadow: 0 4px 22px rgb(21 101 192 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.15);
+}
+
+:root[data-skin] .btn-danger {
+  background: linear-gradient(180deg, #e53935, #b71c1c);
+  box-shadow: 0 4px 16px rgb(229 57 53 / 0.3), inset 0 1px 0 rgb(255 255 255 / 0.12);
+}
+
+:root[data-skin] .modal {
+  border-color: rgb(79 195 247 / 0.22);
+  border-radius: 16px;
+  background: rgb(10 15 36 / 0.88);
+  box-shadow:
+    0 0 0 1px rgb(79 195 247 / 0.08),
+    0 0 28px rgb(79 195 247 / 0.22),
+    0 0 70px rgb(79 195 247 / 0.1),
+    0 24px 70px rgb(0 0 0 / 0.65),
+    inset 0 1px 0 rgb(255 255 255 / 0.06);
+  backdrop-filter: blur(22px);
+}
+
+:root[data-skin] .modal::backdrop { background: rgb(3 5 15 / 0.55); }
+:root[data-skin] .prefs-nav { background: rgb(255 255 255 / 0.03); }
+
+/* the progress bar is a laser line with a spark at its front */
+:root[data-skin] .job-bar::-webkit-progress-value {
+  background: linear-gradient(90deg, rgb(79 195 247 / 0.35), #4fc3f7 85%, #fff);
+  box-shadow: 0 0 8px rgb(79 195 247 / 0.7);
+}
+
+:root[data-skin] .job-bar::-moz-progress-bar {
+  background: linear-gradient(90deg, rgb(79 195 247 / 0.35), #4fc3f7 85%, #fff);
+}

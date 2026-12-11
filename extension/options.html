@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>wdd</title>
+<link rel="stylesheet" href="options.css">
+</head>
+<body>
+<form id="form" autocomplete="off">
+  <h1>wdd</h1>
+  <label class="field">
+    <span>Adresse de wdd</span>
+    <input type="url" id="server" placeholder="https://wdd.example.org" required>
+  </label>
+  <label class="field">
+    <span>Jeton</span>
+    <input type="password" id="token" placeholder="wdd_..." spellcheck="false">
+  </label>
+  <p class="help">Le jeton se cr&#xe9;e dans wdd&#xa0;: R&#xe9;glages, section Jeton. Il n'est demand&#xe9; qu'une fois et reste dans ce navigateur.</p>
+  <div class="foot">
+    <span id="status" role="status"></span>
+    <button type="button" id="test">Tester</button>
+    <button type="submit" id="save">Enregistrer</button>
+  </div>
+</form>
+<script src="common.js"></script>
+<script src="options.js"></script>
+</body>
+</html>

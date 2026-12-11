@@ -1,0 +1,16 @@
+# wdd-client: receives the files downloaded by a wdd server.
+#   docker build -f Dockerfile.client -t wdd-client .
+FROM golang:1.27-trixie AS build
+WORKDIR /src
+COPY go.mod go.sum ./
+RUN go mod download
+COPY cmd/wdd-client ./cmd/wdd-client
+COPY internal ./internal
+RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /wdd-client ./cmd/wdd-client
+
+FROM scratch
+COPY --from=build /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
+COPY --from=build /wdd-client /wdd-client
+ENV WDD_DIR=/downloads
+VOLUME /downloads
+ENTRYPOINT ["/wdd-client"]

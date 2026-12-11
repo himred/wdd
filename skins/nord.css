@@ -1,0 +1,62 @@
+/* wdd skin
+name: Nord
+scheme: dark
+preview-bar: #3b4252
+preview-page: #2e3440
+preview-card: #3b4252
+preview-accent: #88c0d0
+
+Every rule starts with :root[data-skin], set while a skin is active: it then
+wins over the base rules. The tokens are those of app.css (public skin API,
+version 1); scheme light or dark also gives the base rules of that scheme.
+*/
+
+/* Nord: Polar Night for the page and the panels (nord0 #2e3440 to
+   nord3 #4c566a), Snow Storm for the text (nord4 #d8dee9, nord6 #eceff4),
+   Frost for the accents (nord8 #88c0d0 primary), Aurora for the states
+   (nord11 red, nord12 orange, nord13 yellow, nord14 green, nord15 purple) */
+:root[data-skin] {
+  color-scheme: dark;
+  --surface: #2e3440;
+  --surface-2: #3b4252;
+  --surface-3: #434c5e;
+  --border: #4c566a;
+  --text: #d8dee9;
+  --text-muted: #a5aebe;
+  --accent: #88c0d0;
+  --accent-text: #2e3440;
+  --state-ok: #a3be8c;
+  --state-warn: #ebcb8b;
+  --state-bad: #bf616a;
+  --state-idle: #4c566a;
+  --progress-down: #81a1c1;
+  --progress-track: #434c5e;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.35);
+  --shadow-lg: 0 20px 50px rgb(0 0 0 / 0.5);
+}
+
+:root[data-skin] .topbar {
+  --surface-2: #434c5e;
+  --surface-3: #4c566a;
+  background: #3b4252;
+  border-bottom-color: #2e3440;
+}
+
+:root[data-skin] .brand-mark { background: #5e81ac; color: #eceff4; }
+:root[data-skin] .brand-name,
+:root[data-skin] #files-title,
+:root[data-skin] .modal-head h2 { color: #eceff4; }
+
+:root[data-skin] .btn-primary:not(:disabled):hover { filter: brightness(1.1); }
+:root[data-skin] .btn-danger { color: #eceff4; }
+:root[data-skin] .modal { border-color: #4c566a; }
+:root[data-skin] .fav-pill { background: #3b4252; }
+
+/* the kinds of file in the accents of the palette */
+:root[data-skin] .files-row.is-dir > svg { color: #88c0d0; }
+:root[data-skin] .files-row > svg.is-video { color: #b48ead; }
+:root[data-skin] .files-row > svg.is-audio { color: #a3be8c; }
+:root[data-skin] .files-row > svg.is-pdf { color: #bf616a; }
+:root[data-skin] .files-row > svg.is-image { color: #d08770; }
+:root[data-skin] .files-row > svg.is-archive { color: #ebcb8b; }
+:root[data-skin] .files-row > svg.is-text { color: #a5aebe; }

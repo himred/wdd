@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>wdd</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563eb'/%3E%3Cpath d='M12 6v9m-4-4 4 4 4-4M7 18h10' stroke='white' stroke-width='2.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="app.css?v=163">
+<script src="theme.js?v=8"></script>
+<script data-i18n-dict></script>
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-logo" viewBox="0 0 24 24"><path d="M12 5v10m-4.5-4.5L12 15l4.5-4.5M6 19h12"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></symbol>
+  <symbol id="i-restore" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+  <symbol id="i-retry" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 8v5M12 16.5v.5"/><circle cx="12" cy="12" r="9"/></symbol>
+  <symbol id="i-broom" viewBox="0 0 24 24"><path d="M19 4l-7 7M9.5 10.5l4 4M9.5 10.5C7 11 5 12.5 4 20c7.5-1 9-3 9.5-5.5"/><path d="M7 16.5l1.5-1.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12m-5-5 5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M5 20h14"/></symbol>
+  <symbol id="i-magnet" viewBox="0 0 24 24"><path d="M5 4h4v8a3 3 0 0 0 6 0V4h4v8a7 7 0 0 1-14 0zM5 8h4M15 8h4"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2M14 9l2 2"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+  <symbol id="i-drive" viewBox="0 0 24 24"><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M5 13l2.5-8h9L19 13M7 16.5h.01M11 16.5h.01"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.2 9.1 4.5 4.5 0 0 0 7 18z"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24"><path d="M7 20V5M3.5 8.5 7 5l3.5 3.5M17 4v15M13.5 15.5 17 19l3.5-3.5"/></symbol>
+  <symbol id="i-nas" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="7" rx="1.5"/><rect x="4" y="13" width="16" height="7" rx="1.5"/><path d="M8 7.5h.01M8 16.5h.01"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M9 14l-4-4 4-4M5 10h9a5 5 0 0 1 5 5v4"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol>
+  <symbol id="i-dn" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M10 3l1.6 4.4L16 9l-4.4 1.6L10 15l-1.6-4.4L4 9l4.4-1.6zM18 14l.8 2.2L21 17l-2.2.8L18 20l-.8-2.2L15 17l2.2-.8z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 16l4-4-4-4M19 12H9"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5"/></symbol>
+  <symbol id="i-file-video" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5"/><path d="M10 11.5v6l4.8-3z"/></symbol>
+  <symbol id="i-file-audio" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5"/><path d="M11 17.5V11.2l4-1.2v6"/><circle cx="9.6" cy="17.5" r="1.4"/><circle cx="13.6" cy="16" r="1.4"/></symbol>
+  <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5"/><path d="M8.5 12h7M8.5 15h7M8.5 18h4.5"/></symbol>
+  <symbol id="i-file-pdf" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5"/><path d="M8 18.5c1.5-1 3.2-4.2 3.6-6.6.2-1.2-.9-1.4-1-.4-.3 2.6 2.4 5.5 5 6 1.2.2 1.2-1 .1-1.1-2.5-.3-5.7.6-7.7 2.1z"/></symbol>
+  <symbol id="i-file-image" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5"/><circle cx="9.5" cy="11.5" r="1.3"/><path d="M7.5 18.5l3.2-3.6 2.1 2.1 1.6-1.6 2.1 3.1"/></symbol>
+  <symbol id="i-file-archive" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5"/><path d="M11 3v2M11 7v2M11 11v2M9.8 14.5h2.4v3.5H9.8z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+  <symbol id="i-sort" viewBox="0 0 24 24"><path d="m8 10 4-4 4 4"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 16v-5M12 16V6M17 16v-8"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4.5 17a8 8 0 1 1 15 0"/><path d="M12 15l4-5"/><circle cx="12" cy="15.5" r="1.2" class="fill"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 8.5 4.2 9.5 6-.4.8-1.3 2-2.6 3.2M6.4 7.6C4.6 8.8 3.2 10.6 2.5 12c1 1.8 4.5 6 9.5 6 1.6 0 3-.4 4.3-1"/><path d="M9.9 10a3 3 0 0 0 4.1 4.1"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-log" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width="3"/></symbol>
+  <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></symbol>
+  <symbol id="i-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" class="fill"/></symbol>
+</svg>
+
+<header class="topbar">
+  <a class="brand" href="./" data-i18n-attr="title:ui.top.downloads">
+    <svg class="brand-mark"><use href="#i-logo"/></svg>
+    <span class="brand-name">wdd</span>
+  </a>
+
+  <div class="rate" data-i18n-attr="title:ui.top.rate">
+    <canvas class="rate-graph" id="rate-graph" aria-hidden="true"></canvas>
+    <div class="rate-text">
+      <span class="rate-value" id="rate-value">0</span>
+      <span class="rate-unit" id="rate-unit" data-i18n="ui.unit.mb_s"></span>
+    </div>
+  </div>
+
+  <div class="providers">
+    <a class="provider-pill icon-pill view-pill" href="./" data-view="" data-i18n-attr="title:ui.top.downloads;aria-label:ui.top.downloads"><svg aria-hidden="true"><use href="#i-down"/></svg></a>
+    <button type="button" class="provider-pill icon-pill" id="add-btn" data-i18n-attr="title:ui.top.add_links;aria-label:ui.top.add_links"><svg aria-hidden="true"><use href="#i-upload"/></svg></button>
+    <div class="pills" id="dests" data-i18n-attr="aria-label:ui.top.dests"><button type="button" class="provider-pill icon-pill is-pending" disabled data-i18n-attr="aria-label:ui.top.files" data-view="files"><span class="dot"></span><svg aria-hidden="true"><use href="#i-folder"/></svg></button></div>
+    <a class="provider-pill icon-pill view-pill" href="history" data-view="history" data-i18n-attr="title:ui.top.history;aria-label:ui.top.history"><svg aria-hidden="true"><use href="#i-search"/></svg></a>
+    <a class="provider-pill icon-pill view-pill" href="stats" data-view="stats" data-i18n-attr="title:ui.top.stats;aria-label:ui.top.stats"><svg aria-hidden="true"><use href="#i-chart"/></svg></a>
+    <a class="provider-pill icon-pill view-pill admin-only" href="log" data-view="log" data-i18n-attr="title:ui.top.log;aria-label:ui.top.log"><svg aria-hidden="true"><use href="#i-log"/></svg></a>
+    <a class="provider-pill icon-pill" id="state-pill" href="status" data-view="status" data-i18n-attr="aria-label:ui.top.state" hidden><span class="dot"></span><svg aria-hidden="true"><use href="#i-pulse"/></svg></a>
+    <strong class="server-message" id="server-message" hidden></strong>
+    <div class="quota-chip" id="quota-chip" role="img" hidden><span class="quota-chip-text" id="quota-chip-text"></span><progress class="quota-bar" id="quota-chip-bar" max="1" value="0"></progress></div>
+  </div>
+
+  <div class="actions">
+    <button type="button" class="btn-icon" id="prefs-btn" data-i18n-attr="title:ui.top.settings;aria-label:ui.top.settings">
+      <svg><use href="#i-gear"/></svg>
+    </button>
+    <div class="account" id="account">
+      <button type="button" class="account-btn" id="account-btn" aria-haspopup="menu" aria-expanded="false" data-i18n-attr="title:ui.top.accounts;aria-label:ui.top.accounts"></button>
+      <div class="account-menu" id="account-menu" role="menu" hidden></div>
+    </div>
+  </div>
+</header>
+
+<main class="page" id="home">
+  <nav class="favbar" id="favbar" data-i18n-attr="aria-label:ui.home.favorites" hidden></nav>
+  <div class="alert-box" id="alert-box" role="alert" hidden>
+    <svg><use href="#i-alert"/></svg>
+    <div class="alert-text">
+      <strong data-i18n="ui.home.space_watch"></strong>
+      <ul id="alert-list"></ul>
+    </div>
+    <button type="button" class="btn btn-small alert-open" id="alert-open" data-i18n="ui.home.adjust"></button>
+  </div>
+  <div class="listbar">
+  <nav class="tabs" id="tabs" data-i18n-attr="aria-label:ui.home.filter">
+    <button type="button" class="tab is-active" data-filter="all"><span data-i18n="ui.tabs.all"></span> <span class="count" data-count="all"></span></button>
+    <button type="button" class="tab" data-filter="active"><span data-i18n="ui.tabs.active"></span> <span class="count" data-count="active"></span></button>
+    <button type="button" class="tab" data-filter="queued"><span data-i18n="ui.tabs.queued"></span> <span class="count" data-count="queued"></span></button>
+    <button type="button" class="tab" data-filter="done"><span data-i18n="ui.tabs.done"></span> <span class="count" data-count="done"></span></button>
+    <button type="button" class="tab" data-filter="failed"><span data-i18n="ui.tabs.errors"></span> <span class="count" data-count="failed"></span></button>
+    <button type="button" class="tab" data-filter="hidden"><span data-i18n="ui.tabs.removed"></span> <span class="count" data-count="hidden"></span></button>
+    <span class="tabs-spacer"></span>
+    <button type="button" class="btn btn-ghost btn-small" id="clear-btn" hidden data-i18n="ui.home.clear"></button>
+    <span class="link-state" id="link-state" role="status" hidden data-i18n="ui.home.link_lost"></span>
+  </nav>
+  <label class="view-user admin-only" id="view-user-box" hidden><svg aria-hidden="true"><use href="#i-users"/></svg><select id="view-user" data-i18n-attr="aria-label:ui.home.view_user"></select></label>
+  </div>
+
+  <section class="jobs" id="jobs" aria-live="polite"></section>
+
+  <div class="empty" id="empty" hidden>
+    <svg><use href="#i-down"/></svg>
+    <p class="empty-title" id="empty-title" data-i18n="ui.home.empty_title"></p>
+    <p class="empty-text" id="empty-text" data-i18n-html="ui.home.empty_text"></p>
+  </div>
+</main>
+<main class="page page-wide" id="view" hidden></main>
+
+<template id="tpl-history" data-i18n-attr="data-title:ui.top.history" data-js="history.js?v=22">
+  <form class="filters" id="filters" role="search">
+    <label class="filter-search"><svg aria-hidden="true"><use href="#i-search"/></svg><input type="search" name="q" data-i18n-attr="placeholder:ui.history.search_ph;aria-label:ui.history.search" autocomplete="off"></label>
+    <label class="view-user" id="user-box" hidden><svg aria-hidden="true"><use href="#i-users"/></svg><select name="user" data-i18n-attr="aria-label:ui.field.user"></select></label>
+    <select name="state" data-i18n-attr="aria-label:ui.top.state">
+      <option value="" data-i18n="ui.history.all_states"></option>
+      <option value="done" data-i18n="ui.history.done"></option>
+      <option value="failed" data-i18n="ui.history.failed"></option>
+      <option value="canceled" data-i18n="ui.history.canceled"></option>
+    </select>
+    <select name="plugin" data-i18n-attr="aria-label:ui.history.debrider"><option value="" data-i18n="ui.history.all_debriders"></option></select>
+    <span class="filter-dates">
+      <input type="date" name="from" data-i18n-attr="aria-label:ui.history.from">
+      <span aria-hidden="true">&#x2192;</span>
+      <input type="date" name="to" data-i18n-attr="aria-label:ui.history.to">
+    </span>
+    <button type="reset" class="btn btn-ghost btn-small" id="filters-reset" data-i18n="ui.history.reset"></button>
+  </form>
+
+  <p class="hist-summary" id="hist-summary" aria-live="polite"></p>
+
+  <div class="hist-wrap">
+    <table class="hist" id="hist">
+      <thead>
+        <tr>
+          <th class="hist-date" data-sort="date" aria-sort="descending"><button type="button"><span data-i18n="ui.history.start"></span><svg><use href="#i-sort"/></svg></button></th>
+          <th class="hist-file" data-sort="name"><button type="button"><span data-i18n="ui.field.file"></span><svg><use href="#i-sort"/></svg></button></th>
+          <th class="hist-num" data-sort="size"><button type="button"><span data-i18n="ui.field.size"></span><svg><use href="#i-sort"/></svg></button></th>
+          <th class="hist-num" data-i18n="ui.history.speed"></th>
+          <th data-i18n="ui.history.debrider"></th>
+          <th class="hist-user" data-i18n="ui.field.user"></th>
+          <th data-i18n="ui.top.state"></th>
+          <th class="hist-act"><span class="sr-only" data-i18n="ui.history.actions"></span></th>
+        </tr>
+      </thead>
+      <tbody id="hist-rows"></tbody>
+    </table>
+  </div>
+
+  <div class="empty" id="hist-empty" hidden>
+    <svg><use href="#i-search"/></svg>
+    <p class="empty-title" data-i18n="ui.history.empty_title"></p>
+    <p class="empty-text" data-i18n="ui.history.empty_text"></p>
+  </div>
+
+  <div class="hist-more"><button type="button" class="btn btn-ghost" id="hist-more" hidden data-i18n="ui.history.more"></button></div>
+</template>
+<template id="tpl-stats" data-i18n-attr="data-title:ui.top.stats" data-js="stats.js?v=14">
+  <form class="filters" id="filters">
+    <select name="days" data-i18n-attr="aria-label:ui.stats.period">
+      <option value="today" data-i18n="ui.stats.today"></option>
+      <option value="yesterday" data-i18n="ui.stats.yesterday"></option>
+      <option value="7" data-i18n="ui.stats.d7"></option>
+      <option value="14" data-i18n="ui.stats.d14"></option>
+      <option value="30" selected data-i18n="ui.stats.d30"></option>
+      <option value="91" data-i18n="ui.stats.m3"></option>
+      <option value="182" data-i18n="ui.stats.m6"></option>
+      <option value="year" data-i18n="ui.stats.year"></option>
+      <option value="365" data-i18n="ui.stats.m12"></option>
+      <option value="730" data-i18n="ui.stats.y2"></option>
+      <option value="0" data-i18n="ui.stats.all"></option>
+    </select>
+    <label class="view-user" id="user-box" hidden><svg aria-hidden="true"><use href="#i-users"/></svg><select name="user" data-i18n-attr="aria-label:ui.field.user"></select></label>
+  </form>
+
+  <div class="stats" id="stats">
+    <section class="kpis" id="kpis" data-i18n-attr="aria-label:ui.stats.summary"></section>
+
+    <section class="viz viz-wide" id="viz-volume">
+      <header class="viz-head"><h2 data-i18n="ui.stats.volume"></h2><p class="viz-sub"></p></header>
+      <div class="viz-legend"></div>
+      <div class="viz-plot"></div>
+      <details class="viz-table"><summary data-i18n="ui.stats.see_numbers"></summary><div></div></details>
+    </section>
+
+    <section class="viz viz-wide" id="viz-rate">
+      <header class="viz-head"><h2 data-i18n="ui.stats.rate"></h2><p class="viz-sub"></p></header>
+      <div class="viz-plot"></div>
+      <details class="viz-table"><summary data-i18n="ui.stats.see_numbers"></summary><div></div></details>
+    </section>
+
+    <section class="viz" id="viz-sites">
+      <header class="viz-head"><h2 data-i18n="ui.stats.by_site"></h2><p class="viz-sub"></p></header>
+      <div class="viz-plot"></div>
+      <details class="viz-table"><summary data-i18n="ui.stats.see_numbers"></summary><div></div></details>
+    </section>
+
+    <section class="viz" id="viz-sites-rate">
+      <header class="viz-head"><h2 data-i18n="ui.stats.rate_by_site"></h2><p class="viz-sub"></p></header>
+      <div class="viz-plot"></div>
+      <details class="viz-table"><summary data-i18n="ui.stats.see_numbers"></summary><div></div></details>
+    </section>
+
+    <section class="viz" id="viz-plugins">
+      <header class="viz-head"><h2 data-i18n="ui.stats.by_debrider"></h2><p class="viz-sub"></p></header>
+      <div class="viz-plot"></div>
+      <details class="viz-table"><summary data-i18n="ui.stats.see_numbers"></summary><div></div></details>
+    </section>
+
+    <section class="viz" id="viz-plugins-rate">
+      <header class="viz-head"><h2 data-i18n="ui.stats.rate_by_debrider"></h2><p class="viz-sub"></p></header>
+      <div class="viz-plot"></div>
+      <details class="viz-table"><summary data-i18n="ui.stats.see_numbers"></summary><div></div></details>
+    </section>
+
+    <section class="viz" id="viz-users" hidden>
+      <header class="viz-head"><h2 data-i18n="ui.stats.by_user"></h2><p class="viz-sub"></p></header>
+      <div class="viz-plot"></div>
+      <details class="viz-table"><summary data-i18n="ui.stats.see_numbers"></summary><div></div></details>
+    </section>
+
+    <section class="viz" id="viz-errors">
+      <header class="viz-head"><h2 data-i18n="ui.stats.errors"></h2><p class="viz-sub"></p></header>
+      <div class="viz-plot"></div>
+      <details class="viz-table"><summary data-i18n="ui.stats.see_numbers"></summary><div></div></details>
+    </section>
+  </div>
+  <div class="viz-tip" id="viz-tip" role="tooltip" hidden></div>
+</template>
+<template id="tpl-log" data-i18n-attr="data-title:ui.top.log" data-js="log.js?v=3">
+  <form class="filters" id="filters" role="search">
+    <label class="filter-search"><svg aria-hidden="true"><use href="#i-search"/></svg><input type="search" name="q" data-i18n-attr="placeholder:ui.log.search_ph;aria-label:ui.history.search" autocomplete="off"></label>
+    <select name="kind" data-i18n-attr="aria-label:ui.log.subject"><option value="" data-i18n="ui.log.all_subjects"></option></select>
+    <select name="level" data-i18n-attr="aria-label:ui.log.level">
+      <option value="" data-i18n="ui.log.all_lines"></option>
+      <option value="warn" data-i18n="ui.log.warn"></option>
+      <option value="error" data-i18n="ui.tabs.errors"></option>
+    </select>
+    <select name="dest" data-i18n-attr="aria-label:ui.field.dest"><option value="" data-i18n="ui.log.all_dests"></option></select>
+    <select name="user" data-i18n-attr="aria-label:ui.field.user"><option value="" data-i18n="ui.log.all_users"></option></select>
+    <button type="reset" class="btn btn-ghost btn-small" data-i18n="ui.history.reset"></button>
+  </form>
+
+  <p class="hist-summary" id="log-summary" aria-live="polite"></p>
+
+  <div class="hist-wrap">
+    <table class="hist log-table" id="log">
+      <thead>
+        <tr>
+          <th class="hist-date" data-i18n="ui.log.date"></th>
+          <th class="log-level"><span class="sr-only" data-i18n="ui.log.level"></span></th>
+          <th data-i18n="ui.log.subject"></th>
+          <th data-i18n="ui.field.dest"></th>
+          <th data-i18n="ui.field.user"></th>
+          <th class="hist-file" data-i18n="ui.log.event"></th>
+        </tr>
+      </thead>
+      <tbody id="log-rows"></tbody>
+    </table>
+  </div>
+
+  <div class="empty" id="log-empty" hidden>
+    <svg><use href="#i-log"/></svg>
+    <p class="empty-title" data-i18n="ui.log.empty_title"></p>
+    <p class="empty-text" data-i18n="ui.history.empty_text"></p>
+  </div>
+
+  <div class="hist-more"><button type="button" class="btn btn-ghost" id="log-more" hidden data-i18n="ui.history.more"></button></div>
+</template>
+<template id="tpl-status" data-i18n-attr="data-title:ui.top.state" data-js="status.js?v=18">
+  <p class="hist-summary" id="state-summary" aria-live="polite"></p>
+  <h2 class="state-title" id="ip-title" hidden data-i18n="ui.status.ip"></h2>
+  <div class="state-grid" id="ip-grid"></div>
+  <h2 class="state-title" id="dest-title" hidden data-i18n="ui.field.dest"></h2>
+  <div class="state-grid" id="dest-grid"></div>
+  <h2 class="state-title" id="acct-title" hidden data-i18n="ui.debriders"></h2>
+  <div class="state-grid" id="state-grid"></div>
+  <p class="state-empty" id="state-empty" hidden data-i18n="ui.status.empty"></p>
+</template>
+
+<template id="job-tpl">
+  <article class="job">
+    <div class="job-icon"><svg><use href="#i-clock"/></svg></div>
+    <div class="job-main">
+      <div class="job-line">
+        <span class="job-name"></span>
+        <span class="job-badge"></span>
+      </div>
+      <div class="job-meta"><span class="job-info"></span><span class="job-sep"></span><a class="job-link" target="_blank" rel="noopener noreferrer" data-i18n="ui.job.link"></a></div>
+      <div class="job-progress">
+        <progress class="job-bar" max="1" value="0"></progress>
+        <span class="job-stats"></span>
+      </div>
+      <div class="job-error"></div>
+    </div>
+    <div class="job-actions">
+      <button type="button" class="btn-icon job-get" data-i18n-attr="title:ui.job.download;aria-label:ui.job.download"><svg><use href="#i-down"/></svg></button>
+      <button type="button" class="btn-icon job-retry" data-i18n-attr="title:ui.job.retry;aria-label:ui.job.retry"><svg><use href="#i-retry"/></svg></button>
+      <button type="button" class="btn-icon job-pause" data-i18n-attr="title:ui.job.pause;aria-label:ui.job.pause"><svg><use href="#i-pause"/></svg></button>
+      <button type="button" class="btn-icon job-resume" data-i18n-attr="title:ui.job.resume;aria-label:ui.job.resume"><svg><use href="#i-play"/></svg></button>
+      <button type="button" class="btn-icon job-cancel" data-i18n-attr="title:common.cancel;aria-label:common.cancel"><svg><use href="#i-x"/></svg></button>
+      <button type="button" class="btn-icon job-remove" data-i18n-attr="title:ui.job.remove;aria-label:ui.job.remove"><svg><use href="#i-trash"/></svg></button>
+      <button type="button" class="btn-icon job-restore" data-i18n-attr="title:ui.job.restore;aria-label:ui.job.restore"><svg><use href="#i-restore"/></svg></button>
+    </div>
+  </article>
+</template>
+
+<dialog class="modal" id="add-dlg" aria-labelledby="add-title">
+  <form method="dialog" class="modal-box" id="add-form">
+    <header class="modal-head">
+      <h2 id="add-title" data-i18n="ui.add.title"></h2>
+      <button type="button" class="btn-icon" data-close data-i18n-attr="title:common.close;aria-label:common.close"><svg><use href="#i-x"/></svg></button>
+    </header>
+    <div class="modal-body">
+      <textarea id="add-links" rows="8" spellcheck="false" data-i18n-attr="placeholder:ui.add.placeholder"></textarea>
+      <ul class="add-files" id="add-files" hidden></ul>
+      <div class="add-row">
+        <p class="hint" id="add-hint" data-i18n="ui.add.no_link"></p>
+        <button type="button" class="link-btn" id="add-file-btn" data-i18n="ui.add.file"></button>
+        <input type="file" id="add-file" accept=".torrent,application/x-bittorrent" multiple hidden>
+      </div>
+    </div>
+    <footer class="modal-foot">
+      <span class="kbd-hint" data-i18n="ui.add.kbd"></span>
+      <button type="button" class="btn btn-ghost" data-close data-i18n="common.cancel"></button>
+      <button type="submit" class="btn btn-primary" id="add-submit" disabled data-i18n="ui.job.download"></button>
+    </footer>
+  </form>
+</dialog>
+
+<section class="files-page" id="files-page" data-i18n-attr="data-title:ui.top.files" aria-labelledby="files-title" hidden>
+  <header class="files-headline">
+    <h2 id="files-title"><span class="state-dot" id="files-dot"></span><span class="files-title-name" id="files-name"></span><span class="status-kind" id="files-kind"></span></h2>
+  </header>
+  <div class="files-space" id="files-space"></div>
+  <div class="files-archive" id="files-archive" role="status" hidden><span id="files-archive-text"></span><progress class="job-bar" id="files-archive-bar" max="1" value="0"></progress></div>
+  <div class="files-bar">
+    <nav class="files-crumbs" id="files-crumbs" data-i18n-attr="aria-label:ui.field.folder"></nav>
+    <label class="files-search"><svg aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="files-search" data-i18n-attr="placeholder:ui.history.search;aria-label:ui.files.search_label" autocomplete="off"></label>
+    <label class="files-age" data-i18n-attr="title:ui.files.age_title"><span data-i18n="ui.files.age"></span><input type="range" id="files-age" min="0" max="0" step="1" value="0" data-i18n-attr="aria-label:ui.files.age_min"><output id="files-age-out"></output></label>
+    <button type="button" class="btn-icon" id="files-refresh" data-i18n-attr="title:ui.files.refresh;aria-label:ui.files.refresh"><svg><use href="#i-retry"/></svg></button>
+  </div>
+  <div class="files-table">
+    <div class="files-row files-head">
+      <input type="checkbox" id="files-all" data-i18n-attr="aria-label:ui.files.select_all">
+      <span></span>
+      <button type="button" data-sort="name"><span data-i18n="ui.field.name"></span><svg><use href="#i-sort"/></svg></button>
+      <button type="button" data-sort="size" class="files-num"><span data-i18n="ui.field.size"></span><svg><use href="#i-sort"/></svg></button>
+      <button type="button" data-sort="mtime" class="files-date"><span data-i18n="ui.files.modified"></span><svg><use href="#i-sort"/></svg></button>
+      <span></span>
+    </div>
+    <div class="files-list" id="files-list"></div>
+    <p class="files-empty" id="files-empty" hidden></p>
+  </div>
+  <footer class="files-foot">
+    <span class="files-count" id="files-count"></span>
+    <button type="button" class="btn btn-ghost admin-only" id="files-manage" data-i18n="ui.files.manage"></button>
+    <button type="button" class="btn btn-soft" id="files-arc" hidden data-i18n="ui.files.move"></button>
+    <button type="button" class="btn btn-danger" id="files-del" hidden></button>
+  </footer>
+</section>
+
+<dialog class="modal modal-small" id="status-dlg" aria-labelledby="status-title">
+  <form method="dialog" class="modal-box">
+    <header class="modal-head">
+      <h2 id="status-title"><span class="dot" id="status-dot"></span><span id="status-name"></span><span class="status-kind" id="status-kind"></span></h2>
+      <button type="button" class="btn-icon" data-close data-i18n-attr="title:common.close;aria-label:common.close"><svg><use href="#i-x"/></svg></button>
+    </header>
+    <div class="modal-body status-body" id="status-body"></div>
+    <footer class="modal-foot">
+      <button type="button" class="btn btn-ghost admin-only" id="status-manage" data-i18n="ui.files.manage"></button>
+      <button type="button" class="btn btn-primary" data-close autofocus data-i18n="common.close"></button>
+    </footer>
+  </form>
+</dialog>
+
+<dialog class="modal modal-small" id="archive-dlg" aria-labelledby="archive-title">
+  <form method="dialog" class="modal-box">
+    <header class="modal-head">
+      <h2 id="archive-title"></h2>
+    </header>
+    <div class="modal-body">
+      <div class="archive-recent" id="archive-recent" hidden></div>
+      <label class="files-search archive-find"><svg aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="archive-find" data-i18n-attr="placeholder:ui.archive.find;aria-label:ui.archive.find" autocomplete="off" spellcheck="false"></label>
+      <div class="archive-tree" id="archive-tree" role="tree" data-i18n-attr="aria-label:ui.archive.tree" tabindex="0"></div>
+      <p class="field-help" id="archive-help"></p>
+      <p class="form-error" id="archive-error" hidden></p>
+    </div>
+    <footer class="modal-foot">
+      <button type="button" class="btn btn-ghost" data-close data-i18n="common.cancel"></button>
+      <button type="submit" class="btn btn-primary" id="archive-ok" data-i18n="ui.files.move"></button>
+    </footer>
+  </form>
+</dialog>
+
+<dialog class="modal modal-small" id="confirm-dlg" aria-labelledby="confirm-title">
+  <form method="dialog" class="modal-box">
+    <header class="modal-head">
+      <h2 id="confirm-title"></h2>
+    </header>
+    <div class="modal-body"><p id="confirm-text"></p><ul class="confirm-list" id="confirm-list" hidden></ul></div>
+    <footer class="modal-foot">
+      <button type="button" class="btn btn-ghost" data-close id="confirm-cancel"></button>
+      <button type="submit" class="btn btn-danger" id="confirm-ok"></button>
+    </footer>
+  </form>
+</dialog>
+
+
+<dialog class="modal modal-prefs" id="prefs-dlg" aria-labelledby="prefs-title">
+  <div class="modal-box">
+    <header class="modal-head">
+      <h2 id="prefs-title" data-i18n="ui.top.settings"></h2>
+      <button type="button" class="btn-icon" data-close data-i18n-attr="title:common.close;aria-label:common.close"><svg><use href="#i-x"/></svg></button>
+    </header>
+    <div class="prefs">
+      <nav class="prefs-nav" data-i18n-attr="aria-label:ui.prefs.sections">
+        <button type="button" data-section="general"><svg><use href="#i-sliders"/></svg><span data-i18n="ui.prefs.general"></span></button>
+        <button type="button" class="admin-only" data-section="users"><svg><use href="#i-users"/></svg><span data-i18n="ui.prefs.users"></span></button>
+        <button type="button" class="admin-only" data-section="accounts"><svg><use href="#i-key"/></svg><span data-i18n="ui.debriders"></span></button>
+        <button type="button" class="admin-only" data-section="dests"><svg><use href="#i-drive"/></svg><span data-i18n="ui.top.dests"></span></button>
+        <button type="button" class="admin-only" data-section="torrents"><svg><use href="#i-magnet"/></svg><span data-i18n="ui.prefs.torrents"></span></button>
+        <button type="button" class="admin-only" data-section="traces"><svg><use href="#i-clock"/></svg><span data-i18n="ui.prefs.traces"></span></button>
+        <button type="button" class="admin-only" data-section="rename"><svg><use href="#i-spark"/></svg><span data-i18n="ui.prefs.rename"></span></button>
+        <button type="button" data-section="favorites"><svg><use href="#i-star"/></svg><span data-i18n="ui.home.favorites"></span></button>
+        <button type="button" class="user-only" data-section="tidy" id="tidy-nav" hidden><svg><use href="#i-broom"/></svg><span data-i18n="ui.prefs.tidy"></span></button>
+        <button type="button" class="user-only" data-section="alerts" id="alerts-nav" hidden><svg><use href="#i-alert"/></svg><span data-i18n="ui.prefs.alerts"></span></button>
+        <button type="button" class="user-only" data-section="token" id="token-nav"><svg><use href="#i-key"/></svg><span data-i18n="ui.prefs.token"></span></button>
+        <button type="button" data-section="look"><svg><use href="#i-sun"/></svg><span data-i18n="ui.prefs.look"></span></button>
+      </nav>
+      <section class="prefs-pane" data-pane="general" data-i18n-attr="aria-label:ui.prefs.general">
+        <div class="modal-body">
+          <div class="pref-row user-only">
+            <div class="pref-text">
+              <h3 class="prefs-label"><span data-i18n="ui.prefs.logged_as"></span> <span id="me-name"></span></h3>
+              <p class="field-help" id="me-role"></p>
+            </div>
+            <button type="button" class="btn btn-ghost" id="logout-btn" data-i18n="ui.prefs.logout"></button>
+          </div>
+          <div class="pref-row">
+            <div class="pref-text">
+              <h3 class="prefs-label" data-i18n="lang.title"></h3>
+              <p class="field-help" data-i18n="lang.help"></p>
+            </div>
+            <select class="pref-select" id="lang-select" data-i18n-attr="aria-label:lang.title"></select>
+          </div>
+          <div class="pref-row">
+            <div class="pref-text">
+              <h3 class="prefs-label" data-i18n="ui.field.password"></h3>
+              <p class="field-help" data-i18n="ui.prefs.pw_help"></p>
+            </div>
+            <button type="button" class="btn btn-ghost" id="pw-open" data-i18n="ui.prefs.pw_change"></button>
+          </div>
+          <form class="pw-form" id="pw-form" hidden>
+            <input type="text" id="pw-user" autocomplete="username" hidden>
+            <label class="field"><span data-i18n="ui.prefs.pw_current"></span><input type="password" id="pw-current" autocomplete="current-password" required></label>
+            <label class="field"><span data-i18n="ui.prefs.pw_new"></span><input type="password" id="pw-new" autocomplete="new-password" minlength="10" maxlength="72" required></label>
+            <label class="field"><span data-i18n="ui.prefs.pw_again"></span><input type="password" id="pw-again" autocomplete="new-password" minlength="10" maxlength="72" required></label>
+            <p class="field-help" id="pw-rule"></p>
+            <p class="form-error" id="pw-error" hidden></p>
+            <div class="pw-actions">
+              <button type="button" class="btn btn-ghost" id="pw-cancel" data-i18n="common.cancel"></button>
+              <button type="submit" class="btn btn-primary" id="pw-submit" data-i18n="common.save"></button>
+            </div>
+          </form>
+          <div class="pref-row">
+            <div class="pref-text">
+              <h3 class="prefs-label" data-i18n="ui.prefs.speed_unit"></h3>
+              <p class="field-help" data-i18n="ui.prefs.speed_help"></p>
+            </div>
+            <div class="segmented" data-pref="speed" role="radiogroup" data-i18n-attr="aria-label:ui.prefs.speed_unit">
+              <button type="button" role="radio" data-value="bytes" data-i18n="ui.unit.mb_s"></button>
+              <button type="button" role="radio" data-value="bits">Mbit/s</button>
+            </div>
+          </div>
+          <div class="pref-row user-only">
+            <div class="pref-text">
+              <h3 class="prefs-label" data-i18n="ui.prefs.bar"></h3>
+              <p class="field-help" data-i18n="ui.prefs.bar_help"></p>
+            </div>
+            <div class="segmented" data-pref="bar" role="radiogroup" data-i18n-attr="aria-label:ui.prefs.bar">
+              <button type="button" role="radio" data-value="small" data-i18n="ui.prefs.bar_small"></button>
+              <button type="button" role="radio" data-value="large" data-i18n="ui.prefs.bar_large"></button>
+            </div>
+          </div>
+          <div class="pref-row user-only">
+            <div class="pref-text">
+              <h3 class="prefs-label" data-i18n="ui.prefs.home_history"></h3>
+              <p class="field-help" data-i18n="ui.prefs.home_history_help"></p>
+            </div>
+            <div class="segmented" data-pref="history" role="radiogroup" data-i18n-attr="aria-label:ui.prefs.home_history">
+              <button type="button" role="radio" data-value="10">10</button>
+              <button type="button" role="radio" data-value="20">20</button>
+              <button type="button" role="radio" data-value="50">50</button>
+              <button type="button" role="radio" data-value="100">100</button>
+            </div>
+          </div>
+          <div class="pref-row user-only quota-row">
+            <div class="pref-text">
+              <h3 class="prefs-label" data-i18n="ui.prefs.quota"></h3>
+              <p class="field-help" id="quota-help"></p>
+            </div>
+            <div class="quota-list" id="quota-list"></div>
+          </div>
+          <div class="pref-row user-only">
+            <div class="pref-text">
+              <h3 class="prefs-label" data-i18n="ui.prefs.on_exists"></h3>
+              <p class="field-help" id="on-exists-help"></p>
+            </div>
+            <div class="segmented" id="on-exists" role="radiogroup" data-i18n-attr="aria-label:ui.prefs.on_exists">
+              <button type="button" role="radio" data-value="refuse" data-i18n="ui.prefs.refuse"></button>
+              <button type="button" role="radio" data-value="overwrite" data-i18n="ui.prefs.overwrite"></button>
+              <button type="button" role="radio" data-value="rename" data-i18n="ui.prefs.duplicate"></button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="prefs-pane admin-only" data-pane="users" data-i18n-attr="aria-label:ui.prefs.users">
+        <div class="modal-body">
+          <p class="intro" data-i18n="ui.users.intro"></p>
+          <div class="dest-list" id="user-list"></div>
+        </div>
+        <footer class="modal-foot">
+          <button type="button" class="btn btn-primary" id="user-add-btn"><svg><use href="#i-plus"/></svg><span data-i18n="ui.users.add"></span></button>
+        </footer>
+      </section>
+      <section class="prefs-pane admin-only" data-pane="accounts" data-i18n-attr="aria-label:ui.debriders">
+        <div class="modal-body">
+          <p class="intro" data-i18n="ui.accounts.intro"></p>
+          <div class="dest-list" id="acct-list"></div>
+          <p id="acct-empty" hidden data-i18n="ui.accounts.empty"></p>
+          <form class="ua-box" id="ua-form" autocomplete="off">
+            <h3 class="prefs-label">User-Agent</h3>
+            <p class="field-help" data-i18n="ui.accounts.ua_help"></p>
+            <div class="ua-row">
+              <input type="text" id="ua-value" maxlength="300" spellcheck="false" aria-label="User-Agent">
+              <button type="submit" class="btn btn-primary" id="ua-save" data-i18n="common.save"></button>
+            </div>
+            <p class="form-error" id="ua-error" hidden></p>
+          </form>
+        </div>
+        <footer class="modal-foot">
+          <button type="button" class="btn btn-primary" id="acct-add-btn"><svg><use href="#i-plus"/></svg><span data-i18n="ui.accounts.add"></span></button>
+        </footer>
+      </section>
+      <section class="prefs-pane admin-only" data-pane="dests" data-i18n-attr="aria-label:ui.top.dests">
+        <div class="modal-body">
+          <div class="dest-list" id="dest-list"></div>
+          <p id="dest-empty" hidden data-i18n="ui.dests.empty"></p>
+        </div>
+        <footer class="modal-foot">
+          <div class="add-menu">
+            <button type="button" class="btn btn-primary" id="dest-add-btn" aria-haspopup="menu" aria-expanded="false"><svg><use href="#i-plus"/></svg><span data-i18n="ui.dests.add"></span><svg><use href="#i-dn"/></svg></button>
+            <div class="add-pop" id="dest-add-menu" role="menu" hidden>
+              <button type="button" class="add-item" role="menuitem" id="pair-btn"><svg><use href="#i-drive"/></svg><span class="add-text"><span data-i18n="ui.dests.client"></span><small data-i18n="ui.dests.client_sub"></small></span></button>
+              <button type="button" class="add-item" role="menuitem" id="sftp-btn"><svg><use href="#i-key"/></svg><span class="add-text"><span data-i18n="ui.dests.sftp"></span><small data-i18n="ui.dests.sftp_sub"></small></span></button>
+              <button type="button" class="add-item" role="menuitem" id="webdav-btn"><svg><use href="#i-cloud"/></svg><span class="add-text">WebDAV<small data-i18n="ui.dests.webdav_sub"></small></span></button>
+              <button type="button" class="add-item" role="menuitem" id="ftp-btn"><svg><use href="#i-server"/></svg><span class="add-text"><span data-i18n="ui.dests.ftp"></span><small data-i18n="ui.dests.ftp_sub"></small></span></button>
+              <button type="button" class="add-item" role="menuitem" id="smb-btn"><svg><use href="#i-nas"/></svg><span class="add-text"><span data-i18n="ui.dests.smb"></span><small data-i18n="ui.dests.smb_sub"></small></span></button>
+              <button type="button" class="add-item" role="menuitem" id="local-btn"><svg><use href="#i-folder"/></svg><span class="add-text"><span data-i18n="ui.dests.local"></span><small data-i18n="ui.dests.local_sub"></small></span></button>
+            </div>
+          </div>
+        </footer>
+      </section>
+      <section class="prefs-pane admin-only" data-pane="torrents" data-i18n-attr="aria-label:ui.prefs.torrents">
+        <form class="modal-body" id="tor-form" autocomplete="off">
+          <div class="pref-row">
+            <div class="pref-text">
+              <h3 class="prefs-label" data-i18n="ui.torrents.accept"></h3>
+              <p class="field-help" id="tor-status"></p>
+            </div>
+            <label class="switch" data-i18n-attr="title:ui.field.enabled"><input type="checkbox" id="tor-enabled" data-i18n-attr="aria-label:ui.field.enabled"><span></span></label>
+          </div>
+          <p class="intro" data-i18n="ui.torrents.intro"></p>
+          <div class="field">
+            <span class="field-head"><span data-i18n="ui.torrents.exts"></span><button type="button" class="link-btn" id="tor-default" data-i18n="ui.torrents.default"></button></span>
+            <textarea id="tor-exts" rows="4" maxlength="2000" spellcheck="false"></textarea>
+            <p class="field-help" data-i18n="ui.torrents.exts_help"></p>
+          </div>
+          <label class="check"><input type="checkbox" id="tor-delete"> <span data-i18n="ui.torrents.delete"></span></label>
+          <p class="form-error" id="tor-error" hidden></p>
+        </form>
+        <footer class="modal-foot">
+          <button type="submit" form="tor-form" class="btn btn-primary" id="tor-save" data-i18n="common.save"></button>
+        </footer>
+      </section>
+      <section class="prefs-pane admin-only" data-pane="traces" data-i18n-attr="aria-label:ui.prefs.traces">
+        <div class="modal-body">
+          <div class="keep-head">
+            <p class="intro" data-i18n="ui.traces.intro"></p>
+            <button type="button" class="btn btn-danger" id="keep-clean" data-i18n="ui.traces.clean"></button>
+          </div>
+          <div class="pref-row">
+            <div class="pref-text">
+              <h3 class="prefs-label" data-i18n="ui.traces.auto"></h3>
+              <p class="field-help" id="keep-nightly-help" data-i18n="ui.traces.nightly"></p>
+            </div>
+            <label class="switch" data-i18n-attr="title:ui.field.enabled"><input type="checkbox" id="keep-nightly" data-i18n-attr="aria-label:ui.traces.auto"><span></span></label>
+          </div>
+          <div class="pref-row">
+            <div class="pref-text">
+              <h3 class="prefs-label" data-i18n="ui.traces.history"></h3>
+              <p class="field-help" data-i18n="ui.traces.history_help"></p>
+            </div>
+            <select id="keep-history" data-i18n-attr="aria-label:ui.traces.keep_history"><option value="0" data-i18n="ui.traces.unlimited"></option><option value="30" data-i18n="ui.traces.m1"></option><option value="91" data-i18n="ui.traces.m3"></option><option value="182" data-i18n="ui.traces.m6"></option><option value="365" data-i18n="ui.traces.y1"></option><option value="730" data-i18n="ui.traces.y2"></option><option value="1825" data-i18n="ui.traces.y5"></option></select>
+          </div>
+          <div class="pref-row">
+            <div class="pref-text">
+              <h3 class="prefs-label" data-i18n="ui.top.log"></h3>
+              <p class="field-help" data-i18n="ui.traces.log_help"></p>
+            </div>
+            <select id="keep-log" data-i18n-attr="aria-label:ui.traces.keep_log"><option value="0" data-i18n="ui.traces.unlimited"></option><option value="30" data-i18n="ui.traces.m1"></option><option value="91" data-i18n="ui.traces.m3"></option><option value="182" data-i18n="ui.traces.m6"></option><option value="365" data-i18n="ui.traces.y1"></option><option value="730" data-i18n="ui.traces.y2"></option><option value="1825" data-i18n="ui.traces.y5"></option></select>
+          </div>
+          <p class="form-error" id="keep-error" hidden></p>
+        </div>
+      </section>
+      <section class="prefs-pane" data-pane="favorites" data-i18n-attr="aria-label:ui.home.favorites">
+        <form class="modal-body" id="fav-form" autocomplete="off">
+          <p class="intro" data-i18n="ui.fav.intro"></p>
+          <div class="field">
+            <span class="field-head"><span data-i18n="ui.home.favorites"></span></span>
+            <textarea id="fav-text" rows="12" maxlength="65536" spellcheck="false" data-i18n-attr="placeholder:ui.fav.placeholder"></textarea>
+            <p class="field-help" data-i18n-html="ui.fav.help"></p>
+          </div>
+          <p class="field-help" id="fav-shared" hidden></p>
+          <p class="form-error" id="fav-error" hidden></p>
+        </form>
+        <footer class="modal-foot">
+          <button type="submit" form="fav-form" class="btn btn-primary" id="fav-save" data-i18n="common.save"></button>
+        </footer>
+      </section>
+      <section class="prefs-pane user-only" data-pane="tidy" data-i18n-attr="aria-label:ui.prefs.tidy">
+        <form class="modal-body" id="tidy-form" autocomplete="off" novalidate>
+          <p class="intro" data-i18n="ui.tidy.intro"></p>
+          <div class="tidy-rules" id="tidy-rules"></div>
+          <datalist id="tidy-folders"></datalist>
+          <p class="field-help" id="tidy-empty" data-i18n="ui.tidy.empty"></p>
+          <button type="button" class="btn btn-ghost btn-small tidy-add" id="tidy-add"><svg><use href="#i-plus"/></svg><span data-i18n="ui.tidy.add"></span></button>
+          <p class="field-help" data-i18n-html="ui.tidy.help"></p>
+          <p class="tidy-result" id="tidy-result" role="status" hidden></p>
+          <p class="form-error" id="tidy-error" hidden></p>
+        </form>
+        <footer class="modal-foot">
+          <button type="button" class="btn btn-ghost" id="tidy-run" data-i18n="ui.tidy.run"></button>
+          <button type="submit" form="tidy-form" class="btn btn-primary" id="tidy-save" data-i18n="common.save"></button>
+        </footer>
+      </section>
+      <section class="prefs-pane user-only" data-pane="alerts" data-i18n-attr="aria-label:ui.prefs.alerts">
+        <form class="modal-body" id="alerts-form" autocomplete="off" novalidate>
+          <p class="intro" data-i18n="ui.alerts.intro"></p>
+          <div class="tidy-rules" id="alert-rules"></div>
+          <p class="field-help" id="alerts-empty" data-i18n="ui.alerts.empty"></p>
+          <button type="button" class="btn btn-ghost btn-small tidy-add" id="alert-add"><svg><use href="#i-plus"/></svg><span data-i18n="ui.alerts.add"></span></button>
+          <p class="field-help" data-i18n-html="ui.alerts.help"></p>
+          <div class="alert-state" id="alert-state" role="status" hidden></div>
+          <p class="form-error" id="alerts-error" hidden></p>
+        </form>
+        <footer class="modal-foot">
+          <button type="button" class="btn btn-ghost" id="alerts-check" data-i18n="ui.alerts.check"></button>
+          <button type="submit" form="alerts-form" class="btn btn-primary" id="alerts-save" data-i18n="common.save"></button>
+        </footer>
+      </section>
+      <section class="prefs-pane user-only" data-pane="token" data-i18n-attr="aria-label:ui.prefs.token">
+        <div class="modal-body" id="token-body">
+          <p class="intro" data-i18n="ui.token.intro"></p>
+          <p class="token-state" id="token-state"></p>
+          <div id="token-new" hidden>
+            <p class="token-warn" data-i18n="ui.token.warn"></p>
+            <div class="code-box">
+              <pre id="token-value"></pre>
+              <button type="button" class="btn-icon" id="token-copy" data-i18n-attr="title:common.copy;aria-label:ui.token.copy"><svg><use href="#i-copy"/></svg></button>
+            </div>
+          </div>
+          <div id="token-usage" hidden>
+            <p class="field-help" data-i18n="ui.token.usage"></p>
+            <div class="code-box">
+              <pre id="token-cmd"></pre>
+              <button type="button" class="btn-icon" id="token-cmd-copy" data-i18n-attr="title:common.copy;aria-label:ui.token.copy_cmd"><svg><use href="#i-copy"/></svg></button>
+            </div>
+            <p class="field-help" data-i18n-html="ui.token.multi"></p>
+          </div>
+          <div class="token-ext">
+            <h3 class="prefs-label" data-i18n="ui.token.chrome"></h3>
+            <p class="field-help" data-i18n-html="ui.token.chrome_help"></p>
+            <a class="btn btn-ghost btn-small token-ext-get" href="wdd-chrome.zip" download><svg><use href="#i-down"/></svg><span data-i18n="ui.token.chrome_get"></span></a>
+          </div>
+        </div>
+        <footer class="modal-foot">
+          <button type="button" class="btn btn-danger" id="token-delete" hidden data-i18n="ui.token.delete"></button>
+          <button type="button" class="btn btn-primary" id="token-make" hidden data-i18n="ui.token.make"></button>
+        </footer>
+      </section>
+      <section class="prefs-pane admin-only" data-pane="rename" data-i18n-attr="aria-label:ui.prefs.rename">
+        <form class="modal-body" id="rename-form" autocomplete="off">
+          <div class="pref-row">
+            <div class="pref-text">
+              <h3 class="prefs-label" data-i18n="ui.rename.enable"></h3>
+              <p class="field-help" id="rename-status"></p>
+            </div>
+            <label class="switch" data-i18n-attr="title:ui.field.enabled"><input type="checkbox" id="rename-enabled" data-i18n-attr="aria-label:ui.field.enabled"><span></span></label>
+          </div>
+          <p class="intro" data-i18n="ui.rename.intro"></p>
+          <div class="field-row field-row-2">
+            <label class="field"><span data-i18n="ui.rename.url"></span><input type="text" inputmode="url" id="rename-url" maxlength="500" placeholder="https://api.groq.com/openai/v1" spellcheck="false"></label>
+            <label class="field"><span data-i18n="ui.rename.model"></span><input type="text" id="rename-model" maxlength="200" placeholder="openai/gpt-oss-20b" spellcheck="false"></label>
+          </div>
+          <label class="field"><span data-i18n="ui.rename.key"></span><input type="password" id="rename-key" maxlength="500" autocomplete="new-password" spellcheck="false"></label>
+          <div class="field">
+            <span class="field-head"><span data-i18n="ui.rename.prompt"></span><button type="button" class="link-btn" id="rename-default" data-i18n="ui.rename.default"></button></span>
+            <textarea id="rename-prompt" rows="14" maxlength="20000" spellcheck="false"></textarea>
+            <p class="field-help" data-i18n="ui.rename.prompt_help"></p>
+          </div>
+          <div class="field">
+            <span data-i18n="ui.rename.try"></span>
+            <div class="rename-try">
+              <input type="text" id="rename-sample" data-i18n-attr="placeholder:ui.rename.sample_ph" spellcheck="false">
+              <button type="button" class="btn btn-ghost" id="rename-test" data-i18n="ui.rename.try"></button>
+            </div>
+            <p class="field-help rename-result" id="rename-result" hidden></p>
+          </div>
+          <p class="form-error" id="rename-error" hidden></p>
+        </form>
+        <footer class="modal-foot">
+          <button type="submit" form="rename-form" class="btn btn-primary" id="rename-save" data-i18n="common.save"></button>
+        </footer>
+      </section>
+      <section class="prefs-pane" data-pane="look" data-i18n-attr="aria-label:ui.prefs.look">
+        <div class="modal-body">
+          <h3 class="prefs-label" data-i18n="ui.look.theme"></h3>
+          <div class="theme-grid" data-pref="theme" role="radiogroup" data-i18n-attr="aria-label:ui.look.theme">
+            <button type="button" class="theme-card" role="radio" data-value="auto"><span class="theme-mini"></span><span class="theme-name"><svg><use href="#i-auto"/></svg><span data-i18n="ui.look.auto"></span></span></button>
+            <button type="button" class="theme-card" role="radio" data-value="light"><span class="theme-mini"></span><span class="theme-name"><svg><use href="#i-sun"/></svg><span data-i18n="ui.look.light"></span></span></button>
+            <button type="button" class="theme-card" role="radio" data-value="dark"><span class="theme-mini"></span><span class="theme-name"><svg><use href="#i-moon"/></svg><span data-i18n="ui.look.dark"></span></span></button>
+          </div>
+          <p class="field-help" data-i18n="ui.look.theme_help"></p>
+          <h3 class="prefs-label zoom-label" data-i18n="ui.look.zoom"></h3>
+          <div class="zoom-row">
+            <input type="range" id="zoom-range" min="90" max="150" step="10" data-i18n-attr="aria-label:ui.look.zoom">
+            <output id="zoom-value" for="zoom-range"></output>
+            <button type="button" class="btn btn-ghost" id="zoom-reset" data-i18n="ui.look.zoom_reset"></button>
+          </div>
+          <p class="field-help" data-i18n="ui.look.zoom_help"></p>
+        </div>
+      </section>
+    </div>
+  </div>
+</dialog>
+
+<template id="tidy-tpl">
+  <div class="tidy-rule clean-rule">
+    <span class="clean-if" data-i18n="ui.tidy.if"></span>
+    <span class="unit-input tidy-days"><input type="text" inputmode="numeric" maxlength="4" data-i18n-attr="aria-label:ui.tidy.days"><span data-i18n="ui.tidy.days_unit"></span></span>
+    <span class="clean-in" data-i18n="ui.tidy.in"></span>
+    <select class="tidy-from" data-i18n-attr="aria-label:ui.tidy.from"></select>
+    <button type="button" class="btn-icon tidy-del" data-i18n-attr="title:ui.tidy.del;aria-label:ui.tidy.del"><svg><use href="#i-trash"/></svg></button>
+    <span class="clean-then" data-i18n="ui.tidy.then"></span>
+    <select class="tidy-action" data-i18n-attr="aria-label:ui.tidy.action">
+      <option value="delete" data-i18n="ui.tidy.delete"></option>
+      <option value="move" data-i18n="ui.tidy.move"></option>
+    </select>
+    <input type="text" class="tidy-folder" list="tidy-folders" maxlength="200" data-i18n-attr="placeholder:ui.tidy.folder_ph;aria-label:ui.tidy.folder" spellcheck="false">
+  </div>
+</template>
+
+<template id="alert-tpl">
+  <div class="tidy-rule alert-rule">
+    <span data-i18n="ui.alerts.if"></span>
+    <select class="alert-folder" data-i18n-attr="aria-label:ui.field.folder"></select>
+    <span data-i18n="ui.alerts.exceeds"></span>
+    <span class="unit-input alert-limit"><input type="text" inputmode="decimal" maxlength="8" data-i18n-attr="aria-label:ui.field.size"><span data-i18n="ui.unit.gb"></span></span>
+    <button type="button" class="btn-icon tidy-del" data-i18n-attr="title:ui.alerts.del;aria-label:ui.alerts.del"><svg><use href="#i-trash"/></svg></button>
+  </div>
+</template>
+
+<template id="dest-tpl">
+  <div class="dest">
+    <span class="dot"></span>
+    <div class="dest-main">
+      <div class="dest-line">
+        <span class="dest-name"></span>
+        <span class="dest-kind"></span>
+      </div>
+      <div class="dest-space">
+        <progress class="job-bar dest-bar" max="1" value="0"></progress>
+        <span class="dest-free"></span>
+      </div>
+      <div class="dest-meta"></div>
+    </div>
+    <div class="dest-actions">
+      <button type="button" class="btn-icon dest-speed" data-i18n-attr="title:ui.dests.speed_test;aria-label:ui.dests.speed_test"><svg><use href="#i-gauge"/></svg></button>
+      <button type="button" class="btn-icon dest-edit" data-i18n-attr="title:ui.dests.limits;aria-label:ui.dests.limits"><svg><use href="#i-edit"/></svg></button>
+      <button type="button" class="btn-icon dest-delete" data-i18n-attr="title:common.delete;aria-label:common.delete"><svg><use href="#i-trash"/></svg></button>
+    </div>
+  </div>
+</template>
+
+<dialog class="modal" id="local-dlg" aria-labelledby="local-title">
+  <form method="dialog" class="modal-box" id="local-form" autocomplete="off">
+    <header class="modal-head">
+      <h2 id="local-title" data-i18n="ui.local.title"></h2>
+      <button type="button" class="btn-icon" data-close data-i18n-attr="title:common.close;aria-label:common.close"><svg><use href="#i-x"/></svg></button>
+    </header>
+    <div class="modal-body">
+      <p data-i18n-html="ui.local.intro"></p>
+      <label class="field"><span data-i18n="ui.field.name"></span><input type="text" id="local-name" maxlength="64" data-i18n-attr="placeholder:ui.local.name_ph" autocomplete="off" required></label>
+      <label class="field"><span data-i18n="ui.local.subdir"></span><input type="text" id="local-dir" maxlength="200" data-i18n-attr="placeholder:ui.local.subdir_ph" autocomplete="off"></label>
+      <p class="field-help" id="local-path"></p>
+      <div class="field-row field-row-2">
+        <label class="field"><span data-i18n="ui.dests.max_jobs"></span><select id="local-max-jobs"></select></label>
+        <label class="field"><span data-i18n="ui.dests.max_rate"></span><span class="unit-input"><input type="text" inputmode="decimal" id="local-rate" data-i18n-attr="placeholder:common.unlimited"><span id="local-rate-unit" data-i18n="ui.unit.mb_s"></span></span></label>
+      </div>
+      <p class="field-help" data-i18n="ui.dests.limits_help"></p>
+      <p class="form-error" id="local-error" hidden></p>
+    </div>
+    <footer class="modal-foot">
+      <button type="button" class="btn btn-ghost" data-close data-i18n="common.cancel"></button>
+      <button type="submit" class="btn btn-primary" id="local-submit" data-i18n="common.add"></button>
+    </footer>
+  </form>
+</dialog>
+<dialog class="modal" id="sftp-dlg" aria-labelledby="sftp-title">
+  <form method="dialog" class="modal-box" id="sftp-form" autocomplete="off">
+    <header class="modal-head">
+      <h2 id="sftp-title" data-i18n="ui.sftp.title"></h2>
+      <button type="button" class="btn-icon" data-close data-i18n-attr="title:common.close;aria-label:common.close"><svg><use href="#i-x"/></svg></button>
+    </header>
+    <div class="modal-body">
+      <p data-i18n="ui.sftp.intro"></p>
+      <label class="field"><span data-i18n="ui.field.name"></span><input type="text" id="sftp-name" maxlength="64" data-i18n-attr="placeholder:ui.sftp.name_ph" autocomplete="off" required></label>
+      <div class="field-row field-row-host">
+        <label class="field"><span data-i18n="ui.field.server"></span><input type="text" id="sftp-host" maxlength="253" data-i18n-attr="placeholder:ui.sftp.host_ph" autocomplete="off" spellcheck="false" required></label>
+        <label class="field"><span data-i18n="ui.field.port"></span><input type="text" inputmode="numeric" id="sftp-port" maxlength="5" placeholder="22" autocomplete="off"></label>
+      </div>
+      <div class="field-row field-row-2">
+        <label class="field"><span data-i18n="ui.field.user"></span><input type="text" id="sftp-user" maxlength="64" autocomplete="off" spellcheck="false" required></label>
+        <label class="field"><span data-i18n="ui.field.folder"></span><input type="text" id="sftp-dir" maxlength="200" data-i18n-attr="placeholder:ui.field.dir_login_ph" autocomplete="off" spellcheck="false"></label>
+      </div>
+      <div class="field">
+        <span data-i18n="ui.sftp.auth"></span>
+        <div class="segmented" id="sftp-auth" role="radiogroup" data-i18n-attr="aria-label:ui.sftp.auth">
+          <button type="button" role="radio" data-value="key" aria-checked="true" data-i18n="ui.sftp.key"></button>
+          <button type="button" role="radio" data-value="password" aria-checked="false" data-i18n="ui.field.password"></button>
+        </div>
+      </div>
+      <div id="sftp-key-box">
+        <p class="field-help" data-i18n-html="ui.sftp.key_help"></p>
+        <div class="code-box">
+          <pre id="sftp-pub"></pre>
+          <button type="button" class="btn-icon" id="sftp-copy" data-i18n-attr="title:common.copy;aria-label:common.copy"><svg><use href="#i-copy"/></svg></button>
+        </div>
+      </div>
+      <label class="field" id="sftp-pw-box" hidden><span data-i18n="ui.field.password"></span><input type="password" id="sftp-pw" maxlength="200" autocomplete="new-password"></label>
+      <div class="field-row field-row-2">
+        <label class="field"><span data-i18n="ui.dests.max_jobs"></span><select id="sftp-max-jobs"></select></label>
+        <label class="field"><span data-i18n="ui.dests.max_rate"></span><span class="unit-input"><input type="text" inputmode="decimal" id="sftp-rate" data-i18n-attr="placeholder:common.unlimited"><span id="sftp-rate-unit" data-i18n="ui.unit.mb_s"></span></span></label>
+      </div>
+      <p class="field-help" data-i18n="ui.dests.limits_help"></p>
+      <p class="form-error" id="sftp-error" hidden></p>
+    </div>
+    <footer class="modal-foot">
+      <button type="button" class="btn btn-ghost" data-close data-i18n="common.cancel"></button>
+      <button type="submit" class="btn btn-primary" id="sftp-submit" data-i18n="common.add"></button>
+    </footer>
+  </form>
+</dialog>
+<dialog class="modal" id="ftp-dlg" aria-labelledby="ftp-title">
+  <form method="dialog" class="modal-box" id="ftp-form" autocomplete="off">
+    <header class="modal-head">
+      <h2 id="ftp-title" data-i18n="ui.ftp.title"></h2>
+      <button type="button" class="btn-icon" data-close data-i18n-attr="title:common.close;aria-label:common.close"><svg><use href="#i-x"/></svg></button>
+    </header>
+    <div class="modal-body">
+      <p data-i18n="ui.ftp.intro"></p>
+      <label class="field"><span data-i18n="ui.field.name"></span><input type="text" id="ftp-name" maxlength="64" data-i18n-attr="placeholder:ui.ftp.name_ph" autocomplete="off" required></label>
+      <div class="field-row field-row-host">
+        <label class="field"><span data-i18n="ui.field.server"></span><input type="text" id="ftp-host" maxlength="253" data-i18n-attr="placeholder:ui.ftp.host_ph" autocomplete="off" spellcheck="false" required></label>
+        <label class="field"><span data-i18n="ui.field.port"></span><input type="text" inputmode="numeric" id="ftp-port" maxlength="5" placeholder="21" autocomplete="off"></label>
+      </div>
+      <div class="field">
+        <span data-i18n="ui.ftp.tls"></span>
+        <div class="segmented" id="ftp-tls" role="radiogroup" data-i18n-attr="aria-label:ui.ftp.tls">
+          <button type="button" role="radio" data-value="explicit" aria-checked="true">FTPS</button>
+          <button type="button" role="radio" data-value="implicit" aria-checked="false" data-i18n="ui.ftp.implicit"></button>
+          <button type="button" role="radio" data-value="none" aria-checked="false" data-i18n="ui.ftp.none"></button>
+        </div>
+      </div>
+      <p class="field-help" id="ftp-tls-help"></p>
+      <div class="field-row field-row-2">
+        <label class="field"><span data-i18n="ui.field.user"></span><input type="text" id="ftp-user" maxlength="128" autocomplete="off" spellcheck="false" required></label>
+        <label class="field"><span data-i18n="ui.field.password"></span><input type="password" id="ftp-pw" maxlength="200" autocomplete="new-password"></label>
+      </div>
+      <label class="field"><span data-i18n="ui.field.folder"></span><input type="text" id="ftp-dir" maxlength="200" data-i18n-attr="placeholder:ui.field.dir_login_ph" autocomplete="off" spellcheck="false"></label>
+      <div class="field-row field-row-2">
+        <label class="field"><span data-i18n="ui.dests.max_jobs"></span><select id="ftp-max-jobs"></select></label>
+        <label class="field"><span data-i18n="ui.dests.max_rate"></span><span class="unit-input"><input type="text" inputmode="decimal" id="ftp-rate" data-i18n-attr="placeholder:common.unlimited"><span id="ftp-rate-unit" data-i18n="ui.unit.mb_s"></span></span></label>
+      </div>
+      <p class="field-help" data-i18n="ui.dests.limits_help"></p>
+      <p class="form-error" id="ftp-error" hidden></p>
+    </div>
+    <footer class="modal-foot">
+      <button type="button" class="btn btn-ghost" data-close data-i18n="common.cancel"></button>
+      <button type="submit" class="btn btn-primary" id="ftp-submit" data-i18n="common.add"></button>
+    </footer>
+  </form>
+</dialog>
+<dialog class="modal" id="smb-dlg" aria-labelledby="smb-title">
+  <form method="dialog" class="modal-box" id="smb-form" autocomplete="off">
+    <header class="modal-head">
+      <h2 id="smb-title" data-i18n="ui.smb.title"></h2>
+      <button type="button" class="btn-icon" data-close data-i18n-attr="title:common.close;aria-label:common.close"><svg><use href="#i-x"/></svg></button>
+    </header>
+    <div class="modal-body">
+      <p data-i18n="ui.smb.intro"></p>
+      <label class="field"><span data-i18n="ui.field.name"></span><input type="text" id="smb-name" maxlength="64" placeholder="nas" autocomplete="off" required></label>
+      <div class="field-row field-row-host">
+        <label class="field"><span data-i18n="ui.field.server"></span><input type="text" id="smb-host" maxlength="253" data-i18n-attr="placeholder:ui.smb.host_ph" autocomplete="off" spellcheck="false" required></label>
+        <label class="field"><span data-i18n="ui.field.port"></span><input type="text" inputmode="numeric" id="smb-port" maxlength="5" placeholder="445" autocomplete="off"></label>
+      </div>
+      <div class="field-row field-row-2">
+        <label class="field"><span data-i18n="ui.smb.share"></span><input type="text" id="smb-share" maxlength="80" placeholder="video" autocomplete="off" spellcheck="false" required></label>
+        <label class="field"><span data-i18n="ui.field.folder"></span><input type="text" id="smb-dir" maxlength="200" data-i18n-attr="placeholder:ui.smb.dir_ph" autocomplete="off" spellcheck="false"></label>
+      </div>
+      <p class="field-help" id="smb-path"></p>
+      <div class="field-row field-row-2">
+        <label class="field"><span data-i18n="ui.field.user"></span><input type="text" id="smb-user" maxlength="64" autocomplete="off" spellcheck="false" required></label>
+        <label class="field"><span data-i18n="ui.field.password"></span><input type="password" id="smb-pw" maxlength="200" autocomplete="new-password"></label>
+      </div>
+      <label class="field"><span data-i18n="ui.smb.domain"></span><input type="text" id="smb-domain" maxlength="64" data-i18n-attr="placeholder:ui.smb.domain_ph" autocomplete="off" spellcheck="false"></label>
+      <div class="field-row field-row-2">
+        <label class="field"><span data-i18n="ui.dests.max_jobs"></span><select id="smb-max-jobs"></select></label>
+        <label class="field"><span data-i18n="ui.dests.max_rate"></span><span class="unit-input"><input type="text" inputmode="decimal" id="smb-rate" data-i18n-attr="placeholder:common.unlimited"><span id="smb-rate-unit" data-i18n="ui.unit.mb_s"></span></span></label>
+      </div>
+      <p class="field-help" data-i18n="ui.dests.limits_help"></p>
+      <p class="form-error" id="smb-error" hidden></p>
+    </div>
+    <footer class="modal-foot">
+      <button type="button" class="btn btn-ghost" data-close data-i18n="common.cancel"></button>
+      <button type="submit" class="btn btn-primary" id="smb-submit" data-i18n="common.add"></button>
+    </footer>
+  </form>
+</dialog>
+<dialog class="modal" id="webdav-dlg" aria-labelledby="webdav-title">
+  <form method="dialog" class="modal-box" id="webdav-form" autocomplete="off">
+    <header class="modal-head">
+      <h2 id="webdav-title" data-i18n="ui.webdav.title"></h2>
+      <button type="button" class="btn-icon" data-close data-i18n-attr="title:common.close;aria-label:common.close"><svg><use href="#i-x"/></svg></button>
+    </header>
+    <div class="modal-body">
+      <p data-i18n="ui.webdav.intro"></p>
+      <label class="field"><span data-i18n="ui.field.name"></span><input type="text" id="webdav-name" maxlength="64" placeholder="nextcloud" autocomplete="off" required></label>
+      <label class="field"><span data-i18n="ui.webdav.url"></span><input type="text" id="webdav-url" maxlength="500" data-i18n-attr="placeholder:ui.webdav.url_ph" autocomplete="off" spellcheck="false" required></label>
+      <p class="field-help" data-i18n="ui.webdav.url_help"></p>
+      <div class="field-row field-row-2">
+        <label class="field"><span data-i18n="ui.field.user"></span><input type="text" id="webdav-user" maxlength="128" autocomplete="off" spellcheck="false" required></label>
+        <label class="field"><span data-i18n="ui.field.password"></span><input type="password" id="webdav-pw" maxlength="200" autocomplete="new-password"></label>
+      </div>
+      <p class="field-help" data-i18n="ui.webdav.pw_help"></p>
+      <label class="field"><span data-i18n="ui.field.folder"></span><input type="text" id="webdav-dir" maxlength="200" data-i18n-attr="placeholder:ui.webdav.dir_ph" autocomplete="off" spellcheck="false"></label>
+      <div class="field-row field-row-2">
+        <label class="field"><span data-i18n="ui.dests.max_jobs"></span><select id="webdav-max-jobs"></select></label>
+        <label class="field"><span data-i18n="ui.dests.max_rate"></span><span class="unit-input"><input type="text" inputmode="decimal" id="webdav-rate" data-i18n-attr="placeholder:common.unlimited"><span id="webdav-rate-unit" data-i18n="ui.unit.mb_s"></span></span></label>
+      </div>
+      <p class="field-help" data-i18n="ui.dests.limits_help"></p>
+      <p class="form-error" id="webdav-error" hidden></p>
+    </div>
+    <footer class="modal-foot">
+      <button type="button" class="btn btn-ghost" data-close data-i18n="common.cancel"></button>
+      <button type="submit" class="btn btn-primary" id="webdav-submit" data-i18n="common.add"></button>
+    </footer>
+  </form>
+</dialog>
+
+<dialog class="modal" id="dest-form-dlg" aria-labelledby="dest-form-title">
+  <form method="dialog" class="modal-box" id="dest-form" autocomplete="off">
+    <header class="modal-head">
+      <h2 id="dest-form-title" data-i18n="ui.dests.limits"></h2>
+      <button type="button" class="btn-icon" data-close data-i18n-attr="title:common.close;aria-label:common.close"><svg><use href="#i-x"/></svg></button>
+    </header>
+    <div class="modal-body">
+      <div class="field-row field-row-2">
+        <label class="field"><span data-i18n="ui.dests.max_jobs"></span><select id="dest-max-jobs"></select></label>
+        <label class="field"><span data-i18n="ui.dests.max_rate"></span><span class="unit-input"><input type="text" inputmode="decimal" id="dest-rate" data-i18n-attr="placeholder:common.unlimited"><span id="dest-rate-unit" data-i18n="ui.unit.mb_s"></span></span></label>
+      </div>
+      <p class="field-help" data-i18n="ui.dests.limits_help"></p>
+      <p class="form-error" id="dest-error" hidden></p>
+    </div>
+    <footer class="modal-foot">
+      <button type="button" class="btn btn-ghost" data-close data-i18n="common.cancel"></button>
+      <button type="submit" class="btn btn-primary" id="dest-submit" data-i18n="common.save"></button>
+    </footer>
+  </form>
+</dialog>
+
+<dialog class="modal" id="pair-dlg" aria-labelledby="pair-title">
+  <form method="dialog" class="modal-box" id="pair-form">
+    <header class="modal-head">
+      <h2 id="pair-title" data-i18n="ui.pair.title"></h2>
+      <button type="button" class="btn-icon" data-close data-i18n-attr="title:common.close;aria-label:common.close"><svg><use href="#i-x"/></svg></button>
+    </header>
+    <div class="modal-body" id="pair-step1">
+      <p data-i18n="ui.pair.intro"></p>
+      <label class="field"><span data-i18n="ui.field.name"></span><input type="text" id="pair-name" maxlength="64" data-i18n-attr="placeholder:ui.pair.name_ph" autocomplete="off" required></label>
+      <div class="field-row field-row-2">
+        <label class="field"><span data-i18n="ui.dests.max_jobs"></span><select id="pair-max-jobs"></select></label>
+        <label class="field"><span data-i18n="ui.dests.max_rate"></span><span class="unit-input"><input type="text" inputmode="decimal" id="pair-rate" data-i18n-attr="placeholder:common.unlimited"><span id="pair-rate-unit" data-i18n="ui.unit.mb_s"></span></span></label>
+      </div>
+      <p class="field-help" data-i18n="ui.dests.limits_help"></p>
+    </div>
+    <div class="modal-body" id="pair-step2" hidden>
+      <p data-i18n="ui.pair.code_intro"></p>
+      <div class="pair-code" id="pair-code"></div>
+      <p data-i18n="ui.pair.cmd_intro"></p>
+      <div class="code-box">
+        <pre id="pair-cmd"></pre>
+        <button type="button" class="btn-icon" id="pair-copy" data-i18n-attr="title:common.copy;aria-label:common.copy"><svg><use href="#i-copy"/></svg></button>
+      </div>
+      <p class="pair-wait" id="pair-wait"><span class="spinner"></span><span id="pair-wait-text" data-i18n="ui.pair.wait"></span></p>
+      <p class="field-help" data-i18n="ui.pair.close_help"></p>
+    </div>
+    <footer class="modal-foot">
+      <button type="button" class="btn btn-ghost" data-close id="pair-close" data-i18n="common.cancel"></button>
+      <button type="submit" class="btn btn-primary" id="pair-submit" data-i18n="ui.pair.make"></button>
+    </footer>
+  </form>
+</dialog>
+
+
+<template id="acct-tpl">
+  <div class="dest acct">
+    <span class="dot"></span>
+    <div class="dest-main">
+      <div class="dest-line">
+        <span class="dest-name"></span>
+        <span class="dest-kind"></span>
+        <span class="badge-off" data-i18n="ui.accounts.off"></span>
+      </div>
+      <div class="dest-meta acct-state"></div>
+      <div class="dest-meta acct-quotas"></div>
+    </div>
+    <div class="dest-actions">
+      <button type="button" class="btn-icon acct-up" data-i18n-attr="title:ui.accounts.up;aria-label:ui.accounts.up"><svg><use href="#i-up"/></svg></button>
+      <button type="button" class="btn-icon acct-down" data-i18n-attr="title:ui.accounts.down;aria-label:ui.accounts.down"><svg><use href="#i-dn"/></svg></button>
+      <label class="switch" data-i18n-attr="title:ui.field.enabled"><input type="checkbox" class="acct-enabled" data-i18n-attr="aria-label:ui.field.enabled"><span></span></label>
+      <button type="button" class="btn-icon acct-all" data-i18n-attr="title:ui.accounts.all;aria-label:ui.accounts.all"><svg><use href="#i-users"/></svg></button>
+      <button type="button" class="btn-icon acct-edit" data-i18n-attr="title:common.edit;aria-label:common.edit"><svg><use href="#i-edit"/></svg></button>
+      <button type="button" class="btn-icon dest-delete acct-delete" data-i18n-attr="title:common.delete;aria-label:common.delete"><svg><use href="#i-trash"/></svg></button>
+    </div>
+  </div>
+</template>
+
+<template id="user-tpl">
+  <div class="dest acct user">
+    <span class="dot"></span>
+    <div class="dest-main">
+      <div class="dest-line">
+        <span class="dest-name"></span>
+        <span class="dest-kind"></span>
+        <span class="badge-off" data-i18n="ui.accounts.off"></span>
+        <span class="badge-off user-nopw" data-i18n="ui.users.nopw"></span>
+      </div>
+      <div class="dest-meta user-where"></div>
+      <div class="dest-meta user-limits"></div>
+    </div>
+    <div class="dest-actions">
+      <label class="switch" data-i18n-attr="title:ui.field.enabled"><input type="checkbox" class="user-enabled" data-i18n-attr="aria-label:ui.field.enabled"><span></span></label>
+      <button type="button" class="btn-icon user-edit" data-i18n-attr="title:common.edit;aria-label:common.edit"><svg><use href="#i-edit"/></svg></button>
+      <button type="button" class="btn-icon dest-delete user-delete" data-i18n-attr="title:common.delete;aria-label:common.delete"><svg><use href="#i-trash"/></svg></button>
+    </div>
+  </div>
+</template>
+
+<dialog class="modal" id="user-form-dlg" aria-labelledby="user-form-title">
+  <form method="dialog" class="modal-box" id="user-form" autocomplete="off">
+    <header class="modal-head">
+      <h2 id="user-form-title" data-i18n="ui.users.add"></h2>
+      <button type="button" class="btn-icon" data-close data-i18n-attr="title:common.close;aria-label:common.close"><svg><use href="#i-x"/></svg></button>
+    </header>
+    <div class="modal-body">
+      <label class="field"><span data-i18n="ui.field.name"></span><input type="text" id="user-name" maxlength="32" autocomplete="off" required></label>
+      <label class="field"><span data-i18n="ui.field.password"></span><input type="password" id="user-password" autocomplete="new-password" minlength="10"></label>
+      <p class="field-help" id="user-password-help"></p>
+      <div class="user-limited">
+      <div class="field-row field-row-2">
+        <label class="field"><span data-i18n="ui.field.dest"></span><select id="user-dest"></select></label>
+        <label class="field"><span data-i18n="ui.dests.max_jobs"></span><select id="user-max-jobs"></select></label>
+      </div>
+      <p class="field-help field-help-tight" data-i18n="ui.users.jobs_help"></p>
+        <div class="field">
+          <span data-i18n="ui.users.accounts"></span>
+          <div class="check-list" id="user-accounts"></div>
+          <p class="field-help" id="user-accounts-empty" hidden data-i18n="ui.users.no_accounts"></p>
+        </div>
+        <div class="field-row">
+          <label class="field"><span data-i18n="ui.users.quota_day"></span><span class="unit-input"><input type="text" inputmode="decimal" id="user-quota-day" data-i18n-attr="placeholder:common.unlimited"><span data-i18n="ui.unit.gb"></span></span></label>
+          <label class="field"><span data-i18n="ui.users.quota_month"></span><span class="unit-input"><input type="text" inputmode="decimal" id="user-quota-month" data-i18n-attr="placeholder:common.unlimited"><span data-i18n="ui.unit.gb"></span></span></label>
+          <label class="field"><span data-i18n="ui.dests.max_rate"></span><span class="unit-input"><input type="text" inputmode="decimal" id="user-rate" data-i18n-attr="placeholder:common.unlimited"><span id="user-rate-unit" data-i18n="ui.unit.mb_s"></span></span></label>
+        </div>
+        <p class="field-help" data-i18n="ui.users.limits_help"></p>
+        <label class="check"><input type="checkbox" id="user-show-accounts"> <span data-i18n="ui.users.show_accounts"></span></label>
+        <label class="check"><input type="checkbox" id="user-enabled-input" checked> <span data-i18n="ui.field.account_active"></span></label>
+      </div>
+      <p class="field-help" id="user-admin-note" hidden data-i18n="ui.users.admin_note"></p>
+      <p class="form-error" id="user-error" hidden></p>
+    </div>
+    <footer class="modal-foot">
+      <button type="button" class="btn btn-ghost" data-close data-i18n="common.cancel"></button>
+      <button type="submit" class="btn btn-primary" id="user-submit" data-i18n="common.add"></button>
+    </footer>
+  </form>
+</dialog>
+
+<dialog class="modal" id="acct-form-dlg" aria-labelledby="acct-form-title">
+  <form method="dialog" class="modal-box" id="acct-form" autocomplete="off">
+    <header class="modal-head">
+      <h2 id="acct-form-title" data-i18n="ui.accounts.add"></h2>
+      <button type="button" class="btn-icon" data-close data-i18n-attr="title:common.close;aria-label:common.close"><svg><use href="#i-x"/></svg></button>
+    </header>
+    <div class="modal-body">
+      <label class="field" id="acct-plugin-field"><span data-i18n="ui.accounts.service"></span><select id="acct-plugin"></select></label>
+      <p class="field-help" id="acct-site-line" hidden><a id="acct-site" target="_blank" rel="noopener noreferrer"></a></p>
+      <label class="field"><span data-i18n-html="ui.accounts.label"></span><input type="text" id="acct-label" maxlength="64" data-i18n-attr="placeholder:ui.accounts.label_ph"></label>
+      <div id="acct-fields"></div>
+      <label class="field"><span data-i18n="ui.dests.max_jobs"></span><select id="acct-max-jobs"></select></label>
+      <p class="field-help" data-i18n="ui.accounts.jobs_help"></p>
+      <label class="check"><input type="checkbox" id="acct-enabled-input" checked> <span data-i18n="ui.field.account_active"></span></label>
+      <label class="check" id="acct-cleanup-line" hidden><input type="checkbox" id="acct-cleanup-input"> <span data-i18n="ui.accounts.cleanup"></span></label>
+      <p class="form-error" id="acct-error" hidden></p>
+    </div>
+    <footer class="modal-foot">
+      <button type="button" class="btn btn-ghost" data-close data-i18n="common.cancel"></button>
+      <button type="submit" class="btn btn-primary" id="acct-submit" data-i18n="common.add"></button>
+    </footer>
+  </form>
+</dialog>
+
+<div class="toasts" id="toasts" aria-live="assertive"></div>
+
+<script src="text.js?v=1"></script>
+<script src="common.js?v=65"></script>
+<script src="jobs.js?v=11"></script>
+<script src="files.js?v=16"></script>
+<script src="dests.js?v=19"></script>
+<script src="accounts.js?v=7"></script>
+<script src="tidy.js?v=7"></script>
+<script src="settings.js?v=14"></script>
+<script src="app.js?v=106"></script>
+</body>
+</html>

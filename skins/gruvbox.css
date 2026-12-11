@@ -1,0 +1,63 @@
+/* wdd skin
+name: Gruvbox
+scheme: dark
+preview-bar: #282828
+preview-page: #1d2021
+preview-card: #282828
+preview-accent: #fabd2f
+
+Every rule starts with :root[data-skin], set while a skin is active: it then
+wins over the base rules. The tokens are those of app.css (public skin API,
+version 1); scheme light or dark also gives the base rules of that scheme.
+*/
+
+/* Gruvbox (dark): warm retro browns, bg0_h #1d2021 for the page, bg0
+   #282828 for the panels, bg1 #3c3836 and bg2 #504945 above them, fg1
+   #ebdbb2 for the text, fg4 #a89984 muted, the bright colors for the
+   accents (red #fb4934, green #b8bb26, yellow #fabd2f, blue #83a598,
+   purple #d3869b, aqua #8ec07c, orange #fe8019) */
+:root[data-skin] {
+  color-scheme: dark;
+  --surface: #1d2021;
+  --surface-2: #282828;
+  --surface-3: #3c3836;
+  --border: #504945;
+  --text: #ebdbb2;
+  --text-muted: #a89984;
+  --accent: #fabd2f;
+  --accent-text: #282828;
+  --state-ok: #b8bb26;
+  --state-warn: #fe8019;
+  --state-bad: #fb4934;
+  --state-idle: #928374;
+  --progress-down: #8ec07c;
+  --progress-track: #3c3836;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.35);
+  --shadow-lg: 0 20px 50px rgb(0 0 0 / 0.5);
+}
+
+:root[data-skin] .topbar {
+  --surface-2: #3c3836;
+  --surface-3: #504945;
+  background: #282828;
+  border-bottom-color: #3c3836;
+}
+
+:root[data-skin] .brand-mark { background: #fe8019; color: #282828; }
+:root[data-skin] .brand-name,
+:root[data-skin] #files-title,
+:root[data-skin] .modal-head h2 { color: #fbf1c7; }
+
+:root[data-skin] .btn-primary:not(:disabled):hover { filter: brightness(1.1); }
+:root[data-skin] .btn-danger { color: #282828; }
+:root[data-skin] .modal { border-color: #504945; }
+:root[data-skin] .fav-pill { background: #282828; }
+
+/* the kinds of file in the accents of the palette */
+:root[data-skin] .files-row.is-dir > svg { color: #83a598; }
+:root[data-skin] .files-row > svg.is-video { color: #d3869b; }
+:root[data-skin] .files-row > svg.is-audio { color: #8ec07c; }
+:root[data-skin] .files-row > svg.is-pdf { color: #fb4934; }
+:root[data-skin] .files-row > svg.is-image { color: #fe8019; }
+:root[data-skin] .files-row > svg.is-archive { color: #fabd2f; }
+:root[data-skin] .files-row > svg.is-text { color: #a89984; }

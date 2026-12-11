@@ -1,0 +1,62 @@
+/* wdd skin
+name: Dracula
+scheme: dark
+preview-bar: #191a21
+preview-page: #21222c
+preview-card: #282a36
+preview-accent: #bd93f9
+
+Every rule starts with :root[data-skin], set while a skin is active: it then
+wins over the base rules. The tokens are those of app.css (public skin API,
+version 1); scheme light or dark also gives the base rules of that scheme.
+*/
+
+/* Dracula: the official palette (Background #282a36, Selection #44475a,
+   Foreground #f8f8f2, Comment #6272a4, Cyan #8be9fd, Green #50fa7b,
+   Orange #ffb86c, Pink #ff79c6, Purple #bd93f9, Red #ff5555,
+   Yellow #f1fa8c), the darker #21222c of the terminal for the page */
+:root[data-skin] {
+  color-scheme: dark;
+  --surface: #21222c;
+  --surface-2: #282a36;
+  --surface-3: #343746;
+  --border: #44475a;
+  --text: #f8f8f2;
+  --text-muted: #a0a8cc;
+  --accent: #bd93f9;
+  --accent-text: #21222c;
+  --state-ok: #50fa7b;
+  --state-warn: #ffb86c;
+  --state-bad: #ff5555;
+  --state-idle: #6272a4;
+  --progress-down: #ff79c6;
+  --progress-track: #343746;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.35);
+  --shadow-lg: 0 20px 50px rgb(0 0 0 / 0.5);
+}
+
+:root[data-skin] .topbar {
+  --surface-2: #282a36;
+  --surface-3: #343746;
+  background: #191a21;
+  border-bottom-color: #44475a;
+}
+
+:root[data-skin] .brand-mark { background: #ff79c6; color: #21222c; }
+:root[data-skin] .brand-name,
+:root[data-skin] #files-title,
+:root[data-skin] .modal-head h2 { color: #f8f8f2; }
+
+:root[data-skin] .btn-primary:not(:disabled):hover { filter: brightness(1.1); }
+:root[data-skin] .btn-danger { color: #21222c; }
+:root[data-skin] .modal { border-color: #44475a; }
+:root[data-skin] .fav-pill { background: #282a36; }
+
+/* the kinds of file in the accents of the palette */
+:root[data-skin] .files-row.is-dir > svg { color: #8be9fd; }
+:root[data-skin] .files-row > svg.is-video { color: #bd93f9; }
+:root[data-skin] .files-row > svg.is-audio { color: #50fa7b; }
+:root[data-skin] .files-row > svg.is-pdf { color: #ff5555; }
+:root[data-skin] .files-row > svg.is-image { color: #ff79c6; }
+:root[data-skin] .files-row > svg.is-archive { color: #ffb86c; }
+:root[data-skin] .files-row > svg.is-text { color: #a0a8cc; }

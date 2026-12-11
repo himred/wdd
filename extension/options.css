@@ -1,0 +1,17 @@
+/* in a tab: the window built into the extensions page resized itself in a
+   loop on some screens (scaled displays), shaking */
+body { font: 14px/1.45 system-ui, sans-serif; color: #111827; margin: 0; padding: 40px 20px; background: #f3f4f6; }
+form { box-sizing: border-box; max-width: 480px; margin: 0 auto; padding: 22px 24px; border: 1px solid #e5e7eb; border-radius: 12px; background: #fff; }
+h1 { margin: 0 0 18px; font-size: 18px; }
+.field { display: block; margin-bottom: 14px; }
+.field span { display: block; font-weight: 600; margin-bottom: 5px; }
+input { box-sizing: border-box; width: 100%; padding: 8px 10px; font: inherit; border: 1px solid #d1d5db; border-radius: 8px; background: #f9fafb; }
+input:focus { outline: 2px solid #2563eb; outline-offset: -1px; background: #fff; }
+.help { color: #6b7280; font-size: 13px; margin: -4px 0 16px; }
+.foot { display: flex; align-items: center; gap: 8px; }
+#status { flex: 1; font-size: 13px; }
+#status.ok { color: #16a34a; }
+#status.bad { color: #dc2626; }
+button { font: inherit; font-weight: 600; padding: 7px 14px; border-radius: 8px; border: 1px solid #d1d5db; background: #fff; cursor: pointer; }
+button[type="submit"] { background: #2563eb; border-color: #2563eb; color: #fff; }
+button:disabled { opacity: .6; cursor: default; }
