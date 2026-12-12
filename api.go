@@ -298,6 +298,16 @@ func (a *app) handleJobs(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
+	// groups=1: the last episode of each series (groups.go)
+	if r.URL.Query().Get("groups") == "1" {
+		jobs, err := a.db.EpisodeJobs(r.Context(), uid)
+		if err != nil {
+			serverError(w, err)
+			return
+		}
+		writeJSON(w, http.StatusOK, a.view(lastEpisodes(jobs, history)...))
+		return
+	}
 	// hidden=1: the jobs taken off the list, the last 200
 	if r.URL.Query().Get("hidden") == "1" {
 		jobs, err := a.db.HiddenJobs(r.Context(), uid, maxHiddenList)

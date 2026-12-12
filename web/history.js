@@ -1,6 +1,6 @@
 "use strict";
 
-/* -- History: search the finished jobs, hidden ones included ------------- */
+/* -- History: search the finished jobs ------------------------------------ */
 
 const PAGE = 100;
 const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -119,7 +119,6 @@ function icon(id) {
 function row(j) {
   const tr = el("tr");
   tr.dataset.state = j.state;
-  if (j.hidden) tr.classList.add("is-hidden");
 
   // when it started; the end in the tip
   const end = endOf(j);
@@ -159,12 +158,6 @@ function row(j) {
 
   const td6 = el("td", "hist-state");
   td6.append(el("span", "job-badge", STATE_LABEL[j.state] || j.state));
-  if (j.hidden) {
-    const h = el("span", "hist-hidden");
-    h.title = t("history.hidden_tip");
-    h.append(icon("i-eye-off"), document.createTextNode(t("history.hidden")));
-    td6.append(h);
-  }
 
   const td7 = el("td", "hist-act");
   const b = el("button", "btn-icon");

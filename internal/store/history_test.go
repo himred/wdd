@@ -63,11 +63,13 @@ func TestHistory(t *testing.T) {
 	if p := get(HistoryFilter{State: StateFailed}); p.Total != 1 || p.Bytes != 0 {
 		t.Fatalf("failed: %d", p.Total)
 	}
-	if p := get(HistoryFilter{Hidden: 2}); p.Total != 1 || p.Jobs[0].ID != a.ID || !p.Jobs[0].Hidden {
-		t.Fatalf("hidden: %+v", p)
+	// a job taken off the list of the home page stays in the history
+	found := false
+	for _, j := range get(HistoryFilter{}).Jobs {
+		found = found || j.ID == a.ID
 	}
-	if p := get(HistoryFilter{Hidden: 1}); p.Total != 3 {
-		t.Fatalf("visible: %d", p.Total)
+	if !found {
+		t.Fatal("the job taken off the list is not in the history")
 	}
 	if p := get(HistoryFilter{Sort: "size", Desc: true, Limit: 2}); len(p.Jobs) != 2 || p.Total != 4 || p.Jobs[0].Size != 300 {
 		t.Fatalf("sort by size: %+v", p.Jobs)

@@ -379,7 +379,7 @@ function render() {
   const tries = tot.done + tot.failed;
   $("#kpis").replaceChildren(
     kpi(t("stats.volume"), fmtBytes(tot.bytes), per),
-    kpi(t("stats.files_head"), nf0.format(tot.done), tot.hidden ? t("stats.hidden", { n: tot.hidden }) : ""),
+    kpi(t("stats.files_head"), nf0.format(tot.done), ""),
     d.unit === "hour"
       ? kpi(t("stats.per_hour"), fmtBytes(tot.bytes / Math.max(1, d.hours)), t("stats.over_hours", { n: Math.max(1, d.hours) }))
       : kpi(t("stats.per_day"), fmtBytes(tot.bytes / days), t("stats.over_days", { n: days })),

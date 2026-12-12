@@ -447,6 +447,29 @@ a.provider-pill[hidden] { display: none; }
 .count:empty { display: none; }
 .tabs-spacer { flex: 1; }
 
+/* -- Search with the mouse: the letters under the tabs ---------------------- */
+.pick-btn.is-on { background: var(--surface-2); color: var(--accent); box-shadow: var(--shadow); }
+.pick { margin: -4px 0 12px; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-small); background: var(--surface-2); }
+.pick[hidden] { display: none; }
+.pick-head { display: flex; align-items: center; gap: 4px; margin-bottom: 8px; }
+.pick-query { flex: 1; min-width: 0; overflow: hidden; font: 600 15px/32px var(--font-num); letter-spacing: 0.06em; text-overflow: ellipsis; white-space: pre; }
+.pick-query.is-empty { color: var(--text-muted); font-family: inherit; font-size: 13px; font-weight: 400; letter-spacing: 0; }
+.pick-keys { display: flex; flex-wrap: wrap; gap: 6px; }
+.pick-key {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  background: var(--surface-3);
+  color: var(--text);
+  font: 600 14px/1 var(--font-num);
+  cursor: pointer;
+}
+.pick-key.is-space { min-width: 90px; font-family: inherit; font-weight: 500; font-size: 13px; }
+.pick-key:not(:disabled):hover { border-color: var(--accent); color: var(--accent); }
+.pick-key:disabled { opacity: 0.25; cursor: default; }
+
 .view-user {
   position: relative;
   display: inline-flex;
@@ -644,6 +667,9 @@ a.provider-pill[hidden] { display: none; }
 .job.can-resume .job-resume,
 .job.can-remove .job-remove,
 .job.can-restore .job-restore { display: inline-grid; }
+/* a group shows the last episode: taking it off the list would not take it
+   off the group */
+.jobs.is-groups .job.can-remove .job-remove { display: none; }
 .job.is-ghost { opacity: 0.55; }
 .job.is-ghost:hover, .job.is-ghost:focus-within { opacity: 0.85; }
 .job-cancel:hover, .job-remove:hover { color: var(--state-bad); }
@@ -1735,17 +1761,6 @@ input[type="search"]:focus, input[type="date"]:focus { outline: 2px solid var(--
 .hist tr[data-state="done"] .job-badge { color: var(--state-ok); background: color-mix(in srgb, var(--state-ok) 12%, transparent); }
 .hist tr[data-state="failed"] .job-badge { color: var(--state-bad); background: color-mix(in srgb, var(--state-bad) 12%, transparent); }
 
-.hist-hidden {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  margin-top: 4px;
-  color: var(--text-muted);
-  font-size: 11.5px;
-}
-
-.hist-hidden svg { width: 13px; height: 13px; }
-.hist tr.is-hidden .hist-name { color: var(--text-muted); }
 .hist-act { width: 1px; padding: 4px 6px !important; vertical-align: middle !important; }
 .hist-more { display: flex; justify-content: center; margin-top: 14px; }
 .log-table .log-level { width: 1%; padding-right: 0; }
@@ -1926,7 +1941,6 @@ input[type="search"]:focus, input[type="date"]:focus { outline: 2px solid var(--
   .hist .hist-dur { display: inline; margin: 0 0 0 6px; font-size: inherit; }
   .hist .hist-dur::before { content: "en "; }
   .hist-state { display: flex; align-items: center; gap: 8px; }
-  .hist-hidden { margin-top: 0; }
 }
 
 /* -- AI renaming ---------------------------------------------------------- */

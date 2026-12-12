@@ -465,6 +465,29 @@ func (s *Store) HiddenJobs(ctx context.Context, userID int64, limit int) ([]*Job
 	return out, rows.Err()
 }
 
+// EpisodeJobs lists the jobs whose name may hold a season and an episode
+// (an "s" then an "e"), those taken off the list too, failed and canceled
+// ones aside: the candidates of the groups.
+func (s *Store) EpisodeJobs(ctx context.Context, userID int64) ([]*Job, error) {
+	rows, err := s.db.QueryContext(ctx,
+		`SELECT `+jobCols+` FROM jobs
+		 WHERE (? = 0 OR user_id = ?) AND state NOT IN ('failed', 'canceled') AND name LIKE '%s%e%'
+		 ORDER BY id`, userID, userID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	out := []*Job{}
+	for rows.Next() {
+		j, err := scanJob(rows)
+		if err != nil {
+			return nil, err
+		}
+		out = append(out, j)
+	}
+	return out, rows.Err()
+}
+
 // Unhide puts a job taken off the list back on it.
 func (s *Store) Unhide(ctx context.Context, id int64) error {
 	res, err := s.db.ExecContext(ctx,

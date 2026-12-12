@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <title>wdd</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563eb'/%3E%3Cpath d='M12 6v9m-4-4 4 4 4-4M7 18h10' stroke='white' stroke-width='2.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="app.css?v=164">
+<link rel="stylesheet" href="app.css?v=167">
 <script src="theme.js?v=8"></script>
 <script data-i18n-dict></script>
 </head>
@@ -119,12 +119,23 @@
     <button type="button" class="tab" data-filter="queued"><span data-i18n="ui.tabs.queued"></span> <span class="count" data-count="queued"></span></button>
     <button type="button" class="tab" data-filter="done"><span data-i18n="ui.tabs.done"></span> <span class="count" data-count="done"></span></button>
     <button type="button" class="tab" data-filter="failed"><span data-i18n="ui.tabs.errors"></span> <span class="count" data-count="failed"></span></button>
+    <button type="button" class="tab" data-filter="groups"><span data-i18n="ui.tabs.groups"></span> <span class="count" data-count="groups"></span></button>
     <button type="button" class="tab" data-filter="hidden"><span data-i18n="ui.tabs.removed"></span> <span class="count" data-count="hidden"></span></button>
     <span class="tabs-spacer"></span>
     <button type="button" class="btn btn-ghost btn-small" id="clear-btn" hidden data-i18n="ui.home.clear"></button>
     <span class="link-state" id="link-state" role="status" hidden data-i18n="ui.home.link_lost"></span>
   </nav>
+  <button type="button" class="btn-icon pick-btn" id="pick-btn" aria-expanded="false" aria-controls="pick" data-i18n-attr="title:ui.pick.open;aria-label:ui.pick.open"><svg><use href="#i-search"/></svg></button>
   <label class="view-user admin-only" id="view-user-box" hidden><svg aria-hidden="true"><use href="#i-users"/></svg><select id="view-user" data-i18n-attr="aria-label:ui.home.view_user"></select></label>
+  </div>
+
+  <div class="pick" id="pick" hidden>
+    <div class="pick-head">
+      <span class="pick-query" id="pick-query"></span>
+      <button type="button" class="btn-icon" id="pick-back" data-i18n-attr="title:ui.pick.back;aria-label:ui.pick.back"><svg><use href="#i-back"/></svg></button>
+      <button type="button" class="btn-icon" id="pick-clear" data-i18n-attr="title:ui.pick.clear;aria-label:ui.pick.clear"><svg><use href="#i-x"/></svg></button>
+    </div>
+    <div class="pick-keys" id="pick-keys" role="group" data-i18n-attr="aria-label:ui.pick.keys"></div>
   </div>
 
   <section class="jobs" id="jobs" aria-live="polite"></section>
@@ -137,7 +148,7 @@
 </main>
 <main class="page page-wide" id="view" hidden></main>
 
-<template id="tpl-history" data-i18n-attr="data-title:ui.top.history" data-js="history.js?v=22">
+<template id="tpl-history" data-i18n-attr="data-title:ui.top.history" data-js="history.js?v=23">
   <form class="filters" id="filters" role="search">
     <label class="filter-search"><svg aria-hidden="true"><use href="#i-search"/></svg><input type="search" name="q" data-i18n-attr="placeholder:ui.history.search_ph;aria-label:ui.history.search" autocomplete="off"></label>
     <label class="view-user" id="user-box" hidden><svg aria-hidden="true"><use href="#i-users"/></svg><select name="user" data-i18n-attr="aria-label:ui.field.user"></select></label>
@@ -184,7 +195,7 @@
 
   <div class="hist-more"><button type="button" class="btn btn-ghost" id="hist-more" hidden data-i18n="ui.history.more"></button></div>
 </template>
-<template id="tpl-stats" data-i18n-attr="data-title:ui.top.stats" data-js="stats.js?v=14">
+<template id="tpl-stats" data-i18n-attr="data-title:ui.top.stats" data-js="stats.js?v=15">
   <form class="filters" id="filters">
     <select name="days" data-i18n-attr="aria-label:ui.stats.period">
       <option value="today" data-i18n="ui.stats.today"></option>
@@ -1171,7 +1182,7 @@
 
 <script src="text.js?v=1"></script>
 <script src="common.js?v=66"></script>
-<script src="jobs.js?v=12"></script>
+<script src="jobs.js?v=16"></script>
 <script src="files.js?v=18"></script>
 <script src="dests.js?v=21"></script>
 <script src="accounts.js?v=7"></script>

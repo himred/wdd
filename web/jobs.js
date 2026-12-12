@@ -22,8 +22,10 @@ const state = {
   rate: new Array(90).fill(0),
   view: "",          // admin: "" own jobs, "all", or a user id
   torrents: true,    // the admin accepts torrents
-  trash: new Map(),  // id -> job taken off the list (tab "Supprimees")
+  trash: new Map(),  // id -> job taken off the list (tab "Masquees")
   trashRows: new Map(),
+  groups: null,      // id -> last episode of each series (tab "Suivi"), once read
+  pick: "",          // the search made with the mouse, letter by letter
 };
 
 function isAdmin() {
@@ -217,8 +219,14 @@ function renderList() {
     return false;
   }).filter((j) => !j.hidden);
   const trash = state.filter === "hidden";
-  const visible = trash ? [...state.trash.values()] : jobs.filter(FILTERS[state.filter]);
-  const wanted = visible.map((j) => rowFor(j));
+  const groups = state.filter === "groups";
+  // a series: its last episode, live when the page has it
+  const visible = trash ? [...state.trash.values()]
+    : groups ? [...(state.groups || new Map()).values()].map((j) => state.jobs.get(j.id) || j).sort(sortJobs)
+    : jobs.filter(FILTERS[state.filter]);
+  list.classList.toggle("is-groups", groups);
+  const shown = lettersFilter(visible);
+  const wanted = shown.map((j) => rowFor(j));
 
   // keep existing nodes in place when possible (no flicker)
   wanted.forEach((el, i) => {
@@ -232,13 +240,98 @@ function renderList() {
     c.textContent = key === "all" || n === 0 ? "" : n;
   }
   $('[data-count="hidden"]').textContent = trash && state.trash.size ? state.trash.size : "";
-  $("#empty").hidden = visible.length > 0;
-  $("#empty-title").textContent = trash ? t("jobs.empty.trash_title") : t("jobs.empty.title");
-  if (trash) $("#empty-text").textContent = t("jobs.empty.trash_text");
+  $('[data-count="groups"]').textContent = state.groups && state.groups.size ? state.groups.size : "";
+  // the groups not read yet: nothing to say before
+  $("#empty").hidden = shown.length > 0 || (groups && !state.groups);
+  const picked = visible.length > 0;
+  $("#empty-title").textContent = picked ? t("jobs.empty.pick_title") : trash ? t("jobs.empty.trash_title") : groups ? t("jobs.empty.groups_title") : t("jobs.empty.title");
+  if (picked) $("#empty-text").textContent = t("jobs.empty.pick_text");
+  else if (trash) $("#empty-text").textContent = t("jobs.empty.trash_text");
+  else if (groups) $("#empty-text").textContent = t("jobs.empty.groups_text");
   else $("#empty-text").innerHTML = emptyText;
-  const clearable = (state.filter === "done" || state.filter === "failed") && visible.length > 0;
+  const clearable = (state.filter === "done" || state.filter === "failed") && shown.length > 0 && !state.pick;
   $("#clear-btn").hidden = !clearable;
 }
+
+/* -- Search with the mouse ------------------------------------------------- */
+// The letters clicked one after the other find the downloads with a word
+// starting so; only the letters that still find one can be clicked.
+
+const LETTER_KEYS = "abcdefghijklmnopqrstuvwxyz0123456789 ";
+
+// lettersText: the name of a job in lower case, without accents, its words
+// apart by one space
+function lettersText(job) {
+  return (job.name || magnetName(job.url) || job.url || "").toLowerCase().normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+}
+
+// lettersFilter keeps the jobs the search finds and offers the next letters
+function lettersFilter(jobs) {
+  const q = state.pick;
+  const next = new Set();
+  const out = jobs.filter((j) => {
+    const s = " " + lettersText(j) + " ";
+    let i = s.indexOf(" " + q);
+    if (i < 0) return false;
+    for (; i >= 0; i = s.indexOf(" " + q, i + 1)) {
+      const c = s[i + 1 + q.length];
+      // a space only before another word
+      if (c !== " " || i + 2 + q.length < s.length) next.add(c);
+    }
+    return true;
+  });
+  renderLetters(next);
+  return out;
+}
+
+function renderLetters(next) {
+  const box = $("#pick");
+  if (box.hidden) return;
+  const keys = $("#pick-keys");
+  if (!keys.children.length) {
+    for (const k of LETTER_KEYS) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "pick-key" + (k === " " ? " is-space" : "");
+      b.dataset.key = k;
+      b.textContent = k === " " ? t("ui.pick.space") : k.toUpperCase();
+      keys.append(b);
+    }
+  }
+  // a space at the end of the search, or two in a row, finds nothing new
+  const q = state.pick;
+  for (const b of keys.children) {
+    const k = b.dataset.key;
+    b.disabled = !next.has(k) || (k === " " && (q === "" || q.endsWith(" ")));
+  }
+  const query = $("#pick-query");
+  query.textContent = q ? q.toUpperCase() : t("ui.pick.hint");
+  query.classList.toggle("is-empty", !q);
+  $("#pick-back").disabled = !q;
+  $("#pick-clear").disabled = !q;
+}
+
+function setLetters(q) {
+  state.pick = q;
+  renderList();
+}
+
+$("#pick-btn").addEventListener("click", () => {
+  const box = $("#pick");
+  box.hidden = !box.hidden;
+  $("#pick-btn").setAttribute("aria-expanded", String(!box.hidden));
+  $("#pick-btn").classList.toggle("is-on", !box.hidden);
+  // closed, the search goes with it
+  if (box.hidden) state.pick = "";
+  renderList();
+});
+$("#pick-keys").addEventListener("click", (e) => {
+  const b = e.target.closest(".pick-key");
+  if (b && !b.disabled) setLetters(state.pick + b.dataset.key);
+});
+$("#pick-back").addEventListener("click", () => setLetters(state.pick.slice(0, -1)));
+$("#pick-clear").addEventListener("click", () => setLetters(""));
 
 function upsert(job) {
   const prev = state.jobs.get(job.id);
@@ -333,6 +426,27 @@ function dropJob(id) {
   if (el) el.remove();
   state.rows.delete(id);
   renderList();
+}
+
+// loadGroups reads the last episode of each series, for their tab
+let groupsTimer = 0;
+async function loadGroups() {
+  clearTimeout(groupsTimer);
+  try {
+    const q = viewQuery();
+    // as many as the list keeps of the finished downloads
+    const jobs = await api("GET", "api/jobs?groups=1&history=" + pref("history") + (q ? "&" + q : ""));
+    state.groups = new Map(jobs.map((j) => [j.id, j]));
+    state.groups.forEach((j) => { if (!state.jobs.has(j.id)) renderJob(j); });
+  } catch (e) {
+    toast(t("jobs.list_error", { error: e.message }), "bad");
+  }
+  renderList();
+}
+
+function loadGroupsSoon() {
+  clearTimeout(groupsTimer);
+  groupsTimer = setTimeout(loadGroups, 1000);
 }
 
 // loadTrash reads the jobs taken off the list, for their tab
@@ -540,6 +654,7 @@ $("#tabs").addEventListener("click", (e) => {
   $$(".tab").forEach((x) => x.classList.toggle("is-active", x === tab));
   renderList();
   if (state.filter === "hidden") loadTrash();
+  if (state.filter === "groups") loadGroups();
 });
 
 $("#clear-btn").addEventListener("click", clearVisible);
@@ -627,6 +742,7 @@ function connect() {
     clearTimeout(linkTimer);
     flag.hidden = true;
     loadJobs();
+    if (state.filter === "groups") loadGroupsSoon();
     // the opening of the page: the state the server already has will do
     loadDestsSoon(0, true);
   };
@@ -647,6 +763,8 @@ function connect() {
     // a finished file changes the free space
     if (job.state === "done") loadDestsSoon(2000);
     if (FINAL.has(job.state) && !isAdmin()) loadQuotaSoon();
+    // a new episode, or one that ends, may change the groups
+    if (state.filter === "groups" && (FINAL.has(job.state) || !state.groups || !state.groups.has(job.id))) loadGroupsSoon();
   });
   es.addEventListener("destinations", () => loadDestsSoon());
   es.addEventListener("alerts", (e) => showAlerts(JSON.parse(e.data)));
@@ -797,6 +915,7 @@ function setView(v) {
   viewSel.value = v;
   state.jobs.clear();
   state.rows.clear();
+  state.groups = null;
   list.replaceChildren();
   renderList();
   if (es) es.close();

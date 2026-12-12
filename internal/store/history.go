@@ -13,7 +13,6 @@ type HistoryFilter struct {
 	Query  string    // words, each found in the link or the file name
 	State  string    // done, failed or canceled
 	Plugin string    // debrid plugin id; "none" = never unrestricted
-	Hidden int       // 0 any, 1 visible only, 2 hidden only
 	From   time.Time // finished (started with ByStart) at or after
 	To     time.Time // finished (started with ByStart) before
 	// ByStart: the dates are those the jobs started, as the history shows
@@ -63,12 +62,6 @@ func (f *HistoryFilter) where() (string, []any) {
 	default:
 		w = append(w, `plugin = ?`)
 		args = append(args, f.Plugin)
-	}
-	switch f.Hidden {
-	case 1:
-		w = append(w, `hidden = 0`)
-	case 2:
-		w = append(w, `hidden = 1`)
 	}
 	at := finishedAt
 	if f.ByStart {

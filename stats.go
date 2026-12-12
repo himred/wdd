@@ -15,7 +15,7 @@ import (
 	"github.com/himred/wdd/internal/store"
 )
 
-// History search and statistics of the finished jobs, hidden ones included.
+// History search and statistics of the finished jobs.
 
 func (a *app) handleHistory(w http.ResponseWriter, r *http.Request) {
 	uid, ok := viewedUser(w, r)
@@ -33,12 +33,6 @@ func (a *app) handleHistory(w http.ResponseWriter, r *http.Request) {
 		Desc:   q.Get("dir") != "asc",
 		// the history shows when the jobs started
 		ByStart: true,
-	}
-	switch q.Get("hidden") {
-	case "visible":
-		f.Hidden = 1
-	case "hidden":
-		f.Hidden = 2
 	}
 	if d, err := time.ParseInLocation(time.DateOnly, q.Get("from"), loc); err == nil {
 		f.From = d
@@ -262,7 +256,6 @@ func (a *app) handleStats(w http.ResponseWriter, r *http.Request) {
 		Done     int     `json:"done"`
 		Failed   int     `json:"failed"`
 		Canceled int     `json:"canceled"`
-		Hidden   int     `json:"hidden"`
 		Rate     float64 `json:"rate"`
 		secs     float64
 		moved    int64
@@ -289,9 +282,6 @@ func (a *app) handleStats(w http.ResponseWriter, r *http.Request) {
 		b := bucketOf(end.In(loc))
 		if b == nil {
 			continue
-		}
-		if j.Hidden {
-			tot.Hidden++
 		}
 		switch j.State {
 		case store.StateFailed:
