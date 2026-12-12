@@ -18,6 +18,7 @@ import (
 	"golang.org/x/crypto/ssh"
 
 	"github.com/himred/wdd/internal/dest"
+	"github.com/himred/wdd/internal/unpack"
 )
 
 func signer(t *testing.T) ssh.Signer {
@@ -44,11 +45,11 @@ func tunnel(t *testing.T, dir string, serverKey ssh.Signer, clientKey ssh.Signer
 	arc.isArchive = func(n string) bool { return n == "arc" }
 	arc.noRename = true
 	arc.unpack = newUnpacker(fs, filepath.Join(dir, ".wdd"))
-	arc.unpack.quiet = 0
-	fs.written = arc.unpack.written
+	arc.unpack.Quiet = 0
+	fs.written = arc.unpack.Written
 	stop := make(chan struct{})
 	go arc.run(stop)
-	go arc.unpack.run(stop)
+	go arc.unpack.Run(stop)
 	go arc.unpack.send(stop)
 	t.Cleanup(func() { close(stop) })
 	ln, _ := net.Listen("tcp", "127.0.0.1:0")
@@ -292,7 +293,7 @@ func TestAgentUnpack(t *testing.T) {
 	var mu sync.Mutex
 	var told []string
 	dest.Agents.OnRequest = func(_, kind string, payload []byte) bool {
-		var in struct{ Events []unpackEvent }
+		var in struct{ Events []unpack.Event }
 		json.Unmarshal(payload, &in)
 		mu.Lock()
 		for _, e := range in.Events {

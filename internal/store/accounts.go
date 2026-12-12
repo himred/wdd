@@ -260,7 +260,8 @@ type Destination struct {
 	// at once, bytes per second (0: none).
 	MaxJobs   int   `json:"max_jobs"`
 	RateLimit int64 `json:"rate_limit"`
-	// Unpack: a wdd-client extracts the archives it receives
+	// Unpack: the wdd-client or the local disk extracts the archives
+	// received
 	Unpack bool `json:"unpack"`
 }
 
@@ -277,8 +278,8 @@ func (s *Store) AddDestination(ctx context.Context, d *Destination) error {
 		return err
 	}
 	res, err := tx.ExecContext(ctx,
-		`INSERT INTO destinations (user_id, name, kind, config, max_jobs, rate_limit, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)`,
-		d.UserID, d.Name, d.Kind, cfg, max(d.MaxJobs, 0), max(d.RateLimit, 0), now())
+		`INSERT INTO destinations (user_id, name, kind, config, max_jobs, rate_limit, unpack, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+		d.UserID, d.Name, d.Kind, cfg, max(d.MaxJobs, 0), max(d.RateLimit, 0), d.Unpack, now())
 	if err != nil {
 		return err
 	}

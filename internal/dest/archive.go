@@ -5,6 +5,8 @@ import (
 	"encoding/json"
 	"errors"
 	"time"
+
+	"github.com/himred/wdd/internal/unpack"
 )
 
 // Archiving: a wdd-client sees as archives the folders at the top of its
@@ -34,29 +36,13 @@ type ArchiveStatus struct {
 	Unpack *UnpackStatus `json:"unpack,omitempty"`
 }
 
-// UnpackStatus is the extraction of the archives a client receives.
-type UnpackStatus struct {
-	Enabled bool         `json:"enabled"`
-	Current *UnpackNow   `json:"current,omitempty"`
-	Waiting int          `json:"waiting"`
-	Done    int          `json:"done"`
-	Failed  []UnpackFail `json:"failed"`
-}
-
-// UnpackNow is the archive being extracted: Size its files unpacked, Done
-// what is written.
-type UnpackNow struct {
-	File string `json:"file"`
-	Size int64  `json:"size"`
-	Done int64  `json:"done"`
-}
-
-// UnpackFail is an archive that could not be extracted.
-type UnpackFail struct {
-	File  string    `json:"file"`
-	Error string    `json:"error"`
-	At    time.Time `json:"at"`
-}
+// UnpackStatus is the extraction of the archives received, UnpackNow the
+// archive being extracted, UnpackFail one that could not be.
+type (
+	UnpackStatus = unpack.Status
+	UnpackNow    = unpack.Now
+	UnpackFail   = unpack.Fail
+)
 
 // ArchiveNow is the file being copied.
 type ArchiveNow struct {

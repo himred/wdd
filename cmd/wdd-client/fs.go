@@ -7,6 +7,7 @@ import (
 	"path/filepath"
 	"strings"
 
+	"github.com/himred/wdd/internal/unpack"
 	"github.com/pkg/sftp"
 )
 
@@ -178,7 +179,7 @@ func (f *fsys) Filelist(r *sftp.Request) (sftp.ListerAt, error) {
 				continue
 			}
 			// an extraction in progress shows once complete
-			if strings.HasPrefix(e.Name(), unpackPrefix) {
+			if strings.HasPrefix(e.Name(), unpack.Prefix) {
 				continue
 			}
 			if fi, err := e.Info(); err == nil {

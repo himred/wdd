@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"slices"
+	"strconv"
 	"testing"
 )
 
@@ -50,5 +51,22 @@ func TestSetUnpack(t *testing.T) {
 	j, _ := s.Job(ctx, a2)
 	if j.Unpack != "failed" || j.UnpackError != "password protected" {
 		t.Errorf("job %+v", j)
+	}
+}
+
+// A destination is added with its extraction setting.
+func TestAddDestinationUnpack(t *testing.T) {
+	s, _ := testStore(t)
+	ctx := context.Background()
+	u, _ := s.EnsureAdmin(ctx, "admin")
+	for _, on := range []bool{true, false} {
+		d := &Destination{UserID: u.ID, Name: "d" + strconv.FormatBool(on), Kind: "local", Config: json.RawMessage(`{}`), Unpack: on}
+		if err := s.AddDestination(ctx, d); err != nil {
+			t.Fatal(err)
+		}
+		got, err := s.Destination(ctx, d.ID)
+		if err != nil || got.Unpack != on {
+			t.Errorf("unpack %v: got %+v %v", on, got, err)
+		}
 	}
 }

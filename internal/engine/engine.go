@@ -64,6 +64,9 @@ type Engine struct {
 	OnChange func(id int64)
 	// OnDone is called after a file reached its destination (may be nil).
 	OnDone func(userID int64)
+	// OnWritten is called after the file of a job is written, with its
+	// path at the destination (may be nil).
+	OnWritten func(j *store.Job, path string)
 	// Rename gives the new name of the file of a job from its original
 	// name, or that name (may be nil); the answer is cleaned as any name.
 	Rename func(ctx context.Context, jobID int64, name string) string
@@ -547,6 +550,9 @@ func (e *Engine) process(ctx context.Context, r *run) {
 			log.Printf("job %d: done but not recorded: %v", j.ID, err)
 		}
 		log.Printf("job %d: done, %d bytes -> %s", j.ID, written, path)
+		if e.OnWritten != nil {
+			e.OnWritten(j, path)
+		}
 		e.releaseTorrent(j)
 		e.markCleanup(j.AccountID)
 		if e.OnDone != nil {

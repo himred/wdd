@@ -17,7 +17,7 @@ wdd unrestricts links, magnets and torrents through your debrid accounts and str
 - **Ordered fallback**: each link is tried on your active debrid accounts, in the order you choose, until one unrestricts it. Subscription expiry and quotas are tracked.
 - **Torrents and magnets**, handled by the debrid service.
 - **Resume** after interruptions.
-- **Archive extraction** by the wdd client: zip, rar and 7z, multi-volume included, without a password.
+- **Archive extraction** by the wdd client and on the local disk: zip, rar and 7z, multi-volume included, without a password.
 - **Browser extension** (Chrome): right-click a link → send it to wdd.
 - **Optional AI renaming** with any OpenAI-compatible API, following your own instructions.
 - **Encrypted credentials**, API token, statistics, file browser, cleanup rules, themes.
@@ -58,7 +58,7 @@ Builds for Linux `amd64` and `arm64` are available on [gasmi.net/wdd](https://ga
 
 The client runs on a PC or NAS at home and opens an outbound HTTPS tunnel to the wdd server, so files can be delivered home without opening a port on your router. It is available as the `himred/wdd-client` image or as a single binary (Linux `amd64` / `arm64`).
 
-The admin can have a client extract the archives it receives (zip, rar, 7z, multi-volume rar and 7z included). An archive is extracted once all its volumes are there, then removed: a single file goes next to it, several go in a folder named after it. Archives with a password are left as they are.
+The admin can have a client extract the archives it receives (zip, rar, 7z, multi-volume rar and 7z included); the server does the same for a local disk destination. An archive is extracted once all its volumes are there, then removed: a single file goes next to it, several go in a folder named after it. Archives with a password are left as they are. Extraction is on by default for a new client or local disk, and can be turned off in the destination settings.
 
 ---
 
@@ -124,7 +124,7 @@ Neither requires recompiling wdd. Contributions are welcome: open a pull request
 
 ## wdd vs JDownloader
 
-wdd is not a JDownloader replacement for everyone. Pick wdd if you want a server-side, multi-user tool that delivers to several destinations. Stick with JDownloader if you need free hosters with captchas or password-protected archives: wdd requires a debrid or premium account, and only a wdd client extracts archives, those without a password.
+wdd is not a JDownloader replacement for everyone. Pick wdd if you want a server-side, multi-user tool that delivers to several destinations. Stick with JDownloader if you need free hosters with captchas or password-protected archives: wdd requires a debrid or premium account, and only a wdd client or a local disk extracts archives, those without a password.
 
 JDownloader is a product of AppWork GmbH, which is not affiliated with wdd.
 

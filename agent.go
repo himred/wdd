@@ -208,7 +208,9 @@ func (a *app) handlePair(w http.ResponseWriter, r *http.Request) {
 		name = fmt.Sprintf("%s (%d)", p.Name, i)
 	}
 	raw, _ := json.Marshal(cfg)
-	d := &store.Destination{UserID: p.UserID, Name: name, Kind: "agent", Config: raw, MaxJobs: p.MaxJobs, RateLimit: p.RateLimit}
+	d := &store.Destination{UserID: p.UserID, Name: name, Kind: "agent", Config: raw, MaxJobs: p.MaxJobs, RateLimit: p.RateLimit,
+		// told to the client at its first connection
+		Unpack: true}
 	if err := a.db.AddDestination(r.Context(), d); err != nil {
 		serverError(w, err)
 		return

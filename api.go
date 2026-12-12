@@ -47,6 +47,8 @@ type app struct {
 	renamer *rename.Renamer
 	// skinsDir holds the skins, themes kept apart from the code
 	skinsDir string
+	// unpack: the local destinations that extract the archives
+	unpack *unpackers
 }
 
 // jobView is a job with the live progress of the engine when it runs.
@@ -670,9 +672,14 @@ func (a *app) handleAddDestination(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	d.ID, d.UserID = 0, a.admin.ID
+	// the archives are extracted from the start where they can be
+	d.Unpack = d.Kind == dest.KindLocal || d.Kind == "agent"
 	if err := a.db.AddDestination(r.Context(), &d); err != nil {
 		writeJSON(w, http.StatusConflict, apiError{err.Error()})
 		return
+	}
+	if d.Unpack && d.Kind == dest.KindLocal {
+		go a.syncUnpack(context.Background())
 	}
 	switch d.Kind {
 	case dest.KindLocal:

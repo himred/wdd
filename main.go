@@ -31,7 +31,7 @@ import (
 )
 
 const (
-	version    = "1.0.28"
+	version    = "1.1.0"
 	apiVersion = 1
 )
 
@@ -107,7 +107,7 @@ func main() {
 	}
 	a := &app{db: db, plugins: plugins, admin: admin, events: newHub(), tidier: newTidier(), alerts: newAlertBook(), agentKey: agentKey,
 		accts: loadAccountStates(ctx, db, filepath.Join(*stateDir, "accounts_status.json")), renamer: rename.New(),
-		skinsDir: *skinsDir}
+		skinsDir: *skinsDir, unpack: newUnpackers(*stateDir)}
 	a.loadUserAgent(ctx)
 	// off: no regular readings (a second server on the same accounts); an
 	// admin change still reads the account
@@ -132,6 +132,7 @@ func main() {
 	a.engine = engine.New(db, a.unrestrict, parallel)
 	a.engine.OnChange = a.notify
 	a.engine.OnDone = a.tidyAfter
+	a.engine.OnWritten = a.unpackWritten
 	a.engine.BrowserOnline = a.events.online
 	a.events.opened = a.pageOpened
 	a.engine.Rename = a.renameFile
@@ -146,6 +147,8 @@ func main() {
 		log.Printf("rate limit: %d bytes/s per transfer", n)
 	}
 	go a.publishProgress(ctx)
+	go a.recordUnpack(ctx)
+	a.syncUnpack(ctx)
 	go a.purgeOld(ctx)
 	engineDone := make(chan struct{})
 	go func() {
@@ -193,6 +196,7 @@ func main() {
 	}
 	dest.Agents.CloseAll()
 	<-engineDone
+	a.stopUnpack()
 	log.Print("stopped")
 }
 

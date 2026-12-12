@@ -478,7 +478,8 @@ function archiving(e) {
 
 async function loadArchive() {
   const d = fb.dest;
-  if (!d || d.kind !== "agent") {
+  // a wdd-client archives and extracts, the local disk extracts
+  if (!d || (d.kind !== "agent" && d.kind !== "local")) {
     arc.status = null;
     renderArchive();
     return;
@@ -526,7 +527,7 @@ function renderArchive() {
   const box = $("#files-archive");
   const st = arc.status;
   const un = st && st.unpack && (st.unpack.current || st.unpack.waiting) ? st.unpack : null;
-  if (!st || !st.available || (!st.current && !st.waiting && !un)) {
+  if (!st || ((!st.available || (!st.current && !st.waiting)) && !un)) {
     box.hidden = true;
     return;
   }

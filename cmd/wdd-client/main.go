@@ -46,7 +46,7 @@ import (
 	"golang.org/x/crypto/ssh"
 )
 
-const version = "1.0.1"
+const version = "1.0.2"
 
 type config struct {
 	url   string
@@ -102,11 +102,11 @@ func main() {
 	defer func() { <-arcDone }()
 
 	unp := newUnpacker(fs, cfg.state)
-	unp.load()
-	fs.written = unp.written
+	unp.Load()
+	fs.written = unp.Written
 	arc.unpack = unp
 	unpDone := make(chan struct{})
-	go func() { unp.run(ctx.Done()); close(unpDone) }()
+	go func() { unp.Run(ctx.Done()); close(unpDone) }()
 	go unp.send(ctx.Done())
 	defer func() { <-unpDone }()
 

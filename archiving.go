@@ -31,7 +31,7 @@ type archiveView struct {
 }
 
 func (a *app) handleArchiveStatus(w http.ResponseWriter, r *http.Request) {
-	_, b := a.browsable(w, r)
+	d, b := a.browsable(w, r)
 	if b == nil {
 		return
 	}
@@ -46,6 +46,10 @@ func (a *app) handleArchiveStatus(w http.ResponseWriter, r *http.Request) {
 			writeJSON(w, http.StatusBadGateway, apiError{err.Error()})
 			return
 		}
+	}
+	// a local destination: the server extracts
+	if d.Kind == dest.KindLocal {
+		v.Unpack = a.unpackStatus(d.ID)
 	}
 	writeJSON(w, http.StatusOK, v)
 }

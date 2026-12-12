@@ -234,10 +234,12 @@ let destEditing = null;
 
 function openDestForm(d) {
   destEditing = d;
-  const agent = d.kind === "agent";
-  $("#dest-form-title").textContent = agent ? t("dests.settings.title", { name: d.name }) : t("dests.limits.title", { name: d.name });
+  // a wdd-client or the local disk extracts the archives
+  const unpacks = d.kind === "agent" || d.kind === "local";
+  $("#dest-form-title").textContent = unpacks ? t("dests.settings.title", { name: d.name }) : t("dests.limits.title", { name: d.name });
   fillLimits("dest", d);
-  $("#dest-unpack-box").hidden = !agent;
+  $("#dest-unpack-box").hidden = !unpacks;
+  $("#dest-unpack-client").hidden = d.kind !== "agent";
   $("#dest-unpack").checked = !!d.unpack;
   $("#dest-error").hidden = true;
   destFormDlg.showModal();
@@ -249,7 +251,7 @@ async function submitDest() {
   $("#dest-error").hidden = true;
   try {
     const body = readLimits("dest");
-    if (destEditing.kind === "agent") body.unpack = $("#dest-unpack").checked;
+    if (destEditing.kind === "agent" || destEditing.kind === "local") body.unpack = $("#dest-unpack").checked;
     const res = await api("PATCH", `api/destinations/${destEditing.id}`, body);
     destFormDlg.close();
     toast(t("dests.saved", { name: res.name }), "ok");

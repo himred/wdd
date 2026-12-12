@@ -18,6 +18,7 @@ import (
 	"github.com/himred/wdd/internal/dest"
 	"github.com/himred/wdd/internal/engine"
 	"github.com/himred/wdd/internal/store"
+	"github.com/himred/wdd/internal/unpack"
 )
 
 // destView is a destination with its live state.
@@ -243,7 +244,8 @@ func (l destLimits) check() string {
 }
 
 // handleDestinationLimits changes the limits of a destination, and for a
-// wdd-client whether it extracts the archives ("unpack", optional); its
+// wdd-client or a local disk whether it extracts the archives ("unpack",
+// optional); its
 // running transfers take the new rate at once.
 func (a *app) handleDestinationLimits(w http.ResponseWriter, r *http.Request) {
 	d := a.destination(w, r)
@@ -262,8 +264,8 @@ func (a *app) handleDestinationLimits(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, http.StatusBadRequest, apiError{msg})
 		return
 	}
-	if in.Unpack != nil && *in.Unpack && d.Kind != "agent" {
-		writeJSON(w, http.StatusBadRequest, apiError{"unpack: wdd-client destinations only"})
+	if in.Unpack != nil && *in.Unpack && d.Kind != "agent" && d.Kind != dest.KindLocal {
+		writeJSON(w, http.StatusBadRequest, apiError{"unpack: wdd-client and local disk destinations only"})
 		return
 	}
 	if err := a.db.SetDestinationLimits(r.Context(), a.admin.ID, d.ID, in.MaxJobs, in.RateLimit); err != nil {
@@ -278,7 +280,11 @@ func (a *app) handleDestinationLimits(w http.ResponseWriter, r *http.Request) {
 		}
 		d.Unpack = *in.Unpack
 		log.Printf("destination %q: unpack %v", d.Name, d.Unpack)
-		go a.pushUnpack(d)
+		if d.Kind == dest.KindLocal {
+			go a.syncUnpack(context.Background())
+		} else {
+			go a.pushUnpack(d)
+		}
 	}
 	a.engine.SetDestinationRate(d.ID, d.RateLimit)
 	// a higher limit lets queued jobs start
@@ -336,6 +342,9 @@ func (a *app) handleDeleteDestination(w http.ResponseWriter, r *http.Request) {
 		if ag, ok := dst.(*dest.Agent); ok {
 			dest.Agents.Drop(ag.Fingerprint())
 		}
+	}
+	if d.Kind == dest.KindLocal {
+		go a.syncUnpack(context.Background())
 	}
 	a.events.publish("destinations", map[string]int64{"id": d.ID})
 	w.WriteHeader(http.StatusNoContent)
@@ -440,12 +449,17 @@ func (a *app) handleDestinationFiles(w http.ResponseWriter, r *http.Request) {
 		serverError(w, err)
 		return
 	}
-	out := make([]fileView, len(entries))
-	for i, e := range entries {
-		out[i].Entry = e
-		if j := writing[e.Name]; j != nil && !e.Dir {
-			out[i].Target = j.Name
+	out := make([]fileView, 0, len(entries))
+	for _, e := range entries {
+		// an extraction in progress
+		if strings.HasPrefix(e.Name, unpack.Prefix) {
+			continue
 		}
+		v := fileView{Entry: e}
+		if j := writing[e.Name]; j != nil && !e.Dir {
+			v.Target = j.Name
+		}
+		out = append(out, v)
 	}
 	writeJSON(w, http.StatusOK, out)
 }

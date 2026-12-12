@@ -15,6 +15,8 @@ import (
 	"sync/atomic"
 	"syscall"
 	"time"
+
+	"github.com/himred/wdd/internal/unpack"
 )
 
 // Archiving: a folder at the top of the directory that is mounted from
@@ -48,13 +50,13 @@ type archiveFail struct {
 
 // archiveStatus is the answer to "archive-status@wdd".
 type archiveStatus struct {
-	Archives []string      `json:"archives"`
-	Current  *archiveNow   `json:"current,omitempty"`
-	Pending  []archiveItem `json:"pending"`
-	Waiting  int           `json:"waiting"` // all the pending files, those listed or not
-	Done     int           `json:"done"`    // archived since the client started
-	Failed   []archiveFail `json:"failed"`  // the last failures
-	Unpack   *unpackStatus `json:"unpack,omitempty"`
+	Archives []string       `json:"archives"`
+	Current  *archiveNow    `json:"current,omitempty"`
+	Pending  []archiveItem  `json:"pending"`
+	Waiting  int            `json:"waiting"` // all the pending files, those listed or not
+	Done     int            `json:"done"`    // archived since the client started
+	Failed   []archiveFail  `json:"failed"`  // the last failures
+	Unpack   *unpack.Status `json:"unpack,omitempty"`
 }
 
 // archiveNow is the file being copied.
@@ -210,7 +212,7 @@ func (a *archiver) add(files []string, to string) (int, []string) {
 		}
 		fi, err := a.fs.root.Lstat(rel)
 		if err != nil {
-			refused = append(refused, f+": "+errText(err))
+			refused = append(refused, f+": "+unpack.ErrText(err))
 			continue
 		}
 		if !fi.Mode().IsRegular() {
@@ -275,7 +277,7 @@ func (a *archiver) status() archiveStatus {
 		st.Current = &c
 	}
 	if a.unpack != nil {
-		st.Unpack = a.unpack.status()
+		st.Unpack = a.unpack.Status()
 	}
 	return st
 }
@@ -312,7 +314,7 @@ func (a *archiver) run(stop <-chan struct{}) {
 			return
 		}
 		if err != nil {
-			a.failed = append(a.failed, archiveFail{archiveItem: it, Error: errText(err), At: time.Now()})
+			a.failed = append(a.failed, archiveFail{archiveItem: it, Error: unpack.ErrText(err), At: time.Now()})
 			if len(a.failed) > maxFailed {
 				a.failed = a.failed[len(a.failed)-maxFailed:]
 			}
@@ -348,7 +350,7 @@ func (a *archiver) move(it archiveItem, stop <-chan struct{}) (string, int64, er
 	if afi, err := r.Stat(it.To); err != nil || !afi.IsDir() {
 		return "", size, fmt.Errorf("archive %s is not there", it.To)
 	}
-	final, err := freeName(r, it.To, path.Base(it.From))
+	final, err := unpack.FreeName(r, it.To, path.Base(it.From))
 	if err != nil {
 		return "", size, err
 	}
@@ -370,7 +372,7 @@ func (a *archiver) move(it archiveItem, stop <-chan struct{}) (string, int64, er
 		return "", size, err
 	}
 	// the name may have been taken during the copy
-	if final, err = freeName(r, it.To, path.Base(it.From)); err != nil {
+	if final, err = unpack.FreeName(r, it.To, path.Base(it.From)); err != nil {
 		r.Remove(part)
 		return "", size, err
 	}
@@ -435,26 +437,6 @@ func (a *archiver) copy(from, to string, fi fs.FileInfo, stop <-chan struct{}) e
 	return nil
 }
 
-// freeName finds a name not taken in dir: name, then "base_1.ext"...
-func freeName(r *os.Root, dir, name string) (string, error) {
-	ext := path.Ext(name)
-	base := strings.TrimSuffix(name, ext)
-	if base == "" {
-		base, ext = name, ""
-	}
-	for i := 0; i <= 999; i++ {
-		n := name
-		if i > 0 {
-			n = fmt.Sprintf("%s_%d%s", base, i, ext)
-		}
-		p := path.Join(dir, n)
-		if _, err := r.Lstat(p); errors.Is(err, fs.ErrNotExist) {
-			return p, nil
-		}
-	}
-	return "", fmt.Errorf("no free name for %s in %s", name, dir)
-}
-
 // hiddenPath: a path with a hidden part (the downloads in progress, the
 // copies in progress, the state of the client).
 func hiddenPath(rel string) bool {
@@ -464,19 +446,6 @@ func hiddenPath(rel string) bool {
 		}
 	}
 	return false
-}
-
-// errText gives an error without the absolute paths of the client.
-func errText(err error) string {
-	var pe *fs.PathError
-	if errors.As(err, &pe) {
-		return pe.Err.Error()
-	}
-	var le *os.LinkError
-	if errors.As(err, &le) {
-		return le.Err.Error()
-	}
-	return err.Error()
 }
 
 // -- Requests of the server ------------------------------------------------

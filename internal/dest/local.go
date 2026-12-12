@@ -63,6 +63,9 @@ func (l *Local) root() (*os.Root, error) {
 	return r, nil
 }
 
+// OpenRoot opens the directory, as every access does; the caller closes it.
+func (l *Local) OpenRoot() (*os.Root, error) { return l.root() }
+
 // rel is name relative to the directory, "." for the directory itself.
 func rel(name string) string {
 	r := path.Clean("/" + filepath.ToSlash(name))
