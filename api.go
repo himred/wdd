@@ -298,14 +298,14 @@ func (a *app) handleJobs(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
-	// groups=1: the last episode of each series (groups.go)
+	// groups=1: the last number of each tracked title (tracking.go)
 	if r.URL.Query().Get("groups") == "1" {
-		jobs, err := a.db.EpisodeJobs(r.Context(), uid)
+		jobs, err := a.db.TrackJobs(r.Context(), uid)
 		if err != nil {
 			serverError(w, err)
 			return
 		}
-		writeJSON(w, http.StatusOK, a.view(lastEpisodes(jobs, history)...))
+		writeJSON(w, http.StatusOK, a.view(lastTracked(jobs, history)...))
 		return
 	}
 	// hidden=1: the jobs taken off the list, the last 200

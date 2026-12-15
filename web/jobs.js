@@ -24,7 +24,8 @@ const state = {
   torrents: true,    // the admin accepts torrents
   trash: new Map(),  // id -> job taken off the list (tab "Masquees")
   trashRows: new Map(),
-  groups: null,      // id -> last episode of each series (tab "Suivi"), once read
+  groups: null,      // id -> last number of each tracked title (tab "Suivi"), once read
+  tiles: new Map(),  // id -> tile of a tracked title, in the tab "Suivi"
   pick: "",          // the search made with the mouse, letter by letter
 };
 
@@ -189,6 +190,50 @@ function renderJob(job) {
   }
 }
 
+/* -- Tracking tiles -------------------------------------------------------- */
+// The tab "Suivi" shows a tile per tracked title: the title, its last number below.
+
+const NUMBER_RE = /(^|[^a-z0-9])s(\d{1,4})(?:e|ep)(\d{1,5})(?=[^0-9]|$)/i;
+
+// trackOf splits a name into its title and its number (S02E05)
+function trackOf(job) {
+  const base = (job.name || "").replace(/^.*\//, "");
+  const m = NUMBER_RE.exec(base);
+  if (!m) return { title: base, number: "" };
+  const title = base.slice(0, m.index + m[1].length).replace(/[._\-\[\]()]+/g, " ").replace(/\s+/g, " ").trim();
+  const pad = (n) => String(Number(n)).padStart(2, "0");
+  return { title: title || base, number: "S" + pad(m[2]) + "E" + pad(m[3]) };
+}
+
+function renderTile(job) {
+  let el = state.tiles.get(job.id);
+  if (!el) {
+    el = document.createElement("div");
+    el.className = "tile";
+    el.dataset.id = job.id;
+    for (const c of ["tile-title", "tile-ep", "tile-meta"]) {
+      const d = document.createElement("div");
+      d.className = c;
+      el.append(d);
+    }
+    state.tiles.set(job.id, el);
+  }
+  const s = trackOf(job);
+  el.dataset.state = job.state;
+  el.title = job.name || "";
+  $(".tile-title", el).textContent = s.title;
+  $(".tile-ep", el).textContent = s.number;
+  const size = job.size || 0;
+  const active = !FINAL.has(job.state);
+  const ratio = active && size > 0 ? Math.min(1, (job.bytes_done || 0) / size) : 0;
+  el.style.setProperty("--fill", ratio);
+  el.classList.toggle("has-ratio", ratio > 0);
+  $(".tile-meta", el).textContent = job.state === "done" && job.finished_at ? fmtWhen(job.finished_at)
+    : active && ratio > 0 ? t("jobs.percent", { pct: nf0.format(Math.floor(ratio * 100)) })
+    : STATE_LABEL[job.state] || job.state;
+  return el;
+}
+
 // display order: running, then queue (oldest first), then history (newest first)
 function rank(j) {
   if (ACTIVE.has(j.state)) return 0;
@@ -220,13 +265,14 @@ function renderList() {
   }).filter((j) => !j.hidden);
   const trash = state.filter === "hidden";
   const groups = state.filter === "groups";
-  // a series: its last episode, live when the page has it
+  // a tracked title: its last number, live when the page has it, the titles in
+  // the order of their last download, as the server gives them
   const visible = trash ? [...state.trash.values()]
-    : groups ? [...(state.groups || new Map()).values()].map((j) => state.jobs.get(j.id) || j).sort(sortJobs)
+    : groups ? [...(state.groups || new Map()).values()].map((j) => state.jobs.get(j.id) || j)
     : jobs.filter(FILTERS[state.filter]);
   list.classList.toggle("is-groups", groups);
   const shown = lettersFilter(visible);
-  const wanted = shown.map((j) => rowFor(j));
+  const wanted = shown.map((j) => groups ? renderTile(j) : rowFor(j));
 
   // keep existing nodes in place when possible (no flicker)
   wanted.forEach((el, i) => {
@@ -428,14 +474,14 @@ function dropJob(id) {
   renderList();
 }
 
-// loadGroups reads the last episode of each series, for their tab
+// loadGroups reads the last number of each tracked title, for their tab
 let groupsTimer = 0;
 async function loadGroups() {
   clearTimeout(groupsTimer);
   try {
     const q = viewQuery();
-    // as many as the list keeps of the finished downloads
-    const jobs = await api("GET", "api/jobs?groups=1&history=" + pref("history") + (q ? "&" + q : ""));
+    // as many as the user wants to see
+    const jobs = await api("GET", "api/jobs?groups=1&history=" + pref("tracking") + (q ? "&" + q : ""));
     state.groups = new Map(jobs.map((j) => [j.id, j]));
     state.groups.forEach((j) => { if (!state.jobs.has(j.id)) renderJob(j); });
   } catch (e) {
@@ -763,7 +809,7 @@ function connect() {
     // a finished file changes the free space
     if (job.state === "done") loadDestsSoon(2000);
     if (FINAL.has(job.state) && !isAdmin()) loadQuotaSoon();
-    // a new episode, or one that ends, may change the groups
+    // a new number, or one that ends, may change the groups
     if (state.filter === "groups" && (FINAL.has(job.state) || !state.groups || !state.groups.has(job.id))) loadGroupsSoon();
   });
   es.addEventListener("destinations", () => loadDestsSoon());

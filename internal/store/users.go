@@ -239,7 +239,7 @@ func (s *Store) SetOnExists(ctx context.Context, userID int64, mode string) erro
 // The display preferences a user can save, a short word each. The theme is
 // a choice of the browser, not of the account.
 var (
-	prefNames = map[string]bool{"speed": true, "bar": true, "history": true, "lang": true}
+	prefNames = map[string]bool{"speed": true, "bar": true, "history": true, "tracking": true, "lang": true}
 	prefValue = regexp.MustCompile(`^[a-z0-9][a-z0-9-]{0,31}$`)
 )
 

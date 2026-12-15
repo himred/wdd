@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <title>wdd</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563eb'/%3E%3Cpath d='M12 6v9m-4-4 4 4 4-4M7 18h10' stroke='white' stroke-width='2.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="app.css?v=167">
+<link rel="stylesheet" href="app.css?v=168">
 <script src="theme.js?v=8"></script>
 <script data-i18n-dict></script>
 </head>
@@ -530,6 +530,18 @@
               <p class="field-help" data-i18n="ui.prefs.home_history_help"></p>
             </div>
             <div class="segmented" data-pref="history" role="radiogroup" data-i18n-attr="aria-label:ui.prefs.home_history">
+              <button type="button" role="radio" data-value="10">10</button>
+              <button type="button" role="radio" data-value="20">20</button>
+              <button type="button" role="radio" data-value="50">50</button>
+              <button type="button" role="radio" data-value="100">100</button>
+            </div>
+          </div>
+          <div class="pref-row user-only">
+            <div class="pref-text">
+              <h3 class="prefs-label" data-i18n="ui.prefs.tracking"></h3>
+              <p class="field-help" data-i18n="ui.prefs.tracking_help"></p>
+            </div>
+            <div class="segmented" data-pref="tracking" role="radiogroup" data-i18n-attr="aria-label:ui.prefs.tracking">
               <button type="button" role="radio" data-value="10">10</button>
               <button type="button" role="radio" data-value="20">20</button>
               <button type="button" role="radio" data-value="50">50</button>
@@ -1181,13 +1193,13 @@
 <div class="toasts" id="toasts" aria-live="assertive"></div>
 
 <script src="text.js?v=1"></script>
-<script src="common.js?v=66"></script>
-<script src="jobs.js?v=16"></script>
+<script src="common.js?v=68"></script>
+<script src="jobs.js?v=20"></script>
 <script src="files.js?v=18"></script>
 <script src="dests.js?v=21"></script>
 <script src="accounts.js?v=7"></script>
 <script src="tidy.js?v=7"></script>
-<script src="settings.js?v=14"></script>
+<script src="settings.js?v=15"></script>
 <script src="app.js?v=106"></script>
 </body>
 </html>

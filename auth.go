@@ -191,7 +191,7 @@ func (a *app) handleUpdateMe(w http.ResponseWriter, r *http.Request) {
 	err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 4096)).Decode(&in)
 	if err != nil || (in.OnExists == nil && in.Prefs == nil) ||
 		(in.OnExists != nil && !store.ValidOnExists(*in.OnExists)) || !store.ValidPrefs(in.Prefs) {
-		writeJSON(w, http.StatusBadRequest, apiError{`body must be {"on_exists": "refuse" | "overwrite" | "rename", "prefs": {"speed" | "bar" | "history" | "lang": value}}`})
+		writeJSON(w, http.StatusBadRequest, apiError{`body must be {"on_exists": "refuse" | "overwrite" | "rename", "prefs": {"speed" | "bar" | "history" | "tracking" | "lang": value}}`})
 		return
 	}
 	lang, setLang := in.Prefs["lang"]

@@ -482,7 +482,8 @@ const PREF_APPLY = {
   theme: applyTheme,
   speed: () => { renderRate(); state.jobs.forEach((j) => renderJob(j)); renderUsers(); },
   bar: applyBar,
-  history: () => { loadJobs(); if (state.filter === "groups") loadGroups(); },
+  history: loadJobs,
+  tracking: () => { if (state.filter === "groups") loadGroups(); },
   zoom: () => { applyZoom(); drawRate(); },
 };
 

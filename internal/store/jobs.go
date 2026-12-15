@@ -465,10 +465,10 @@ func (s *Store) HiddenJobs(ctx context.Context, userID int64, limit int) ([]*Job
 	return out, rows.Err()
 }
 
-// EpisodeJobs lists the jobs whose name may hold a season and an episode
+// TrackJobs lists the jobs whose name may hold a number such as S02E05
 // (an "s" then an "e"), those taken off the list too, failed and canceled
 // ones aside: the candidates of the groups.
-func (s *Store) EpisodeJobs(ctx context.Context, userID int64) ([]*Job, error) {
+func (s *Store) TrackJobs(ctx context.Context, userID int64) ([]*Job, error) {
 	rows, err := s.db.QueryContext(ctx,
 		`SELECT `+jobCols+` FROM jobs
 		 WHERE (? = 0 OR user_id = ?) AND state NOT IN ('failed', 'canceled') AND name LIKE '%s%e%'

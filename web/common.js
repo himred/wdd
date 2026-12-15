@@ -157,6 +157,8 @@ const PREFS = {
   theme: { key: "wdd-theme", values: ["auto", "light", "dark"], free: /^[a-z0-9][a-z0-9-]{0,31}$/, browser: true },
   bar: { key: "wdd-bar", values: ["small", "large"] },
   history: { key: "wdd-history", values: ["20", "10", "50", "100"] },
+  // tracked titles in the tab "Suivi"
+  tracking: { key: "wdd-tracking", values: ["10", "20", "50", "100"] },
   // display size in percent, for this browser
   zoom: { key: "wdd-zoom", values: ["100", "90", "110", "120", "130", "140", "150"], browser: true },
 };

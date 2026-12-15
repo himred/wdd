@@ -8,7 +8,7 @@ import (
 	"github.com/himred/wdd/internal/store"
 )
 
-func TestEpisodeOf(t *testing.T) {
+func TestTrackOf(t *testing.T) {
 	for _, c := range []struct {
 		name, group string
 		s, e        int
@@ -16,7 +16,7 @@ func TestEpisodeOf(t *testing.T) {
 		{"The.Show.S02E05.1080p.WEB.mkv", "the show", 2, 5},
 		{"the show s02ep05.mkv", "the show", 2, 5},
 		{"The_Show - S10E101 - Title.mkv", "the show", 10, 101},
-		{"Season/The.Show.S01E02.mkv", "the show", 1, 2},
+		{"Folder/The.Show.S01E02.mkv", "the show", 1, 2},
 		{"Show.S01E01E02.mkv", "show", 1, 1},
 		{"S01E01.mkv", "", 0, 0},
 		{"Show.S01.Complete.mkv", "", 0, 0},
@@ -24,14 +24,14 @@ func TestEpisodeOf(t *testing.T) {
 		{"Movies2021E01.mkv", "", 0, 0},
 		{"Film.mkv", "", 0, 0},
 	} {
-		g, s, e, ok := episodeOf(c.name)
+		g, s, e, ok := trackOf(c.name)
 		if g != c.group || s != c.s || e != c.e || ok != (c.group != "") {
-			t.Errorf("episodeOf(%q) = %q %d %d %v", c.name, g, s, e, ok)
+			t.Errorf("trackOf(%q) = %q %d %d %v", c.name, g, s, e, ok)
 		}
 	}
 }
 
-func TestLastEpisodes(t *testing.T) {
+func TestLastTracked(t *testing.T) {
 	jobs := []*store.Job{
 		{ID: 1, Name: "The.Show.S02E55.mkv"},
 		{ID: 2, Name: "The Show S03E01.mkv"},
@@ -49,8 +49,8 @@ func TestLastEpisodes(t *testing.T) {
 		return out
 	}
 	// all unfinished: the last added first
-	if got := ids(lastEpisodes(jobs, 20)); !slices.Equal(got, []int64{6, 2}) {
-		t.Errorf("last episodes %v, want [6 2]", got)
+	if got := ids(lastTracked(jobs, 20)); !slices.Equal(got, []int64{6, 2}) {
+		t.Errorf("last tracked %v, want [6 2]", got)
 	}
 	// finished: the last finished first, the unfinished before; limit
 	at := time.Now()
@@ -62,10 +62,19 @@ func TestLastEpisodes(t *testing.T) {
 	jobs[1].FinishedAt = nil // done before finished_at was kept
 	jobs[1].UpdatedAt = at.Add(-time.Minute)
 	jobs = append(jobs, &store.Job{ID: 8, Name: "Third.S01E01.mkv", State: store.StateQueued})
-	if got := ids(lastEpisodes(jobs, 20)); !slices.Equal(got, []int64{8, 2, 6}) {
-		t.Errorf("last episodes %v, want [8 2 6]", got)
+	if got := ids(lastTracked(jobs, 20)); !slices.Equal(got, []int64{8, 2, 6}) {
+		t.Errorf("last tracked %v, want [8 2 6]", got)
 	}
-	if got := ids(lastEpisodes(jobs, 2)); !slices.Equal(got, []int64{8, 2}) {
+	if got := ids(lastTracked(jobs, 2)); !slices.Equal(got, []int64{8, 2}) {
 		t.Errorf("limit 2: %v, want [8 2]", got)
+	}
+	// an older number downloaded again puts its title first, the tile
+	// still on the last number
+	f := at.Add(time.Minute)
+	jobs = append(jobs, &store.Job{ID: 9, Name: "Other.S01E04.mkv", State: store.StateDone, FinishedAt: &f})
+	jobs[7].State = store.StateDone
+	jobs[7].FinishedAt = &at
+	if got := ids(lastTracked(jobs, 20)); !slices.Equal(got, []int64{6, 8, 2}) {
+		t.Errorf("downloaded again: %v, want [6 8 2]", got)
 	}
 }
