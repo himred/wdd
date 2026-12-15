@@ -228,7 +228,9 @@ function renderTile(job) {
   const ratio = active && size > 0 ? Math.min(1, (job.bytes_done || 0) / size) : 0;
   el.style.setProperty("--fill", ratio);
   el.classList.toggle("has-ratio", ratio > 0);
-  $(".tile-meta", el).textContent = job.state === "done" && job.finished_at ? fmtWhen(job.finished_at)
+  // the date of the last download of the title, the order of the tiles
+  const when = (state.groups && state.groups.get(job.id) || {}).tracked_at || job.finished_at;
+  $(".tile-meta", el).textContent = job.state === "done" && when ? fmtWhen(when)
     : active && ratio > 0 ? t("jobs.percent", { pct: nf0.format(Math.floor(ratio * 100)) })
     : STATE_LABEL[job.state] || job.state;
   return el;
@@ -480,8 +482,8 @@ async function loadGroups() {
   clearTimeout(groupsTimer);
   try {
     const q = viewQuery();
-    // as many as the user wants to see
-    const jobs = await api("GET", "api/jobs?groups=1&history=" + pref("tracking") + (q ? "&" + q : ""));
+    // from the downloads of the weeks the user wants
+    const jobs = await api("GET", "api/jobs?groups=1&weeks=" + pref("tracking") + (q ? "&" + q : ""));
     state.groups = new Map(jobs.map((j) => [j.id, j]));
     state.groups.forEach((j) => { if (!state.jobs.has(j.id)) renderJob(j); });
   } catch (e) {

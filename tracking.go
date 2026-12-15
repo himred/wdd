@@ -42,11 +42,18 @@ func trackOf(name string) (group string, major, minor int, ok bool) {
 	return group, major, minor, true
 }
 
+// tracked is the last number of a group, and when the group was last
+// downloaded, zero while one of its jobs is not finished.
+type tracked struct {
+	Job  *store.Job
+	Last time.Time
+}
+
 // lastTracked keeps the last number of each group: the highest first part,
 // then the highest second part, then the last job of that number. The groups
 // come in the order of their last download, as the list has it: a group with
-// an unfinished job first, then the one finished last; limit of them at most.
-func lastTracked(jobs []*store.Job, limit int) []*store.Job {
+// an unfinished job first, then the one finished last.
+func lastTracked(jobs []*store.Job) []tracked {
 	type best struct {
 		job          *store.Job
 		major, minor int
@@ -99,12 +106,13 @@ func lastTracked(jobs []*store.Job, limit int) []*store.Job {
 		}
 		return a.lastID > b.lastID
 	})
-	out := make([]*store.Job, 0, len(all))
+	out := make([]tracked, 0, len(all))
 	for _, b := range all {
-		out = append(out, b.job)
-	}
-	if len(out) > limit {
-		out = out[:limit]
+		t := tracked{Job: b.job}
+		if !b.busy {
+			t.Last = b.last
+		}
+		out = append(out, t)
 	}
 	return out
 }

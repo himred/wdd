@@ -679,7 +679,6 @@ a.provider-pill[hidden] { display: none; }
   min-width: 0;
   padding: 12px 14px;
   border: 1px solid var(--border);
-  border-left: 3px solid var(--state-idle);
   border-radius: var(--radius);
   background: var(--surface-2);
   box-shadow: var(--shadow);
@@ -693,11 +692,6 @@ a.provider-pill[hidden] { display: none; }
   background: color-mix(in srgb, var(--progress-down) 16%, transparent);
   transition: width 0.6s ease;
 }
-.tile[data-state="done"] { border-left-color: var(--state-ok); }
-.tile[data-state="failed"] { border-left-color: var(--state-bad); }
-.tile[data-state="paused"] { border-left-color: var(--state-warn); }
-.tile[data-state="transferring"],
-.tile[data-state="unrestricting"] { border-left-color: var(--progress-down); }
 
 .tile-title { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tile-ep { margin-top: 2px; font-variant-numeric: tabular-nums; color: var(--accent); font-weight: 600; }

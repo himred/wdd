@@ -59,6 +59,9 @@ type jobView struct {
 	// Torrent is the state of a torrent being downloaded by the debrid
 	// service, before its files are queued.
 	Torrent *engine.TorrentLive `json:"torrent,omitempty"`
+	// TrackedAt is when the title of a tracked job was last downloaded, its
+	// other numbers counted (tab of the tracked titles).
+	TrackedAt *time.Time `json:"tracked_at,omitempty"`
 }
 
 func (a *app) view(jobs ...*store.Job) []jobView {
@@ -298,14 +301,31 @@ func (a *app) handleJobs(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
-	// groups=1: the last number of each tracked title (tracking.go)
+	// groups=1: the last number of each tracked title, from the downloads
+	// of the last weeks (weeks=n, 4 by default) (tracking.go)
 	if r.URL.Query().Get("groups") == "1" {
-		jobs, err := a.db.TrackJobs(r.Context(), uid)
+		weeks := 4
+		if v, err := strconv.Atoi(r.URL.Query().Get("weeks")); err == nil && v >= 1 && v <= 520 {
+			weeks = v
+		}
+		since := time.Now().AddDate(0, 0, -7*weeks)
+		jobs, err := a.db.TrackJobs(r.Context(), uid, since)
 		if err != nil {
 			serverError(w, err)
 			return
 		}
-		writeJSON(w, http.StatusOK, a.view(lastTracked(jobs, history)...))
+		last := lastTracked(jobs)
+		js := make([]*store.Job, len(last))
+		for i, t := range last {
+			js[i] = t.Job
+		}
+		views := a.view(js...)
+		for i, t := range last {
+			if !t.Last.IsZero() {
+				views[i].TrackedAt = &last[i].Last
+			}
+		}
+		writeJSON(w, http.StatusOK, views)
 		return
 	}
 	// hidden=1: the jobs taken off the list, the last 200

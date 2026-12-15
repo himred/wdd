@@ -41,18 +41,18 @@ func TestLastTracked(t *testing.T) {
 		{ID: 6, Name: "Other.S01E05.mkv"}, // downloaded again: the last job
 		{ID: 7, Name: "Film.2021.mkv"},
 	}
-	ids := func(js []*store.Job) []int64 {
+	ids := func(ts []tracked) []int64 {
 		out := []int64{}
-		for _, j := range js {
-			out = append(out, j.ID)
+		for _, t := range ts {
+			out = append(out, t.Job.ID)
 		}
 		return out
 	}
 	// all unfinished: the last added first
-	if got := ids(lastTracked(jobs, 20)); !slices.Equal(got, []int64{6, 2}) {
+	if got := ids(lastTracked(jobs)); !slices.Equal(got, []int64{6, 2}) {
 		t.Errorf("last tracked %v, want [6 2]", got)
 	}
-	// finished: the last finished first, the unfinished before; limit
+	// finished: the last finished first, the unfinished before
 	at := time.Now()
 	for _, j := range jobs {
 		j.State = store.StateDone
@@ -62,11 +62,8 @@ func TestLastTracked(t *testing.T) {
 	jobs[1].FinishedAt = nil // done before finished_at was kept
 	jobs[1].UpdatedAt = at.Add(-time.Minute)
 	jobs = append(jobs, &store.Job{ID: 8, Name: "Third.S01E01.mkv", State: store.StateQueued})
-	if got := ids(lastTracked(jobs, 20)); !slices.Equal(got, []int64{8, 2, 6}) {
+	if got := ids(lastTracked(jobs)); !slices.Equal(got, []int64{8, 2, 6}) {
 		t.Errorf("last tracked %v, want [8 2 6]", got)
-	}
-	if got := ids(lastTracked(jobs, 2)); !slices.Equal(got, []int64{8, 2}) {
-		t.Errorf("limit 2: %v, want [8 2]", got)
 	}
 	// an older number downloaded again puts its title first, the tile
 	// still on the last number
@@ -74,7 +71,12 @@ func TestLastTracked(t *testing.T) {
 	jobs = append(jobs, &store.Job{ID: 9, Name: "Other.S01E04.mkv", State: store.StateDone, FinishedAt: &f})
 	jobs[7].State = store.StateDone
 	jobs[7].FinishedAt = &at
-	if got := ids(lastTracked(jobs, 20)); !slices.Equal(got, []int64{6, 8, 2}) {
-		t.Errorf("downloaded again: %v, want [6 8 2]", got)
+	got := lastTracked(jobs)
+	if !slices.Equal(ids(got), []int64{6, 8, 2}) {
+		t.Errorf("downloaded again: %v, want [6 8 2]", ids(got))
+	}
+	// the tile tells when its title was last downloaded
+	if !got[0].Last.Equal(f) || !got[1].Last.Equal(at) {
+		t.Errorf("last downloads %v %v, want %v %v", got[0].Last, got[1].Last, f, at)
 	}
 }
