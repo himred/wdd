@@ -669,8 +669,8 @@ a.provider-pill[hidden] { display: none; }
 .job.can-restore .job-restore { display: inline-grid; }
 /* a group shows the last episode: taking it off the list would not take it
    off the group */
-/* tab "Suivi": a tile per series, three a line, two on a narrow screen */
-.jobs.is-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+/* tab "Suivi": a tile per tracked title, three a line, two on a narrow screen */
+.jobs.is-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: start; }
 @media (max-width: 599px) { .jobs.is-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 .tile {

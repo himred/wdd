@@ -75,6 +75,11 @@ func TestLastTracked(t *testing.T) {
 	if !slices.Equal(ids(got), []int64{6, 8, 2}) {
 		t.Errorf("downloaded again: %v, want [6 8 2]", ids(got))
 	}
+	// the last downloads of the other numbers of a title, the last first,
+	// one per number: S01E05 is the tile, S01E04 twice (9 and 4), the last kept
+	if r := got[0].Recent; len(r) != 1 || r[0].ID != 9 {
+		t.Errorf("recent of Other: %v", ids([]tracked{{Job: r[0]}}))
+	}
 	// the tile tells when its title was last downloaded
 	if !got[0].Last.Equal(f) || !got[1].Last.Equal(at) {
 		t.Errorf("last downloads %v %v, want %v %v", got[0].Last, got[1].Last, f, at)

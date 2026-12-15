@@ -62,6 +62,16 @@ type jobView struct {
 	// TrackedAt is when the title of a tracked job was last downloaded, its
 	// other numbers counted (tab of the tracked titles).
 	TrackedAt *time.Time `json:"tracked_at,omitempty"`
+	// Recent are the last downloads of that title, the last first.
+	Recent []trackedFile `json:"recent,omitempty"`
+}
+
+// trackedFile is one of the last downloads of a tracked title.
+type trackedFile struct {
+	ID         int64      `json:"id"`
+	Name       string     `json:"name"`
+	State      string     `json:"state"`
+	FinishedAt *time.Time `json:"finished_at,omitempty"`
 }
 
 func (a *app) view(jobs ...*store.Job) []jobView {
@@ -323,6 +333,9 @@ func (a *app) handleJobs(w http.ResponseWriter, r *http.Request) {
 		for i, t := range last {
 			if !t.Last.IsZero() {
 				views[i].TrackedAt = &last[i].Last
+			}
+			for _, j := range t.Recent {
+				views[i].Recent = append(views[i].Recent, trackedFile{j.ID, j.Name, j.State, j.FinishedAt})
 			}
 		}
 		writeJSON(w, http.StatusOK, views)

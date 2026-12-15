@@ -559,6 +559,7 @@
   "jobs.took": "en {time}",
   "jobs.attempt": "essai {num}",
   "jobs.percent": "{pct} %",
+  "jobs.tile_recent": "Derniers téléchargements",
   "jobs.sources": {
     "one": "{n} source",
     "other": "{n} sources"

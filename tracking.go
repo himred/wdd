@@ -42,12 +42,17 @@ func trackOf(name string) (group string, major, minor int, ok bool) {
 	return group, major, minor, true
 }
 
-// tracked is the last number of a group, and when the group was last
-// downloaded, zero while one of its jobs is not finished.
+// tracked is the last number of a group, when the group was last
+// downloaded (zero while one of its jobs is not finished), and its last
+// downloads of its other numbers, the last first, one per number.
 type tracked struct {
-	Job  *store.Job
-	Last time.Time
+	Job    *store.Job
+	Last   time.Time
+	Recent []*store.Job
 }
+
+// recentFiles: how many of the last downloads of a group are told
+const recentFiles = 3
 
 // lastTracked keeps the last number of each group: the highest first part,
 // then the highest second part, then the last job of that number. The groups
@@ -60,6 +65,7 @@ func lastTracked(jobs []*store.Job) []tracked {
 		busy         bool      // a job of the group is not finished
 		last         time.Time // the last finished job of the group
 		lastID       int64     // the last job of the group
+		jobs         []*store.Job
 	}
 	// the time a job finished, zero for one not finished
 	finished := func(j *store.Job) time.Time {
@@ -91,10 +97,22 @@ func lastTracked(jobs []*store.Job) []tracked {
 			b.last = f
 		}
 		b.lastID = max(b.lastID, j.ID)
+		b.jobs = append(b.jobs, j)
 	}
 	all := make([]*best, 0, len(groups))
 	for _, b := range groups {
 		all = append(all, b)
+	}
+	// the last downloads first: the unfinished ones, then the last finished
+	newer := func(a, b *store.Job) bool {
+		fa, fb := finished(a), finished(b)
+		if fa.IsZero() != fb.IsZero() {
+			return fa.IsZero()
+		}
+		if !fa.Equal(fb) {
+			return fa.After(fb)
+		}
+		return a.ID > b.ID
 	}
 	sort.Slice(all, func(i, k int) bool {
 		a, b := all[i], all[k]
@@ -108,7 +126,17 @@ func lastTracked(jobs []*store.Job) []tracked {
 	})
 	out := make([]tracked, 0, len(all))
 	for _, b := range all {
+		sort.Slice(b.jobs, func(i, k int) bool { return newer(b.jobs[i], b.jobs[k]) })
 		t := tracked{Job: b.job}
+		seen := map[[2]int]bool{{b.major, b.minor}: true}
+		for _, j := range b.jobs {
+			_, s, e, _ := trackOf(j.Name)
+			if len(t.Recent) == recentFiles || seen[[2]int{s, e}] {
+				continue
+			}
+			seen[[2]int{s, e}] = true
+			t.Recent = append(t.Recent, j)
+		}
 		if !b.busy {
 			t.Last = b.last
 		}

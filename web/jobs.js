@@ -219,8 +219,8 @@ function renderTile(job) {
     state.tiles.set(job.id, el);
   }
   const s = trackOf(job);
+  const group = state.groups && state.groups.get(job.id) || {};
   el.dataset.state = job.state;
-  el.title = job.name || "";
   $(".tile-title", el).textContent = s.title;
   $(".tile-ep", el).textContent = s.number;
   const size = job.size || 0;
@@ -229,10 +229,15 @@ function renderTile(job) {
   el.style.setProperty("--fill", ratio);
   el.classList.toggle("has-ratio", ratio > 0);
   // the date of the last download of the title, the order of the tiles
-  const when = (state.groups && state.groups.get(job.id) || {}).tracked_at || job.finished_at;
+  const when = group.tracked_at || job.finished_at;
   $(".tile-meta", el).textContent = job.state === "done" && when ? fmtWhen(when)
     : active && ratio > 0 ? t("jobs.percent", { pct: nf0.format(Math.floor(ratio * 100)) })
     : STATE_LABEL[job.state] || job.state;
+
+  // the last downloads of the other numbers, in the tooltip
+  const recent = group.recent || [];
+  el.title = recent.length ? [t("jobs.tile_recent")].concat(recent.map((f) => trackOf(f).number + "  "
+    + (f.state === "done" && f.finished_at ? fmtWhen(f.finished_at) : STATE_LABEL[f.state] || f.state))).join("\n") : "";
   return el;
 }
 
